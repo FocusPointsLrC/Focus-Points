@@ -118,7 +118,7 @@ This section will explain how to install, configure, and use the plugin.
 
 3. **New installation:** Move the `focuspoints.lrplugin` folder to a location of your choice.
 
-   **Updating an existing installation:**
+   To **update an existing installation:**
    - Close Lightroom Classic.
    - Remove or rename the existing `focuspoints.lrplugin` folder.
    - Move the new `focuspoints.lrplugin` folder to the same location.
@@ -146,7 +146,8 @@ If you don't already have a dedicated folder for your plugins, you can use Light
    2. Click `Add`.
 
    The folder-selection dialog opens at Lightroom Classic's default plug-in location. You can use this location or navigate to another folder of your choice.<br>
-   You can also create a separate folder for your Lightroom plugins, for example, `Documents\Lightroom Plugins` (Windows) or a folder in your user account on macOS.<br><br>
+   You can also create a separate folder for your Lightroom plugins, for example, `Documents\Lightroom Plugins` (Windows) or a folder in your user account on macOS.
+
 
 4. To **update an existing installation**, first remove or rename the folder containing the previous version of Focus Points. This must be done at the operating system level. Removing a plugin through Lightroom's Plug-in Manager only removes it from Lightroom's list of installed plugins; the actual files remain on disk.<br>
  Renaming the folder rather than deleting it allows you to revert to the previous version if the update causes problems.<br>
@@ -163,23 +164,18 @@ _MAC_: In case of you'd copied the plugin to the default LR-plugin location, the
 **Update installation**:<br>
 If Lightroom Classic was left running while the plugin files were replaced, select Focus Points in Plug-in Manager and click `Reload Plug-in`.
 
+Before using the plugin for the first time, it is recommended that you review the settings and make a basic configuration to suit your needs. See the [Quick Start Guide](Quick-Start-Guide.md) for instructions on the essential settings, including how to set up a keyboard shortcut to run the plugin.
 
-Once the plugin has been installed, choose one or more photos and select:
 
-Library module:<br>
-`Library → Plug-in Extras → Show Focus Point`
-
-Develop module:<br>
-`File → Plug-in Extras → Show Focus Point`
-
-See [How to use a keyboard shortcut to run the plugin](#how-to-use-a-keyboard-shortcut-to-run-the-plugin) to learn how to invoke the plugin using a hotkey.
-
+**Tip:**
 If you have never used Lightroom plugins before and are looking for some basic information, a video tutorial would be a good place to start. For example, [How to Install & Remove Lightroom Plug-ins (11:30)](https://www.youtube.com/watch?v=DFFA8nKBsJw). 
+
 
 <br>
 
 ## 2.2 Focus Point Viewer
-Once the plugin is installed, you can run it with one or more photos selected:
+Once the plugin has been installed and configured, choose one or more photos and either use the keyboard shortcut or select the appropriate command:
+
 
 Library module:<br>
 `Library → Plug-in Extras → Show Focus Point`
