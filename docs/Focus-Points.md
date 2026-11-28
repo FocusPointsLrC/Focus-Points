@@ -118,7 +118,7 @@ This section will explain how to install, configure, and use the plugin.
 
 3. **New installation:** Move the `focuspoints.lrplugin` folder to a location of your choice.
 
-   To **update an existing installation:**
+   To **update an existing installation**:
    - Close Lightroom Classic.
    - Remove or rename the existing `focuspoints.lrplugin` folder.
    - Move the new `focuspoints.lrplugin` folder to the same location.
