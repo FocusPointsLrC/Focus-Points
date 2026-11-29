@@ -8,7 +8,7 @@
 
 *  [Installation](#21-installation)
 *  [Focus Point Viewer](#22-focus-point-viewer)<br>
-   - [Photo View](#photo-view), [Info View](#info-view), [Navigation Controls](#navigation-controls), [Flagging Controls](#flagging-controls), [Straightening Control](#straightening-control), [User Messages](#user-messages), [Plugin Status](#plugin-status), [Keyboard Shortcuts](#keyboard-shortcuts) 
+   - [Photo View](#photo-view), [Info View](#info-view), [Navigation Controls](#navigation-controls), [Tagging Controls](#tagging-controls), [Straightening Control](#straightening-control), [Focus Result Messages](#focus-result-messages), [Plugin Status](#plugin-status), [Keyboard Shortcuts](#keyboard-shortcuts) 
 *  [Metadata Viewer](#23-metadata-viewer)
 *  [Straighten Images](#24-straighten-images)
    - [Operation](#operation), [Customization](#customization), [Keyboard Shortcut](#keyboard-shortcut), [General Remarks](#general-remarks) 
@@ -160,11 +160,11 @@ If you don't already have a dedicated folder for your plugins, you can use Light
 6. Open Lightroom and go to `File → Plug-in Manager`.<br>
 **New installation**:<br>
 _Windows_: Click the `Add` button and select the plugin.<br>
-_MAC_: In case of you'd copied the plugin to the default LR-plugin location, the new plugin is already listed - activate it. Otherwise, click on the `Add` button and select the plugin.<br>
+_MAC_: If you copied the plugin to Lightroom Classic's default plug-in location, it should already be listed. Simply activate it. Otherwise, click `Add` and select the plugin.<br>
 **Update installation**:<br>
 If Lightroom Classic was left running while the plugin files were replaced, select Focus Points in Plug-in Manager and click `Reload Plug-in`.
 
-Before using the plugin for the first time, it is recommended that you review the settings and make a basic configuration to suit your needs. See the [Quick Start Guide](Quick-Start-Guide.md) for instructions on the essential settings, including how to set up a keyboard shortcut to run the plugin.
+Before using the plugin for the first time, it is recommended that you review the settings and make a basic configuration to suit your needs. See the [Quick Setup Guide](V4-Quick-Setup-Guide.md) for instructions on the essential settings, including how to set up a keyboard shortcut to run the plugin.
 
 
 **Tip:**
@@ -189,33 +189,32 @@ The Focus Point Viewer window is divided into three main areas:
 
 - **Photo View (1)** on the left displays the photo with visualized autofocus points, detected faces and subjects, and other relevant information.
 - **Info View (2+3)** on the right displays image, shooting and focus information that can help you evaluate the photo and its focus results.
-- **Control Bar (4+5+6)** at the bottom provides controls for navigating between photos, flagging and rating images, and straightening them.
+- **Control Bar (4+5+6)** at the bottom provides controls for navigating between photos, tagging them, and straightening them.
+
 
 <img src="images/User%20Interface.jpg" alt="User Interface" style="width: 1000px;"/>
 
 The window cannot be resized dynamically. However, you can customize its size using the [Size of plugin window](#size-of-plugin-window) setting or using `<` and `>` keyboard shortcuts. 
 
-For more detailed information, see the following sections:
+For more detailed information, see the following sections (numbering according to labeling of elements  ):
 
 1. [Photo View](#photo-view)
-2. [Info View](#info-view)
-3. [User Messages](#user-messages)
+2. [Info View](#info-view) with [Focus Result Message](#focus-result-messages)
 3. [Plugin Status](#plugin-status)
 4. [Navigation Controls](#navigation-controls)
-5. [Flagging Controls](#flagging-controls)
+5. [Tagging Controls](#tagging-controls)
 6.  [Straightening Control](#straightening-control)
 7. [Keyboard Shortcuts](#keyboard-shortcuts)
-8. [Check the FAQ](#got-a-question-check-the-faq)
-9. [Buy me a coffee](#buy-me-a-coffee)
+8. [Check the FAQ](#got-a-question-check-the-faq) 
 
 
 ### Photo View
 
-The plugin uses different colors and shapes to visualize autofocus (AF) points, detected faces and subjects, and the camera's crop area. These elements are highlighted by markers displayed over the photo:<br>
+The plugin uses markers to visualize autofocus (AF) points, detected faces and subjects, and the camera's crop area. The markers are displayed over the photo and differ in color and appearance depending on the type of information they represent.
 
 <img src="images/BasicOperation1.jpg" alt="BasicOperation1" style="width: 1000px;"/>
 
-The table below summarizes the elements the plugin can display and the corresponding marker shapes and colors. On Windows, markers are displayed as solid frames; on macOS, they are displayed using corner markers*.
+The table below summarizes the different types of information the plugin can display and the corresponding marker colors and appearance. On Windows, markers are displayed as solid frames; on macOS, they are displayed using corner markers*.
 
 |                                       MAC                                       |                                         WIN                                         |       Color       | Meaning                                                                               |
 |:-------------------------------------------------------------------------------:|:-----------------------------------------------------------------------------------:|:-----------------:|---------------------------------------------------------------------------------------|
@@ -240,7 +239,7 @@ Providing the same rendering method on both platforms, ideally with a user-selec
 
 ### Info View
 
-The text pane to the right of the Photo View is divided into three sections:
+The Info View to the right of the Photo View is divided into three sections:
 
 - Image Information
 - Shooting Information
@@ -272,13 +271,12 @@ Typically, focus distance values are less accurate at short focal lengths. They 
 
 <img src="images/BasicOperation5.jpg" alt="Basic Operation 5" style="width: 1000px;"/>
 
-Example: The DoF in this capture is only about 2 cm. With the chosen aperture of f/1.8, the eyes will therefore be outside the zone of sharpness if the shot is focused on the front whiskers.
+Example: The DoF in this photo is only about 2 cm. At the selected aperture of f/1.8, the eyes will therefore be outside the zone of sharpness if focus is set on the front whiskers.
 
 
+### Focus Result Messages
 
-### User Messages
-
-The first line of text in the `Focus Information` section contains a message summarizing whether the plugin was successful in its task to detect and visualize focus points. This can be a success message (in green letters), a warning (orange) or an error message (red):
+The first line in the `Focus Information` section displays a **Focus Result Message**. It summarizes the focus information recorded by the camera and indicates whether focus was successfully achieved. The message is color-coded according to its type: green for success, orange for warnings, and red for errors.
 
 | Focus Result Message | Type | Meaning |
 |---|:-:|---|
@@ -296,19 +294,21 @@ The first line of text in the `Focus Information` section contains a message sum
 | [No camera-specific metadata found](Understanding-Focus-Results.md#no-camera-specific-metadata-found) | Error | The camera make and model cannot be identified from the available metadata. |
 | [Severe error encountered](Understanding-Focus-Results.md#severe-error-encountered) | Error | An unexpected error occurred while reading, processing, or displaying focus information. |
 
-Click on the message to learn what it means and how to deal with it in case of an error or warning.
+Each message in the table links to a detailed explanation of what it means and, where applicable, how to deal with the warning or error.
 
-You can also access this information from the plugin window by clicking the link icon 🔗 next to the message:
+You can also open the explanation for the current photo directly from the plugin window by clicking the link icon 🔗 next to the Focus Result Message:
 
 <img src="images/BasicOperation6.jpg" alt="BasicOperation6" style="width: 850px;"/>
 
 
 ### Plugin Status
 
-If errors or warnings were encountered while processing the autofocus metadata, a status message is displayed at the bottom of the text pane. You can click the `Check log` button to open the log file for more details. The log file contains detailed information about the metadata processing, such as relevant tags that were found or not found.<br>
-See [Logging](#logging) how to set up and customize logging. 
 
-For the image above, where the focus information is reported as "missing from file," the log file looks like this:
+If warnings or errors occur while processing the autofocus metadata, a status message is displayed at the bottom of the Info View. Click the `Check log` button to open the log file for more details. The log contains information about the metadata processing, including which tags were found or missing.
+
+See [Logging](#logging) for information on how to configure logging.
+
+For the example above, where the Focus Result Message is "Focus info missing from file," the log file contains the following entries:
 
 <img src="images/BasicOperation3.jpg" alt="BasicOperation3" style="width: 1000px;"/>
 
@@ -318,113 +318,114 @@ The tag `CameraSettingsVersion` has not been found which means that this file do
 
 ### Navigation Controls
 
-Use the `Next image` and `Previous image` buttons to scroll through the photos.
+Use the `Next image` and `Previous image` buttons to navigate between photos.
 
-In Lightroom, if only one photo is selected in the filmstrip, `Next image` will advance to the next photo in the _filmstrip_, and `Previous image` will advance to the previous photo in the _filmstrip_. There is no wrap-around when the beginning or end of the film strip is reached.
+When only one photo is selected in Lightroom, the buttons navigate through the filmstrip. Navigation stops at the beginning or end of the filmstrip; there is no wrap-around.
 
-To run the plugin on a specific series of photos, select those photos in Lightroom _before_ running the plugin. In this case, `Next image` will advance to the next photo in the selection, and `Previous image` will advance to the previous photo in the selection. A wrap-around occurs when the beginning or end of the film strip is reached.
+When multiple photos are selected in Lightroom before opening the plugin, navigation is restricted to those selected photos. In this case, moving past the last photo in the selection takes you back to the first, and moving backward from the first photo takes you to the last.
 
+**Note:** Navigation through the filmstrip when only one photo is selected uses the `LrSelection` namespace, which is only available in SDK version 6.0 and later. Therefore, this feature is not available in LR5.7. In LR5.7, you can navigate only through a selection of multiple photos.
 
-<u>Note</u>: _Filmstrip_ navigation uses the 'LrSelection' namespace, which is only available in SDK version 6.0 and above. Therefore, this feature is not available on LR5.7.
+### Tagging Controls
 
-### Flagging Controls
+The plugin provides controls for flagging, rating, and assigning color labels to photos directly from its interface. These controls are particularly useful when selecting photos based on focus accuracy.
 
-Users for whom focus point accuracy is critical when selecting shots now have the ability to flag, reject, rate or color images directly within the plugin. The user interface has been updated to include the relevant controls: 
-
-
-<img src="images/Settings%20-%20TaggingControlsWIN.jpg" alt="Settings - TaggingControlsWIN.jpg" style="width: 850px;"/> Windows
+<img src="images/Settings%20-%20TaggingControlsWIN.jpg" alt="Settings - TaggingControlsWIN" style="width: 850px;"/> Windows
 
 <img src="images/Settings%20-%20TaggingControlsMAC.jpg" alt="Settings - TaggingControlsMAC.jpg" style="width: 850px;"/> macOS
 
-Tagging can be performed using the same logic and [keyboard shortcuts](#keyboard-shortcuts) as in Lightroom. Pressing the Shift key during tagging moves the plugin to the next photo.
+The controls work in the same way as their Lightroom counterparts and support the same [keyboard shortcuts](#keyboard-shortcuts). Using a shortcut with `Shift` also advances the plugin to the next photo.
 
 **Notes / Restrictions:**
 
-- Although the plugin allows you to set the flag status, rating and color label of a photo, these changes are **not** reflected in the plugin's user interface. Any changes to the flag status, rating or color will be acknowledged immediately with a standard message in Lightroom, and these changes will be reflected in the filmstrip for the selected photo. **It is recommended that you adjust the sizes of the plugin window and Lightroom's filmstrip when using tagging, so that both are visible at the same time.**
+- Although the plugin allows you to change a photo's flag status, rating, and color label, these changes are **not** reflected in the plugin's user interface. Lightroom acknowledges each change immediately with a standard message, and the updated status is reflected in the filmstrip for the selected photo. **It is recommended that you adjust the sizes of the plugin window and Lightroom's filmstrip so that both are visible at the same time when using these controls.**
 
-- Use of `Shift` + `0`-`9` keyboard shortcuts require that the plugin is aware which international keyboard layout is currently used. This is necessary because the plugin cannot recognize key codes; it can only work with text input. See [Keyboard Shortcuts](#keyboard-shortcuts).<br>
-The keyboard layout in use can be configured in the plugin settings, under the `User Interface`' section, [Keyboard Layout](#keyboard-layout) setting.
-  
-- The LR SDK does not support clickable images, so all control elements must be text or text buttons. As the plugin UI displays all Unicode 'star symbol' characters as small, hardly recognizable stars, the rating controls are represented by numbers 1–5 instead.
+- Using the `Shift` + `0`–`9` keyboard shortcuts requires the plugin to know which international keyboard layout is currently in use. This is necessary because the plugin cannot recognize key codes; it can only work with text input. See [Keyboard Shortcuts](#keyboard-shortcuts).
 
-- The display of tagging controls and related keyboard shortcut operation can be disabled in the plugin settings, under section `User Interface`.
+  You can configure the keyboard layout in the plugin settings, under the `User Interface` section, using the [Keyboard Layout](#keyboard-layout) setting.
 
-- Note: Tagging features use the 'LrSelection' namespace, which is only available in SDK version 6.0 and above. Therefore, these features is not available on LR5.7 (which is still in use by a few plugin users!).
+- The Lightroom SDK does not support clickable images, so all control elements must be implemented as text or text buttons. Because the plugin UI renders Unicode star characters as small, barely recognizable symbols, the rating controls are represented by numbers 1–5 instead.
+
+- You can hide the tagging controls and disable the related keyboard shortcuts in the plugin settings, under the `User Interface` section.
+
+- **Note:** The tagging features use the `LrSelection` namespace, which is only available in SDK version 6.0 and later. Therefore, these features are not available in LR5.7.
+
 
 
 ### Straightening Control
 
-You can level the image currently displayed in the Focus Point Viewer. You can immediately review the result and undo the operation if necessary. This is the interactive counterpart of the batch ['Straighten Images'](#24-straighten-images) function. The same options and restrictions apply.
+You can straighten the photo currently displayed in the Focus Point Viewer and immediately review the result. If necessary, you can restore the previous crop settings using the `Reset` button. This control is the interactive counterpart to the batch [Straighten Images](#24-straighten-images) function. The same options and restrictions apply.
+
 
 **How the Straighten Control Works**
 
-1. Images supported by this feature have two relevant angle values associated with them:  
-   - Roll Angle – the horizontal tilt of the camera at the time the image was captured.
-   - Crop Angle – the rotation angle currently applied to the image in Lightroom.
+1. Two angle values are relevant when straightening a photo:
+   - **Roll Angle** – the horizontal tilt of the camera when the photo was taken.
+   - **Crop Angle** – the rotation angle currently applied to the photo in Lightroom.
 
 2. Both angles are measured in degrees. A negative value indicates rotation to the left, while a positive value indicates rotation to the right.
 
-3. If the camera was tilted by x° when the image was captured, applying a Crop Angle of −x° compensates for that tilt and displays the image as if the camera had been held level. 
+3. A photo is considered level when its Roll Angle is zero. If the Roll Angle is not zero, the photo needs to be rotated by the opposite angle to compensate for the camera's tilt.
 
-4. When Roll Angle and Crop Angle do not balance each other, the values are shown in red. In this state, the `Straighten` button rotates the image by the opposite of the Roll Angle, resulting in a level image.
+4. When the Roll Angle and Crop Angle do not balance each other, their values are displayed in red. In this state, clicking `Straighten` first resets the existing Crop Angle and then applies a rotation equal to the negative Roll Angle. This corrects the camera's tilt, regardless of the Crop Angle previously applied in Lightroom.
 
-5. When Roll Angle and Crop Angle are balanced, i.e., their values cancel each other, their values are highlighted in green. In this state, the `Straighten` button changes to `Reset`. Clicking `Reset` restores the crop settings that were in effect before the image was straightened.<br><br>
+5. When the Roll Angle and Crop Angle balance each other—that is, their values cancel each other out—they are displayed in green. In this state, the `Straighten` button changes to `Reset`. Clicking `Reset` restores the crop settings that were in effect before the photo was straightened.
 
+**Example: Straightening a photo that was not taken level**
 
-**Example: Straighten a photo that was not taken level**  
-
-The user opens a photo in the Focus Point Viewer. The red text displayed in the 'Straighten' control indicates that the roll and crop angles are not balanced. This means that the image was not taken level and the tilt has not been corrected. The `Straighten` button can be used to rotate the image resulting in a level image:
+When you open a photo in the Focus Point Viewer, red text in the `Straighten` control indicates that the Roll Angle and Crop Angle are not balanced. The camera's tilt has therefore not been fully compensated. You can click `Straighten` to correct the tilt:
 
 <img src="images/Straighten Control 1.jpg" alt="Straighten Control 1" style="width: 1000px;"/>
 
-The result of the straightening process is displayed in a refreshed window. The text is now displayed in green, indicating that Roll Angle and Crop Angle are balanced. The image is now level:
+The result is displayed in a refreshed window. The text is now green, indicating that the Roll Angle and Crop Angle are balanced. The photo is now level:
 
 <img src="images/Straighten Control 2.jpg" alt="Straighten Control 2" style="width: 1000px;"/>
 
-If the result is not satisfactory, it can be undone using the `Reset` button, which returns the image to its original state.
+If the result is not satisfactory, click `Reset` to restore the crop settings that were in effect before straightening.
 
-The performed edits are recorded in Lightroom's History panel:
+The edits made by the straightening operation are recorded in Lightroom's History panel:
 
 <img src="images/Straighten Control 3.jpg" alt="Straighten Control 3" style="width: 600px;"/><br><br>
 
-**Example: Straighten a photo with `Upright Level` setting already applied**  
+**Example: Straightening a photo with the `Upright Level` setting already applied**
 
-Lightroom provides various options for 'straightening' a photo. To automatically straighten a photo with respect to a horizontal tilt, apply the `Upright Level` option. This can be done either individually or during import. 
+Lightroom provides several options for straightening a photo. The `Upright Level` option automatically corrects horizontal tilt. It can be applied individually or during import.
 
-While this works quite well for photos with clear reference points representing the horizon, it can produce unexpected results for photos lacking these.
+While this works quite well for photos with clear horizontal reference lines, it can produce unexpected results when such references are missing or misleading.
 
-The `Upright Level` tool was applied to this photo of a bird on a pole, attempting to straighten it: 
+In this example, `Upright Level` was applied to a photo of a bird on a pole:
 
 <img src="images/Straighten Control 4.jpg" alt="Straighten Control 4" style="width: 1000px;"/>
 
-The text `Transform` right next to the `Crop` angle indicates that `Transform` settings have been applied to this photo. A `Transform` setting can be one of the six Upright tools, or any of the individual `Transform` settings below: 
+The text `Transform` next to the `Crop` angle indicates that Transform settings have been applied to this photo. These settings can result from one of the six Upright tools or from any of the individual Transform controls shown below:
 
 <img src="images/Straighten Control 9.jpg" alt="Straighten Control 9"/>
 
-Clearly, the `Upright Level` result is not satisfactory. The tool used the fence wire as a reference, even though it is not one.  
-Can Focus Point Viewer's Straighten tool do a better job?
+The result of `Upright Level` is clearly not satisfactory. The tool used the fence wire as a reference, even though it is not a suitable horizontal reference.
+
+Can the Focus Point Viewer's Straighten control do a better job?
 
 <img src="images/Straighten Control 5.jpg" alt="Straighten Control 5" style="width: 1000px;"/>
 
-After pressing the `Straighten` button, a warning will appear asking you to confirm whether you want to overwrite the existing `Transform` settings. These settings will not be permanently deleted, but can be restored via the `Reset` button if desired.  
+After you click `Straighten`, a warning appears asking you to confirm whether you want to overwrite the existing Transform settings. These settings are not permanently deleted; you can restore them using the `Reset` button if necessary.
 
 <img src="images/Straighten Control 6.jpg" alt="Straighten Control 6" style="width: 1000px;"/>
 
-Applying a roll angle compensation to straighten this image gives a much better result compared to using Lightroom's Upright tool. The History panel provides a detailed list of the steps taken to straighten the image, and allows you to undo this change by selecting `Reset`. 
+Applying the Roll Angle compensation produces a much better result than Lightroom's Upright tool. The History panel shows the individual steps taken during straightening and allows you to undo the changes by selecting `Reset`.
 
 <img src="images/Straighten Control 7.jpg" alt="Straighten Control 7"/><br><br>
 
+**Example: Roll Angle information is not available in the metadata**
 
-**Example: Roll Angle information is not present in metadata**
-
-For images that cannot be straightened because Roll Angle information is unavailable, the text is displayed in black and the control is disabled. Hovering the mouse pointer over the text displays a tooltip explaining the reason (e.g. unsupported camera model or missing Roll Angle information).
+If a photo cannot be straightened because Roll Angle information is unavailable, the text is displayed in black and the control is disabled. Hovering over the text displays a tooltip explaining the reason, such as an unsupported camera model or missing Roll Angle information.
 
 <img src="images/Straighten Control 8.jpg" alt="Straighten Control 8" style="width: 1000px;"/>
 <br><br>
 
+
 ### Keyboard Shortcuts
 
-To simplify operation of the plugin, keyboard shortcuts are supported. These shortcuts can be used to perform all actions associated with the user interface, meaning you can operate the plugin entirely with the keyboard and never need to touch the mouse.
+Keyboard shortcuts allow you to navigate between photos and perform the actions available in the Focus Point Viewer without using the mouse. The following table lists all available shortcuts.
 
 | Action                                      | Keyboard shortcuts |
 |---------------------------------------------|--------------------|
@@ -432,55 +433,54 @@ To simplify operation of the plugin, keyboard shortcuts are supported. These sho
 | Previous image                              | `-`                |
 | Next image                                  | `+`, `Spacebar`    |
 | **Flagging**                                | &nbsp;             |
-| Flag photo as a pick                        | `P`                |
-| Flag photo as a pick and go to next photo   | `Shift`+`P`        |
-| Flag photo as a reject                      | `X`                |
-| Flag photo as a reject and go to next photo | `Shift`+`X`        |
-| Unflag photo                                | `U`                |
-| Unflag photo and go to next photo           | `Shift`+`U`        |
+| Mark photo as a Pick                        | `P`                |
+| Mark photo as a Pick and go to next photo   | `Shift`+`P`        |
+| Mark photo as a Reject                      | `X`                |
+| Mark photo as a Reject and go to next photo | `Shift`+`X`        |
+| Remove flag                                 | `U`                |
+| Remove flag and go to next photo            | `Shift`+`U`        |
 | **Rating**                                  | &nbsp;             |
-| Set star rating                             | `1`-`5`            |
-| Set star rating and go to next photo        | `Shift`+`1`-`5`    |
+| Set rating                                  | `1`-`5`            |
+| Set rating and go to next photo             | `Shift`+`1`-`5`    |
 | **Color**                                   | &nbsp;             |
-| Assign a red label                          | `6`                |
-| Assign a yellow label                       | `7`                |
-| Assign a green label                        | `8`                |
-| Assign a blue label                         | `9`                |
-| Assign a color label and go to next photo   | `Shift`+`6`-`9`    |
+| Assign red color label                      | `6`                |
+| Assign yellow color label                   | `7`                |
+| Assign green color label                    | `8`                |
+| Assign blue color label                     | `9`                |
+| Assign color label and go to next photo     | `Shift`+`6`-`9`    |
 | **Straighten**                              | &nbsp;             |
 | Straighten image                            | `S`                |
-| Reset crop (Undo straightening)             | `R`                |
+| Reset crop (undo straightening)             | `R`                |
 | **Screen Modes (V4 only)**                  | &nbsp;             |
 | Direct View                                 | `D`                |
 | Preview Image                               | `V`                |
 | Export Image                                | `E`                | 
 | **Miscellaneous**                           | &nbsp;             |
-| Downsize Window by one size                 | `<`                |
-| Upsize Window by one size                   | `>`                |
+| Decrease window size                        | `<`                |
+| Increase window size                        | `>`                |
 | Open User Manual                            | `M`                |
 | Open Frequently Asked Questions (FAQ)       | `H`                |
 | Understanding Focus Results                 | `?`, `F`           |
 | Check Log                                   | `L`                |
-| Close                                       | `C `               |
+| Close                                       | `C`                |
 
+#### Important Technical Note on Keyboard Shortcuts
 
-#### IMPORTANT Technical Note on keyboard shortcuts: 
+The Lightroom SDK does not support native handling of keyboard events in plugin dialogs. To work around this limitation, the plugin captures keyboard shortcuts through a designated text input field. This approach has some limitations, which are explained below.
 
-The Lightroom SDK does not support the native handling of keyboard events in modal dialogs, so the plugin uses a "trick" to implement keyboard shortcuts. This approach has certain limitations, which are described here for a better understanding.
+The plugin can only process text input; it cannot recognize key codes. When you press a keyboard shortcut, such as `P` to set a photo as a Pick or `+` to navigate to the next image, the character is entered into the designated input field. If it matches a defined shortcut, the corresponding action is performed.
 
-Due to limitations in the LR SDK, the plugin can only work with text input and cannot recognize key codes. Keyboard shortcuts entered by the user, such as 'P' for 'Set as Pick' or '+' for 'Next Image', are collected as text in a designated input field. If the character entered corresponds to a defined shortcut, the related action is performed. 
+**Arrow keys, function keys, Esc, Return, and similar keys do not produce text input.** Consequently, shortcuts are limited to printable ASCII characters.
 
-**Arrow keys, Function keys, Esc, Return, etc. do not change text input, so the choice of hotkeys is limited to text (i.e. printable ASCII characters).**
+This approach works as long as the input field retains keyboard focus.
 
-This approach is effective as long as the keyboard focus remains on the input field.
+**Windows:** Keyboard focus is lost when you press `Tab` or click the photo. Clicking other controls does not remove focus, so you can continue using keyboard shortcuts while operating the plugin with the mouse.
 
-In Windows, only pressing the Tab key or clicking on the photo will remove the focus from the input field. As a result, further keyboard input will not be recognized. Mouse operation does not remove the focus.
+**macOS:** Clicking any control, such as a button, link, or tagging icon, removes focus from the input field. Since the interface contains many different controls, it can be difficult to combine mouse operation and keyboard shortcuts when working on the same photo.
 
-On macOS, clicking on any control (such as a button, link or tagging icon) removes the focus from the input field. Given the large number of different controls, it is difficult to perform operations using keyboard shortcuts and the mouse simultaneously on the same image.
+By default, the input field is visible to indicate when it has lost focus. To resume using keyboard shortcuts, click the field again.
 
-By default, the input field is visible to indicate when it has lost focus. To continue working with keyboard shortcuts, you need to click the field again.
-
-You can configure the size of the text input field, including the labeling, in the [plugin settings](#text-input-field-for-keyboard-shortcuts).
+You can customize the appearance and size of the input field in the [plugin settings](#text-input-field-for-keyboard-shortcuts).
 
 
 ### Got a question? Check the FAQ!
@@ -497,99 +497,110 @@ Payments are processed securely via PayPal or credit/debit card, and no account 
 
 ## 2.3 Metadata Viewer
 
-The Metadata Viewer enables you to interactively explore all the information recorded by the camera when the picture was taken. This goes far beyond what Lightroom or even the Focus Point Viewer covers. In short, it contains all the information that ExifTool knows.
+The Metadata Viewer allows you to explore the metadata recorded in an image file. It provides access to a much wider range of information than is available in Lightroom or the Focus Point Viewer, including all metadata tags that ExifTool can extract.
 
-Library Module:<br>
+**Library module:**  
 `Library → Plug-in Extras → Show Metadata`
 
-Develop Module:<br>
+**Develop module:**  
 `File → Plug-in Extras → Show Metadata`
 
-Metadata can be filtered by group, key or value search terms. The filter accepts pattern matching with the well-known "magic characters":
+The metadata list can be filtered by group, tag name (key), or value. The filters support pattern matching using the following special characters:
 
- | Char  | Meaning                                        |
- |:-----:|------------------------------------------------|
- |   .   | any character                                  |
- |   +   | one or more repetitions of previous character  |
- |   *   | zero or more repetitions of previous character |
- |   ^   | start of string                                |
- |   $   | end of string                                  |
+| Character | Meaning |
+|:---------:|---------|
+| `.` | Any character |
+| `+` | One or more repetitions of the preceding character |
+| `*` | Zero or more repetitions of the preceding character |
+| `^` | Start of string |
+| `$` | End of string |
 
-Note:
-The plugin is written in the Lua programming language and uses Lua string.find() for filtering. This function supports "Lua patterns", so you can use even more [sophisticated pattern matching](https://www.lua.org/pil/20.2.html). However, for filtering a simple EXIF data output, basic pattern matching should be more than sufficient.
 
-For further processing as text, the full metadata (retrieved via 'exiftool -a -u -sort <file>') can also be opened in a text editor.
+**Note:** The plugin uses Lua's `string.find()` function to filter metadata. This function supports Lua patterns, which offer more advanced pattern matching than the special characters listed above. For details, see the [Lua documentation on patterns](https://www.lua.org/pil/20.2.html). However, the basic patterns described here should be sufficient for most metadata searches.
 
-Let's look at an example how to use it - a shot of a White-tailed Eagle: 
+Clicking the `Open as text` button opens the full metadata output in your default text editor.
+
+**Technical note:** The metadata displayed in the viewer corresponds to the output of `exiftool -a -u -sort <file>`. The options tell ExifTool to include duplicate and unknown tags and sort the output.
+
+**Example** 
+
+Let's look at an example using a photo of a White-tailed Eagle:
 
 <img src="images/metadata1.jpg" alt="Metadata 1" style="width: 1000px;"/>
 
-I can still remember that, when I took the shot, the eagle was quite close by and not flying very high. But I want to know exactly what the heigth was.
+I still remember that the eagle was quite close when I took this shot and wasn't flying very high. But I wanted to find out exactly how high it was:
 
-My OM-1 camera records the roll and pitch angles, which define the tilt of the camera in the horizontal and vertical planes. We are looking for the pitch angle. We can either scroll through the entire list of metadata and search for the relevant tag:
+My OM-1 camera records the roll and pitch angles, which describe the camera's tilt in the horizontal and vertical planes. In this case, we're interested in the pitch angle.
+
+We could scroll through the entire metadata list and look for the relevant tag:
 
 <img src="images/metadata2.jpg" alt="Metadata 2" style="width: 800px;"/>
 
-Or we filter the list by showing only tags than contain 'angle'
+Or we could filter the list to show only tags containing the word `angle`:
 
 <img src="images/metadata3.jpg" alt="Metadata 3" style="width: 800px;"/>
 
-The pitch angle is 4.1°, which means that it's height was approximately 50m * sin(4.1°) ~ 3.60m. Quite close for such a majestic bird!
+The pitch angle is 4.1°. Assuming a distance of approximately 50 m, the height difference is about 50 m × sin(4.1°) ≈ 3.60 m. Quite close for such a majestic bird!
+
 
 <br>
 
 ## 2.4 Straighten Images
 
-To straighten a selection of photos in **batch mode**, run
+To straighten a selection of photos in batch mode, choose:
 
-Library Module:<br>
+**Library module:**  
 `Library → Plug-in Extras → Straighten Images`
 
-Develop Module:<br>
+**Develop module:**  
 `File → Plug-in Extras → Straighten Images`
 
-This function reads the camera's roll angle from the metadata of selected photos one by one and applies the corresponding crop rotation to compensate for the camera's tilt.
+The function reads the camera's roll angle from the metadata of each selected photo and applies the corresponding crop rotation to compensate for the camera's tilt.
 
-Manually straightening individual images is not difficult, and Lightroom also supports automatic straightening using the `Transform` tool. However, Straighten Images is particularly useful for straightening a series of photos taken in burst mode, such as wildlife, sports or action shots. This is particularly useful when the scene lacks clear horizontal or vertical reference lines for you—or Lightroom's `Upright` tool—to use when straightening the image.
+While manually straightening individual photos is straightforward, and Lightroom also offers automatic straightening through its `Transform` tool, Straighten Images is particularly useful for correcting a series of photos taken in burst mode, such as wildlife, sports, or action shots. It is especially helpful when a scene lacks clear horizontal or vertical reference lines that you—or Lightroom's `Upright` tool—could use to straighten the image.
 
-As this function relies on the presence of the `RollAngle` tag in metadata, its application is limited to [certain cameras that record this information](Compatibility.md#cameras-that-support-straighten-images).
+Since the function relies on the `RollAngle` metadata tag, it is supported only by [certain cameras that record this information](Compatibility.md#cameras-that-support-straighten-images).
 
-**Note:** The Straighten Images feature is not available for LR5, since version 5.x of the Lightroom SDK does not yet support the required functionality.
+**Note:** Straighten Images is not available in LR5 because Lightroom SDK version 5.x does not support the required functionality.
 
 
-### Example
+**Example**
 
-The photo has a roll angle of 2.5°. Applying a crop angle of −2.5° compensates for the tilt. Please note that a non-zero crop angle will change the crop of the photo. Straightening the photo will result in the corners being lost.
+The photo has a roll angle of 2.5°. Applying a crop angle of −2.5° compensates for the camera's tilt. As rotating the photo changes its boundaries, Lightroom adjusts the crop to remove the empty areas at the corners.
 
-Using the Straighten Images tool produces the same result as entering the roll angle compensation manually in Lightroom's 'Crop & Straighten' tool. You can then modify or even revert the compensation as desired.
+The screenshot below shows the result in Lightroom's `Crop & Straighten` tool. The original image boundaries are visible alongside the straightened crop.
+
+Using Straighten Images produces the same result as manually entering the roll angle compensation in Lightroom. You can then modify the crop angle or revert the correction as desired.
 
 <img src="images/Straighten%201.jpg" alt="User Interface" style="width: 1000px;"/>
 
 
 ### Operation
 
-To use Straighten Images, select the photos you want to straighten and open Plug-in Extras > Straighten Images.
+After selecting the photos, choose `Straighten Images` from the `Plug-in Extras` menu.
 
-The plugin then processes all the selected photos, retrieving `RollAngle` information from their metadata if available, and applies the relevant correction by adjusting the crop angle of each photo. The standard progress bar in the top-left corner of Lightroom shows the progress of the operation. You can interrupt the process by clicking the 'x' icon to the right of the progress bar.
+The plugin processes the selected photos one by one. For each photo, it retrieves the `RollAngle` value from the metadata, if available, and applies the corresponding correction by adjusting the crop angle.
+
+Lightroom's standard progress bar in the top-left corner shows the progress of the operation. You can interrupt the process by clicking the `x` icon next to the progress bar.
 
 <img src="images/Straighten%202.jpg" alt="User Interface" style="width: 1000px;"/>
 
-By default, the plugin notifies you of successful completion of the process with a 'bezel' — a brief pop-up window — upon completion.
+By default, a brief pop-up notification confirms successful completion of the process.
 
 <img src="images/Straighten%203.jpg" alt="User Interface" style="width: 1000px;"/>
 
-If any of the selected photos cannot be straightened, a dialog will provide a summary. You can configure the conditions that trigger this window.
+If any photos cannot be processed, or if warnings or errors occur, a dialog displays a summary of the results. Photos may be skipped when existing crop or Transform settings are protected from overwriting, or when the required correction falls outside the configured angle limits. You can configure the conditions under which this dialog appears.
 
 <img src="images/Straighten%204.jpg" alt="User Interface" style="width: 1000px;"/>
 
-If you need more detailed information, click `See details` to open the log file:
+For more detailed information, click `See details` to open the log file:
 
 <img src="images/Straighten%205.jpg" alt="User Interface" style="width: 1000px;"/>
 
 
 ### Customization
 
-Various options allow you to customize and fine-tune the process of Straighten Images:
+The following options let you control how Straighten Images handles existing crop and Transform settings and define the range of roll angles for which corrections are applied.
 
 <img src="images/Straighten%206.jpg" alt="User Interface"/>
 
@@ -598,147 +609,160 @@ For a detailed explanation of these settings, see [Straightening Options](#strai
 
 ### Keyboard Shortcut
 
-The FocusPointsHotkey script files and precompiled executables have been extended by a third keyboard shortcut `Ctrl NumpadSub`.
-
+The FocusPointsHotkey scripts and precompiled executables also support the `Ctrl + Numpad -` keyboard shortcut to run Straighten Images.
 
 ### General Remarks
 
-The quality of the result of straightening depends essentially on two factors:
+The quality of the straightening result depends primarily on two factors:
 
-- Precision of roll angle measurement by the camera
-- Accuracy of the camera's level gauge adjustment
+- The accuracy of the camera's roll angle measurement
+- The accuracy of the camera's level gauge calibration
 
-The benefits of straightening photos of man-made structures can be limited. In such cases, accurate leveling is often required, as well as compensation for vertical tilt.
+Straightening photos of man-made structures can be less straightforward. In these cases, precise leveling is often important, and correcting horizontal tilt alone may not be sufficient. Vertical perspective distortion may also need to be corrected.
 
-Conversely, the Straighten Images feature is extremely useful for genres such as nature, wildlife, sports and action photography. It is not uncommon to find that there is no clear reference information to help you straighten images manually. This feature is also useful for burst shoots, such as photographing birds in flight, when it is easy to tilt the camera while tracking your subject.
+By contrast, Straighten Images is particularly useful for nature, wildlife, sports, and action photography. In these genres, photos often lack clear horizontal or vertical reference lines that could be used for manual straightening. The feature is also useful for burst sequences, such as photographing birds in flight, when tracking a moving subject can easily cause the camera to tilt.
 
-The plugin generally produces better and more reliable level correction results than Lightroom's `Upright` tool. This is because it responds directly to horizontal camera imbalance. `Upright` looks for straight lines in a photo and uses them as a reference point to straighten the image. However, if there are structures in an image that are not actually straight, the result will be incorrect.
+The plugin can often produce more reliable horizontal leveling than Lightroom's `Upright Level` tool because it uses the camera's recorded roll angle rather than trying to identify straight lines in the photo. This can be an advantage when the scene contains lines or structures that are not actually level. Lightroom's `Upright Level` tool may mistake such elements for a reference and produce an incorrect result.
 
-Lightroom `Upright Level`:
+**Comparison using Lightroom's `Upright Level`:**
+
 <img src="images/Straighten%207.jpg" alt="User Interface" style="width: 1000px;"/>
 
-Focus Point Viewer's Straighten Images function:
-<img src="images/Straighten%208.jpg" alt="User Interface" style="width: 1000px;"/>
+**Using Focus Point Viewer's Straighten Images function:**
 
+<img src="images/Straighten%208.jpg" alt="User Interface" style="width: 1000px;"/>
 <br>
 
 ## 2.5 Configuration and Settings
 
-Selecting 'Focus Point Viewer' from the list of installed plugins (`Library → File → Plug-in Manager`) opens the plugin's settings page:
+To open the plugin's settings, select Focus Point Viewer from the list of installed plugins in Lightroom's Plug-in Manager:
 
-<img src="images/Plugin Options.jpg" alt="Plugin Options" style="width: 750px;"/>
+**Library module:**<br>
+`Library → File → Plug-in Manager`
 
-The plugin settings are organized into sections. If you are unsure about the meaning of a particular setting or group of settings, click the `[?]` symbol to view its description in this manual. If `[?]` is located near the  border of the settings window, it represents a group of settings; otherwise, it refers to a single setting. 
+The settings page is organized into sections. If you are unsure what a particular setting does, click the [?] symbol next to it to open the corresponding explanation in this manual. A [?] symbol near the border of the settings window refers to a group of settings; otherwise, it refers to an individual setting.
+
+<img src="images/Plugin Options.jpg" alt="Plugin Options"/>
 
 
 ### Screen Scaling
 
  **_Display scale factor_**. Windows only. Default setting: `Auto`
 
-The drawing routines used on Windows are not aware of any display scale factor that may have been applied to the Windows configuration (_Settings → Display → Scale_). In order to avoid that the plugin window gets bigger than the screen size, the plugin has to reverse this scaling when calculating the size of the dialog window.
+Windows' display scaling settings affect the size of the plugin window. The plugin therefore needs to take the system's display scale factor into account when calculating the dimensions of its dialogs, ensuring that they fit on the screen.
 
- The `Auto` setting causes the plugin to scale its windows in sync with a system scale factor. Optionally, a predefined fixed scale value can be selected, which avoids a registry access via an external command (REG.EXE) on each call of the plugin. The meaning of the predefined values 100%, 125%, 150%, etc. is the same as in the Windows Settings dialog. I.e. to undo a system-wide zoom of 150%, the same value '150%' must be selected from the drop-down list.
+With `Auto`, the plugin detects the system scale factor automatically and adjusts its window dimensions accordingly.
+
+Alternatively, you can select a fixed scale factor (100%, 125%, 150%, etc.) matching the value configured in Windows under Settings → System → Display → Scale. This avoids querying the Windows registry through the external REG.EXE command each time the plugin is opened.
 
 
 ### User Interface Settings
 
-This section is new in version 3.2. It contains several settings that can be used to customize the appearance and functionality of the plugin's user interface.
+This section contains settings that let you customize the appearance and functionality of the plugin's user interface.
 
 <span id="size-of-plugin-window"></span>
 **_Size of plugin window_**. Default setting: `L`<br>
-This setting allows you to customize the size of the plugin window:
+This setting lets you choose the size of the plugin window:
 
 <img src="images/Settings%20-%20Window%20Size.jpg" alt="Settings - Window Size"/>
 
-There are eleven sizes to choose from, ranging from `XS` (40%) to `4XL` (90%). The percentage determines the size of the displayed photo relative to the dimensions of the Lightroom application window.
+There are eleven sizes to choose from, starting with XS (40%) and going up to 4XL (90%). The percentage determines the size of the displayed photo relative to the dimensions of the Lightroom application window.
 
-You can also change the plugin window size while it is open by using `<` and `>` keyboard shortcuts to make it bigger or smaller.
+You can also change the window size while the plugin is open by using the < and > keyboard shortcuts.
 
-In the Metadata Viewer, this setting determines the height of the dialog. The width is determined by the header line, which includes the two filter entry fields and the hint text. 
+In the Metadata Viewer, this setting determines the height of the dialog. Its width is determined by the header line, which contains the two filter fields and the hint text.
+
 
 <span id="text-input-field-for-keyboard-shortcuts"></span>
 **_Appearance of text input field for keyboard shortcuts_**. Default setting: `Regular`<br>
-To make keyboard shortcuts more transparent and intuitive to use, the text input field that captures them is now visible by default. For a more detailed explanation, see xxx.
-This setting can be used to customize the appearance of the input field:
+The text input field used to capture keyboard shortcuts is visible by default, making it easier to see whether it has [keyboard focus](#important-technical-note-on-keyboard-shortcuts).
 
-<img src="images/Settings%20-%20TextInputSetting.jpg" alt="Settings - TextInputSetting"/>
+<img src="images/Settings%20-%20TextInputSetting%201.jpg" alt="Settings - TextInputSetting"/>
 
-- Invisible. This is self-explaining
-- Small. A narrow input field without labeling
-- Regular. An input field that can display a minimum of 10 characters, along with a label containing a link to the 'Keyboard Shortcuts' section of the user manual.
+You can customize its appearance using the following options:
+- Invisible: Hides the input field.
+- Small: Displays a narrow input field without an `Input` text label.
+- Regular: <br>
+    <img src="images/Settings%20-%20TextInputSetting%202.jpg" alt="Settings - TextInputSetting"/>  
+  Displays a larger input field that can accommodate at least 10 characters, along with a text label and a link to the [keyboard shortcuts section](#keyboard-shortcuts) of the manual.<br>
 
 <span id="truncate-or-wrap-long-strings"></span>
 **_Truncate or wrap long strings_**. Default setting: `On`, `32` characters<br>
-This setting enables you to specify whether long strings, such as metadata values or file names, should be truncated in the display. You can choose the truncation limit, which can be set between 10 and 100 characters. A truncated string is marked with the symbol '...' at the end. The full text can be seen in the tooltip that appears when you hover over a truncated string with the mouse.
+This setting determines how long strings, such as metadata values or file names, are displayed. When enabled, strings longer than the specified limit are truncated. You can set the limit to between 10 and 100 characters.<br>
+Truncated strings end with an ellipsis (...). The full text is available in a tooltip when you hover over the string with the mouse. A few selected metadata tags are displayed with line wrapping instead.
 
 <span id="enable-controls-for-straightening"></span>
 **_Enable controls for straightening_**. Default setting: `On`<br>
-If you don't need the controls for straightening photos in the Focus Point viewer, and you want to avoid overloading the navigation bar, use this setting to hide the straightening controls and disable the related keyboard shortcuts. 
+Turn this setting off to hide the straightening controls in the Focus Point Viewer and disable the related keyboard shortcuts.
 
 <span id="enable-controls-for-tagging"></span>
 **_Enable controls for tagging_**. Default setting: `On`<br>
-If you don't need the controls for flagging, rating or coloring photos in the Focus Point viewer, and you want to avoid overloading the navigation bar, use this setting to hide the tagging controls and disable the related keyboard shortcuts. 
+Turn this setting off to hide the tagging controls in the Focus Point Viewer and disable the related keyboard shortcuts.
 
 <span id="keyboard-layout"></span>
-**_Keyboard layout_**. Default setting: empty<br>
-The keyboard shortcuts for flagging, rating and coloring are the same as those used in Lightroom, including the `Shift` combinations that perform an action and advance to the next photo. Since the plugin cannot recognize key codes and can only work with text input, using the `Shift` + `0`-`9` keyboard shortcuts requires the plugin to be aware of the currently used international keyboard layout.<br>
-The predefined options cover a large percentage of the available layouts, and more can be added on request. In this specific context, it is important to note that the term 'layout' refers only to the codes produced by the `0`–`9` keys in the top row, and not to the entire keyboard.
-<br><br>
+**_Keyboard layout_**. Default setting: `""`<br>
+The keyboard shortcuts for flagging, rating, and assigning color labels are the same as those used in Lightroom, including the `Shift` combinations that perform an action and advance to the next photo.<br>
+Because the plugin can process only text input and cannot recognize key codes, it needs to know which keyboard layout is in use to interpret the `Shift` + `0`–`9` shortcuts correctly.<br>
+The predefined options cover a wide range of keyboard layouts. Additional layouts can be added on request. Note that, in this context, _keyboard layout_ refers only to the characters produced by the `0`–`9` keys in the top row of the keyboard, not to the entire keyboard layout.
+
 <img src="images/Settings%20-%20KeyboardLayoutSettings.jpg" alt="Settings - KeyboardLayoutSettings"/>
 <br>
 
 **_Preview Image_**<br>
-These two settings determine how the image displayed by the Focus Point Viewer (i.e. the photo with markings overlaid) is produced on a Windows PC. Generating a preview image can significantly impact the time taken to open the plugin window. Tweaking these settings can optimize the time required for preview generation.
-
-See [How to reduce long wait times when opening the plugin window on Windows](#how-to-reduce-long-wait-times-when-opening-the-plugin-window-on-windows) for a detailed explanation of the settings and the context in which they are used.
+These two settings control how the image displayed in the Focus Point Viewer (the photo with markers overlaid) is generated on Windows. The time required to generate this image can significantly affect how long it takes for the plugin window to open.<br>
+See [How to reduce long wait times when opening the plugin window on Windows](#how-to-reduce-long-wait-times-when-opening-the-plugin-window-on-windows) for a detailed explanation of these settings and how they affect preview generation.
 
 
 ### Viewing Options
 
-<span id="size-of-focus box"></span>
-**_Size of focus box for 'focus pixel' points_**. Default setting: `Red`<br>
-Depending on the camera maker and model, focus points may have a dimension (width and height) or they may be represented by a 'focus pixel'. For focus points that have a dimension, a box with the specified width and height is displayed. For 'focus pixel' points you can choose how to display them: small box or medium/large with a center dot.
+**_Color for active AF points_**. Default setting: `Red`<br> You can choose between three colors for displaying active focus points: red, green, and blue.
 
-**_Color of in-focus points_**. Default setting: `Medium`<br> You can choose between three different colors for the presentation of focus point boxes: red, green and blue.
+<span id="size-of-focus box"></span>
+**_Size of focus box for 'focus-pixel' points_**. Default setting: `Medium`<br>
+Depending on the camera maker and model, focus points may be reported with dimensions (width and height) or as a focus-pixel, which provides only a position (x, y).<br>
+For focus points with dimensions, the plugin displays a marker using the size reported by the camera. For focus-pixels, you can choose how they are displayed: as a small box, or as a medium or large box with a center dot.
+
 
 ### Logging
 
 **_Level of information to be logged_**. Default setting: `Auto`
 
-Logging involves recording the events and messages produced by the plugin while it is running. You can think of the log as a digital journal or 'black box flight recorder' — it keeps a detailed, chronologically ordered record of what happened, when it happened and the state that the plugin was in.
+Logging records events and messages generated while the plugin is running. The log file provides a chronological record of what happened and can be useful for troubleshooting, analyzing performance, and diagnosing unexpected behavior.
 
-The logging feature in Focus Point Viewer is used for various purposes:
+In Focus Point Viewer, logging serves three main purposes:
 
-1. Provide additional information to explain error messages and warnings in more detail, for instance:<br>
-   - why focus points cannot be displayed for a photo
+1. Provide additional details about warnings and errors, for example:<br>
+   - Why focus points cannot be displayed for a photo
      * [No focus points recorded](Troubleshooting_FAQ.md#no-focus-points-recorded)
      * [Focus info missing from file](Troubleshooting_FAQ.md#focus-info-missing-from-file)
-   - when [straightening images in batch mode](#24-straighten-images)
+   - Details about processing when [straightening images in batch mode](#24-straighten-images)
 
    ⇒ Recommended logging level: `Auto`
 
-2. Provide details on the time it takes to open the dialog. You can use this information to tweak settings that [control preview image generation](#how-to-reduce-long-wait-times-when-opening-the-plugin-window-on-windows)<br>
+
+2. Measure the time required to open the plugin window. The log provides timing information that can help you fine-tune the settings that [control preview image generation](#how-to-reduce-long-wait-times-when-opening-the-plugin-window-on-windows)<br>
    ⇒ Recommended logging level: `Auto` or `Info`
  
-3. Gather information to help the developer figure out what went wrong if the plugin does not work as expected:
+
+3. Help the developer diagnose unexpected behavior. If the plugin does not work as expected, the log can provide information needed to identify the cause, for example:
    - [Severe error encountered](Troubleshooting_FAQ.md#severe-error-encountered)
-   - the plugin reports an unexpected error
+   - Other unexpected errors reported by the plugin
    
    ⇒ Recommended logging level: `Debug`
    
-Log messages are categorized by log level (severity). Selecting a logging level causes messages at that level and at higher severity levels to be written to the log file. The available levels, from lowest to highest, are:
+Log messages are assigned a severity level. When you select a logging level, messages at that level and all higher severity levels are written to the log file. The available levels, from lowest to highest, are:
 
    | Level     | Information logged                                                              |
    |-----------|---------------------------------------------------------------------------------|
    | None      | No logging output. No log file created.                                         |
    | Error     | Error messages.                                                                 |
-   | Warning   | Errors + warnings                                                               |
-   | Info      | Errors + warnings + information on progress and intermediate results            |
-   | Debug     | Errors + warnings + information + debug information. No noticeable slowdown.    |
+   | Warning   | Errors and warnings                                                               |
+   | Info      | Errors, warnings and information about progress and intermediate results            |
+   | Debug     | Errors, warnings, information and debug details. No noticeable slowdown.    |
    | Full      | Full debug information, including complete EXIF data. May slow down the plugin. |
    | Auto*     | Same as 'Info'. Recommended setting. No noticeable slowdown.                    |
 
-\* * With `Auto`, logging starts with an empty log file for each image. Therefore, the log file will contain information only for the current or most recently processed photo. With all other logging levels, the log file is emptied when the plugin starts executing.
+\* With `Auto`, the log file is cleared for each image processed. As a result, it contains information only for the current or most recently processed photo. With all other logging levels, the log file is cleared when the plugin starts.
 
 With `Auto`, the `Check log` button is displayed only if errors or warnings occurred:
 
@@ -748,9 +772,9 @@ For all other logging levels, the `Check log` button is always displayed:
 
 <img src="images/Logging%20-%20Information%20collected.jpg" alt="User Interface"/>
 
-The log file is named `FocusPoints.log` and is located in Lightroom's `LrClassicLogs` folder. You can open the file directly in an application associated with `.log` files (e.g. a text editor) by clicking the `Check log` button.  
+The log file is named `FocusPoints.log` and is stored in Lightroom's `LrClassicLogs` folder. Clicking the `Check log` button opens the file in the default application associated with `.log` files, such as a text editor.
 
-Alternatively, you can locate the file in the plugin settings. Clicking the `Show file` button will open an Explorer or Finder dialog with the file selected: 
+Alternatively, you can locate the log file in the plugin settings. Click `Show file` to open an Explorer or Finder window with the file selected:
 
 <img src="images/Logging%20-%20Plugin%20log.jpg" alt="User Interface"/>
 
@@ -762,40 +786,45 @@ These settings control how [Straighten Images](#24-straighten-images) operates:
 
 <img src="images/Settings%20-%20Straightening%20Options.jpg" alt="User Interface"/>
 
+
 **_Overwrite existing crop angle setting_**. Default setting: `Off`<br>
-Roll angle compensation will be applied, even if the photo has already been rotated using Lightroom's Crop & Straighten tool. The straightening angle replaces the rotation (crop) angle rather than being added to it. If `Display warning` is selected, a dialogue box will appear in interactive mode to confirm the overwrite.
+Enable this option to apply roll angle compensation even if the photo already has a crop angle set in Lightroom's `Crop & Straighten` tool. The existing crop angle is replaced by the straightening angle, rather than having the two angles added together.<br>
+If `Display warning` is selected, a dialog appears in interactive mode and asks you to confirm the overwrite.
 
 **_Overwrite existing `Transform` settings_**. Default setting: `Off`<br>
-Roll angle compensation will be applied, even if the photo has `Transform` settings, such as `Upright`, applied. If `Display warning` is selected, a dialogue box will appear in interactive mode to confirm the overwrite.
+Enable this option to apply roll angle compensation even if the photo already has `Transform` settings applied, such as one of Lightroom's `Upright` modes or individual `Transform` adjustments.<br>
+If `Display warning` is selected, a dialog appears in interactive mode and asks you to confirm the overwrite.
+
 
 **_Apply straightening only for angles between x and y_**. Default setting: `Off`<br>
-Roll angle compensation will only be applied for angles within the range of x to y degrees.  
-You can use this option to define a threshold to prevent small, often invisible, corrections from triggering Lightroom cropping. You can also set an upper limit for straightening angles. For example, if a photo has been taken with the camera tilted 25° horizontally, this is likely to be a deliberate creative choice rather than an unintended tilt. The lower and upper limits apply to both camera directions. (In Lightroom's Crop & Straighten tool, positive values rotate the image clockwise and negative values rotate it counterclockwise).
+Enable this option to restrict roll angle compensation to a specified range of angles.<br>
+The lower limit prevents small, often barely noticeable camera tilts from triggering Lightroom cropping. The upper limit lets you exclude larger angles that may represent an intentional creative choice rather than an unintended camera tilt. For example, a photo taken with the camera tilted 25° horizontally might be intended to look that way.<br>
+Both limits apply symmetrically to positive and negative roll angles. In Lightroom's `Crop & Straighten` tool, positive values rotate the image clockwise and negative values rotate it counterclockwise.
   
 Example:  
 Applying straightening only for angles between 0.2° and 10° means that no straightening (and cropping) will occur for angles between -0.2° and 0.2°, or for angles outside the range of -10° to 10°.  
 
 **_Apply calibration offset_**. Default setting: `Off`<br>
-If you are straightening photos captured using an improperly calibrated level gauge, you can specify a calibration offset in degrees here. This offset will be added to the roll angle compensation to compensate for the incorrect calibration of the level gauge. 
+If your camera's level gauge is not correctly calibrated, you can specify an offset in degrees to compensate for the resulting measurement error. This offset is added to the roll angle compensation applied by the plugin when straightening photos.
 
 **_Condition to open the summary dialog when straightening is complete_**. Default setting: `Skipped Images`<br>
-Select the minimum severity level that opens the summary dialog at the end of the straightening process. The dropdown list shows the available conditions in ascending order of criticality.
+Select the minimum condition that will trigger the summary dialog at the end of the straightening process. The available options are listed in order of increasing severity.
 
-Example:  
-The default setting, 'Skipped Images', will trigger the summary to show for skipped images, as well as warnings and errors that occurred during the process. Selecting the 'Errors' setting will only show the summary for errors that occurred, but not for warnings or skipped images.
+For example, the default setting, `Skipped Images`, displays the summary if any images were skipped or if warnings or errors occurred. Selecting `Errors` displays the summary only if errors occurred; skipped images and warnings alone will not trigger it.
 
 
 ### Update Check
 
-The plugin checks for an updated version that is available to download.
-If so, this will be highlighted, and you can click the `Open URL` button to access the latest version's release notice. Follow the [installation instructions](#21-installation) to install the update.
+The plugin checks for updates while it is running by retrieving information about the latest release from GitHub. Due to limitations of the Lightroom SDK, this part of the update check cannot be performed from the plugin's settings page.
 
-The availability of an update will be indicated:
-- on the plugin's settings page (see above)
-- in the 'Plug-in status' section of the text pane (provided the `Display message` checkbox is selected)
+Instead, the settings page displays the result of an update check performed while the plugin was running. If an update is available, you can click the `Open URL` button to view the corresponding release notice on GitHub. Follow the [installation instructions](#21-installation) to install the update.
+
+The availability of an update is also indicated:
+
+- in the `Plugin Status` section of the Info View, provided the `Display message` checkbox is selected
 - in the log file
 
-<img src="images/UpdateAvailable1.jpg" alt="Update Available" style="width: 1000px;"/><br>
+<img src="images/UpdateAvailable1.jpg" alt="Update Available" style="width: 1000px;"/>
 
 <img src="images/UpdateAvailable2.jpg" alt="Update Available" style="width: 1000px;"/>
 
@@ -844,26 +873,32 @@ Unlike other manufacturers, Canon does not give a single value for the focus dis
 
 Like Nikon, Canon DSLRs support both PDAF and CAF. The position and size of the PDAF focus points are determined by the individual sensor AF layout of the camera model.
 
-<img src="images/Canon 1.jpg" alt="Canon 1" style="width: 1000px;"/><br>
+<img src="images/Canon 1.jpg" alt="Canon 1" style="width: 1000px;"/>
+<br>
 5D Mark IV. PDAF-focused shot with Servo AF Preset "Case 1" and multiple focus points used.<br><br>
 
-<img src="images/Canon 2.jpg" alt="Canon 2" style="width: 1000px;"/><br>
+<img src="images/Canon 2.jpg" alt="Canon 2" style="width: 1000px;"/>
+<br>
 CAF-focused shot using the 'green' color for in-focus points for better visibility.<br><br>
 
 ### 3.1.2 Canon Mirrorless
 
 As with Nikon, Canon mirrorless models feature a hybrid autofocus system. However, in terms of focusing information stored in EXIF, the cooperation of PDAF and CAF is transparent. You can find the x, y positions of the focus point area(s) used to focus the shot as well as their width and height always in the same format.
 
-<img src= "images/Canon 3.jpg" alt="Canon 3" style="width: 1000px;"/><br>
+<img src= "images/Canon 3.jpg" alt="Canon 3" style="width: 1000px;"/>
+<br>
 R3. AI Servo AF with Case A preset and subject detection 'Animals'<br><br> 
 
-<img src= "images/Canon 5.jpg" alt="Canon 5" style="width: 1000px;"/><br>
+<img src= "images/Canon 5.jpg" alt="Canon 5" style="width: 1000px;"/>
+<br>
 R5 Mark II. AI Servo AF with Case A preset and subject detection 'Auto'<br><br> 
 
-<img src= "images/Canon 6.jpg" alt="Canon 6" style="width: 1000px;"/><br>
+<img src= "images/Canon 6.jpg" alt="Canon 6" style="width: 1000px;"/>
+<br>
 R1. AI Servo AF with Action Priority "On" and Sport Events "Basketball".<br><br> 
 
-<img src= "images/Canon 4.jpg" alt="Canon 4" style="width: 1000px;"/><br>
+<img src= "images/Canon 4.jpg" alt="Canon 4" style="width: 1000px;"/>
+<br>
 R1. When capturing flat subjects, focus point display for Canon R-series can be funny sometimes. 
 
 <br>

@@ -127,7 +127,7 @@ _If your camera manufacturer is supported and your camera is less than 10 years 
 
 #### I have never worked with Lightroom plugins. What do I need to install Focus Point Viewer?
 
-The installation of Focus Point Viewer follows the same procedure as most third party plugins. The User Manual covers a [compact description](Focus-Points.md#212-compact-instructions) for users that are familiar with that procedure, as well as [detailed description](Focus-Points.md#213-detailed-instructions) for users that have no practical experience with installing plugins.
+The installation of Focus Point Viewer follows the same procedure as most third party plugins. The User Manual covers a [compact description](Focus-Points.md#quick-installation) for users that are familiar with that procedure, as well as [detailed description](Focus-Points.md#detailed-instructions) for users that have no practical experience with installing plugins.
 
 _Although plugin installation may seem complicated at first, it's not difficult if you follow the instructions._  
 
