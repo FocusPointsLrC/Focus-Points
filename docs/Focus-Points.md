@@ -268,7 +268,7 @@ Note that focus distance values are not highly accurate. Cameras are not designe
 
 Typically, focus distance values are less accurate at short focal lengths. They are also likely to be inaccurate under extreme conditions, such as macro photography or focusing at infinity. The equipment itself also plays a role.
 
-**Technical note:** ExifTool creates the pseudo tags `DepthOfField` and `HyperfocalDistance`, which can be seen in the ExifTool output. For its DoF calculation, it uses the standard circle of confusion value for the respective sensor. In this context, the term “sharpness” refers to the ability of the human eye to recognize and resolve details when an image is viewed at full size, i.e., not enlarged. This is also known as “pixel peeping”.
+**Technical note:** ExifTool creates the pseudo tags `DepthOfField` and `HyperfocalDistance`, which can be seen in the ExifTool output. For its DoF calculation, it uses the standard circle of confusion (CoC) value for the respective sensor. This value is based on conventional viewing conditions and represents a threshold for what is considered acceptably sharp. However, perceived sharpness also depends on how an image is viewed. Viewing an image at a larger size, from a closer distance, or at high magnification on a high-resolution display can reveal details and blur that would otherwise go unnoticed. Under these conditions, a smaller CoC would be required, resulting in a narrower depth of field.
 
 <img src="images/BasicOperation5.jpg" alt="Basic Operation 5" style="width: 1000px;"/>
 
@@ -280,20 +280,21 @@ Example: The DoF in this capture is only about 2 cm. With the chosen aperture of
 
 The first line of text in the `Focus Information` section contains a message summarizing whether the plugin was successful in its task to detect and visualize focus points. This can be a success message (in green letters), a warning (orange) or an error message (red):
 
-|  Type   | Message                                                                                                       |
-|:-------:|---------------------------------------------------------------------------------------------------------------|
-| Success | Focus points detected                                                                                         |
-| Warning | [No focus points recorded](Troubleshooting_FAQ.md#no-focus-points-recorded)                                   |
-| Warning | [Focus point recorded in manual focus mode](Troubleshooting_FAQ.md#focus-point-recorded-in-manual-focus-mode) |
-| Warning | [Manual focus, no AF points recorded](Troubleshooting_FAQ.md#manual-focus-no-af-points-recorded)              |
-|  Error  | [Focus info missing from file](Troubleshooting_FAQ.md#focus-info-missing-from-file)                           |
-|  Error  | [Camera model not supported](Troubleshooting_FAQ.md#camera-model-not-supported)                               |
-|  Error  | [Camera maker not supported](Troubleshooting_FAQ.md#camera-maker-not-supported)                               |
-|  Error  | [No camera-specific metadata found](Troubleshooting_FAQ.md#no-camera-specific-metadata-found)                 |
-|  Error  | [Severe error encountered](Troubleshooting_FAQ.md#severe-error-encountered)                                   |
-
-
-
+| Focus Result Message | Type | Meaning |
+|---|:-:|---|
+| [Focus achieved](Understanding-Focus-Results.md#focus-achieved) | Success | The camera reported successful autofocus acquisition for one or more focus points. |
+| [Focus points outside cropped image area](Understanding-Focus-Results.md#focus-points-outside-cropped-image-area) | Warning | Active focus points are partially or completely outside the visible cropped image area. |
+| [Focus points may be misaligned due to Transform](Understanding-Focus-Results.md#focus-points-may-be-misaligned-due-to-transform-settings) | Warning | Transform or Upright operations may have changed the image geometry, causing focus points and subject detection frames to be incorrectly positioned. |
+| [Subject detected, but focus not achieved](Understanding-Focus-Results.md#subject-detected-but-focus-not-achieved) | Warning  | A subject or face was detected, but the camera did not record successful focus acquisition. |
+| [Focus points selected, but focus not achieved](Understanding-Focus-Results.md#focus-points-selected-but-focus-not-achieved) | Warning | One or more focus points were selected, but the camera did not record successful focus acquisition. |
+| [No focus points recorded](Understanding-Focus-Results.md#no-focus-points-recorded) | Warning | The camera did not record any focus point information. This typically means that focus was not achieved. |
+| [Focus point recorded in manual focus mode](Understanding-Focus-Results.md#focus-point-recorded-in-manual-focus-mode) | Warning | The camera recorded a focus area in manual focus mode. This may simply be an area selected for manual-focus assistance, not necessarily where the photographer actually focused. |
+| [Manual focus, no AF points recorded](Understanding-Focus-Results.md#manual-focus-no-af-points-recorded) | Warning | The photo was taken in manual focus mode, and no autofocus information is available in the metadata. |
+| [Focus info missing from file](Understanding-Focus-Results.md#focus-info-missing-from-file) | Error | The original camera metadata required to process and visualize focus information is missing. |
+| [Camera model not supported](Understanding-Focus-Results.md#camera-model-not-supported) | Error | The camera model is not supported by the plugin. |
+| [Camera maker not supported](Understanding-Focus-Results.md#camera-maker-not-supported) | Error | The camera manufacturer is known, but its AF metadata format is not supported by the plugin. |
+| [No camera-specific metadata found](Understanding-Focus-Results.md#no-camera-specific-metadata-found) | Error | The camera make and model cannot be identified from the available metadata. |
+| [Severe error encountered](Understanding-Focus-Results.md#severe-error-encountered) | Error | An unexpected error occurred while reading, processing, or displaying focus information. |
 
 Click on the message to learn what it means and how to deal with it in case of an error or warning.
 
@@ -309,7 +310,7 @@ See [Logging](#logging) how to set up and customize logging.
 
 For the image above, where the focus information is reported as "missing from file," the log file looks like this:
 
-<img src="images/BasicOperation3.jpg" alt="BasicOperation3" style="width: 750px;"/>
+<img src="images/BasicOperation3.jpg" alt="BasicOperation3" style="width: 1000px;"/>
 
 There are two warnings and one error:
 The tag `CameraSettingsVersion` has not been found which means that this file does not contain a makernotes section with AF information (which is required for the plugin to work). The image file was not created in-camera but by an application. In this case, it is a JPG file exported from (and created! by) Lightroom.
@@ -331,9 +332,9 @@ To run the plugin on a specific series of photos, select those photos in Lightro
 Users for whom focus point accuracy is critical when selecting shots now have the ability to flag, reject, rate or color images directly within the plugin. The user interface has been updated to include the relevant controls: 
 
 
-<img src="images/README TaggingControlsWIN.jpg" alt="Screenshot" style="width: 800px;"/> Windows
+<img src="images/Settings%20-%20TaggingControlsWIN.jpg" alt="Settings - TaggingControlsWIN.jpg" style="width: 850px;"/> Windows
 
-<img src="images/README TaggingControlsMAC.jpg" alt="Screenshot" style="width: 800px;"/> macOS
+<img src="images/Settings%20-%20TaggingControlsMAC.jpg" alt="Settings - TaggingControlsMAC.jpg" style="width: 850px;"/> macOS
 
 Tagging can be performed using the same logic and [keyboard shortcuts](#keyboard-shortcuts) as in Lightroom. Pressing the Shift key during tagging moves the plugin to the next photo.
 
@@ -645,22 +646,22 @@ This section is new in version 3.2. It contains several settings that can be use
 
 <span id="size-of-plugin-window"></span>
 **_Size of plugin window_**. Default setting: `L`<br>
-This setting allows you to customize the size of the plugin window. You can choose from six options ranging from 3XL to S. 
+This setting allows you to customize the size of the plugin window:
 
-<img src="images/README WindowSize.jpg" alt="Screenshot" style="width: 600px;"/>
+<img src="images/Settings%20-%20Window%20Size.jpg" alt="Settings - Window Size"/>
 
-In the Focus Point dialog, this setting corresponds to 90% (3XL) to 40% (S), in increments of 10%, of the size of the Lightroom application window used to display the photo. Please note that the text pane to the right of the photo and the bottom row of user controls are not included in this percentage.
+There are eleven sizes to choose from, ranging from `XS` (40%) to `4XL` (90%). The percentage determines the size of the displayed photo relative to the dimensions of the Lightroom application window.
+
+You can also change the plugin window size while it is open by using `<` and `>` keyboard shortcuts to make it bigger or smaller.
 
 In the Metadata Viewer, this setting determines the height of the dialog. The width is determined by the header line, which includes the two filter entry fields and the hint text. 
-
-<u>Note</u>: Windows users already had the option to adjust the size of the focus points window using the screen scaling option specific to Windows. This setting remains as it is.
 
 <span id="text-input-field-for-keyboard-shortcuts"></span>
 **_Appearance of text input field for keyboard shortcuts_**. Default setting: `Regular`<br>
 To make keyboard shortcuts more transparent and intuitive to use, the text input field that captures them is now visible by default. For a more detailed explanation, see xxx.
 This setting can be used to customize the appearance of the input field:
 
-<img src="images/README%20TextInputSetting.jpg" alt="Screenshot" style="width: 600px;"/>
+<img src="images/Settings%20-%20TextInputSetting.jpg" alt="Settings - TextInputSetting"/>
 
 - Invisible. This is self-explaining
 - Small. A narrow input field without labeling
@@ -683,7 +684,7 @@ If you don't need the controls for flagging, rating or coloring photos in the Fo
 The keyboard shortcuts for flagging, rating and coloring are the same as those used in Lightroom, including the `Shift` combinations that perform an action and advance to the next photo. Since the plugin cannot recognize key codes and can only work with text input, using the `Shift` + `0`-`9` keyboard shortcuts requires the plugin to be aware of the currently used international keyboard layout.<br>
 The predefined options cover a large percentage of the available layouts, and more can be added on request. In this specific context, it is important to note that the term 'layout' refers only to the codes produced by the `0`–`9` keys in the top row, and not to the entire keyboard.
 <br><br>
-<img src="images/README KeyboardLayoutSettings.jpg" alt="Screenshot" style="width: 600px;"/>
+<img src="images/Settings%20-%20KeyboardLayoutSettings.jpg" alt="Settings - KeyboardLayoutSettings"/>
 <br>
 
 **_Preview Image_**<br>

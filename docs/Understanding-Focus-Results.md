@@ -251,16 +251,16 @@ The camera records the position of the autofocus point used to acquire focus. Ho
 
 | Focus Result Message | Type | Meaning |
 |---|:-:|---|
-| **Focus achieved** | Success | The camera reported successful autofocus acquisition for one or more focus points. |
-| **Focus points outside cropped image area** | Warning | Active focus points are partially or completely outside the visible cropped image area. |
-| **Focus points may be misaligned due to Transform** | Warning | Transform or Upright operations may have changed the image geometry, causing focus points and subject detection frames to be incorrectly positioned. |
-| **Subject detected, but focus not achieved** | Warning | A subject or face was detected, but the camera did not record successful focus acquisition. |
-| **Focus points selected, but focus not achieved** | Warning | One or more focus points were selected, but the camera did not record successful focus acquisition. |
-| **No focus points recorded** | Warning | The camera did not record any focus point information. This typically means that focus was not achieved. |
-| **Focus point recorded in manual focus mode** | Warning | The camera recorded a focus area in manual focus mode. This may simply be an area selected for manual-focus assistance, not necessarily where the photographer actually focused. |
-| **Manual focus, no AF points recorded** | Warning | The photo was taken in manual focus mode, and no autofocus information is available in the metadata. |
-| **Focus info missing from file** | Error | The original camera metadata required to process and visualize focus information is missing. |
-| **Camera model not supported** | Error | The camera model is not supported by the plugin. |
-| **Camera maker not supported** | Error | The camera manufacturer is known, but its AF metadata format is not supported by the plugin. |
-| **No camera-specific metadata found** | Error | The camera make and model cannot be identified from the available metadata. |
-| **Severe error encountered** | Error | An unexpected error occurred while reading, processing, or displaying focus information. |
+| [Focus achieved](#focus-achieved) | Success | The camera reported successful autofocus acquisition for one or more focus points. |
+| [Focus points outside cropped image area](#focus-points-outside-cropped-image-area) | Warning | Active focus points are partially or completely outside the visible cropped image area. |
+| [Focus points may be misaligned due to Transform](#focus-points-may-be-misaligned-due-to-transform-settings) | Warning | Transform or Upright operations may have changed the image geometry, causing focus points and subject detection frames to be incorrectly positioned. |
+| [Subject detected, but focus not achieved](#subject-detected-but-focus-not-achieved) | Warning  | A subject or face was detected, but the camera did not record successful focus acquisition. |
+| [Focus points selected, but focus not achieved](#focus-points-selected-but-focus-not-achieved) | Warning | One or more focus points were selected, but the camera did not record successful focus acquisition. |
+| [No focus points recorded](#no-focus-points-recorded) | Warning | The camera did not record any focus point information. This typically means that focus was not achieved. |
+| [Focus point recorded in manual focus mode](#focus-point-recorded-in-manual-focus-mode) | Warning | The camera recorded a focus area in manual focus mode. This may simply be an area selected for manual-focus assistance, not necessarily where the photographer actually focused. |
+| [Manual focus, no AF points recorded](#manual-focus-no-af-points-recorded) | Warning | The photo was taken in manual focus mode, and no autofocus information is available in the metadata. |
+| [Focus info missing from file](#focus-info-missing-from-file) | Error | The original camera metadata required to process and visualize focus information is missing. |
+| [Camera model not supported](#camera-model-not-supported) | Error | The camera model is not supported by the plugin. |
+| [Camera maker not supported](#camera-maker-not-supported) | Error | The camera manufacturer is known, but its AF metadata format is not supported by the plugin. |
+| [No camera-specific metadata found](#no-camera-specific-metadata-found) | Error | The camera make and model cannot be identified from the available metadata. |
+| [Severe error encountered](#severe-error-encountered) | Error | An unexpected error occurred while reading, processing, or displaying focus information. |
