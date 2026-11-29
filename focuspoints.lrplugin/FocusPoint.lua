@@ -130,6 +130,9 @@ local function showFocusPoint()
         tostring(prefs.displayMode),
         tostring(prefs.focusBoxColor),
         tostring(prefs.focusBoxSize),
+        tostring(prefs.selectedAfPointColor),
+        tostring(prefs.inactiveAfPointColor),
+        tostring(prefs.faceSubjectColor),
         tostring(prefs.hideKofiControl),
       }, "|")
     end

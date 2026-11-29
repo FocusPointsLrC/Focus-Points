@@ -28,9 +28,8 @@ DefaultDelegates.cameraModel          = nil
 
 DefaultDelegates.POINTTYPE_AF_FOCUS_PIXEL       = "af_focus_pixel"        -- Small box around focus point pixel
 DefaultDelegates.POINTTYPE_AF_FOCUS_PIXEL_BOX   = "af_focus_pixel_box"    -- Medium/large box with center dot
-DefaultDelegates.POINTTYPE_AF_FOCUS_BOX         = "af_focus_box"          -- Box according to EXIF subject area
+DefaultDelegates.POINTTYPE_AF_FOCUS_BOX         = "af_focus_box"          -- Box according to EXIF focus area
 DefaultDelegates.POINTTYPE_AF_FOCUS_BOX_DOT     = "af_focus_box_dot"      -- same, but with center dot
-DefaultDelegates.POINTTYPE_AF_FOCUS_BOX_PRIMARY = "af_focus_box_primary"  -- same, but with black center dot
 DefaultDelegates.POINTTYPE_AF_SELECTED          = "af_selected"           -- AF-point is selected but not in focus
 DefaultDelegates.POINTTYPE_AF_INACTIVE          = "af_inactive"           -- AF-point is inactive
 DefaultDelegates.POINTTYPE_FACE                 = "face"                  -- Face has been detected
@@ -38,6 +37,7 @@ DefaultDelegates.POINTTYPE_CROP                 = "crop"                  -- Cro
 DefaultDelegates.POINTTYPE_TEST                 = "test"                  -- for testing purposes
 DefaultDelegates.pointTemplates = {
   af_focus_pixel = {
+    colorPreference = "focusBoxColor",
     corner = { fileTemplate = "assets/imgs/corner/%s/normal_fat_%s.png", anchorX = 23, anchorY = 23 },
     corner_small = { fileTemplate = "assets/imgs/corner/%s/small_fat_%s.png", anchorX = 23, anchorY = 23 },
     bigToSmallTriggerDist = 100,
@@ -45,6 +45,7 @@ DefaultDelegates.pointTemplates = {
     angleStep = 5
   },
   af_focus_pixel_box = {
+    colorPreference = "focusBoxColor",
     center = { fileTemplate = "assets/imgs/center/%s/normal.png", anchorX = 23, anchorY = 23 },
     center_small = { fileTemplate = "assets/imgs/center/%s/small.png", anchorX = 23, anchorY = 23 },
     corner = { fileTemplate = "assets/imgs/corner/%s/normal_fat_%s.png", anchorX = 23, anchorY = 23 },
@@ -54,6 +55,7 @@ DefaultDelegates.pointTemplates = {
     angleStep = 5
   },
   af_focus_box = {
+    colorPreference = "focusBoxColor",
     corner = { fileTemplate = "assets/imgs/corner/%s/normal_fat_%s.png", anchorX = 23, anchorY = 23 },
     corner_small = { fileTemplate = "assets/imgs/corner/%s/small_fat_%s.png", anchorX = 23, anchorY = 23 },
     bigToSmallTriggerDist = 100,
@@ -61,6 +63,7 @@ DefaultDelegates.pointTemplates = {
     angleStep = 5
   },
   af_focus_box_dot = {
+    colorPreference = "focusBoxColor",
     center = { fileTemplate = "assets/imgs/center/%s/normal.png", anchorX = 23, anchorY = 23 },
     center_small = { fileTemplate = "assets/imgs/center/%s/small.png", anchorX = 23, anchorY = 23 },
     corner = { fileTemplate = "assets/imgs/corner/%s/normal_fat_%s.png", anchorX = 23, anchorY = 23 },
@@ -69,32 +72,26 @@ DefaultDelegates.pointTemplates = {
     minCornerDist = 10,
     angleStep = 5
   },
-  af_focus_box_primary = { -- currently not used
-    center = { fileTemplate = "assets/imgs/center/white/normal.png", anchorX = 23, anchorY = 23 },
-    center_small = { fileTemplate = "assets/imgs/center/white/small.png", anchorX = 23, anchorY = 23 },
-    corner = { fileTemplate = "assets/imgs/corner/%s/normal_fat_%s.png", anchorX = 23, anchorY = 23 },
-    corner_small = { fileTemplate = "assets/imgs/corner/%s/small_fat_%s.png", anchorX = 23, anchorY = 23 },
-    bigToSmallTriggerDist = 100,
-    minCornerDist = 10,
-    angleStep = 5
-  },
   af_selected = {
-    corner = { fileTemplate = "assets/imgs/corner/white/normal_%s.png", anchorX = 23, anchorY = 23 },
-    corner_small = { fileTemplate = "assets/imgs/corner/white/small_%s.png", anchorX = 23, anchorY = 23 },
+    colorPreference = "selectedAfPointColor",
+    corner = { fileTemplate = "assets/imgs/corner/%s/normal_%s.png", anchorX = 23, anchorY = 23 },
+    corner_small = { fileTemplate = "assets/imgs/corner/%s/small_%s.png", anchorX = 23, anchorY = 23 },
     bigToSmallTriggerDist = 100,
     minCornerDist = 10,
     angleStep = 5
   },
   af_inactive = {
-    corner = { fileTemplate = "assets/imgs/corner/grey/normal_%s.png", anchorX = 23, anchorY = 23 },
-    corner_small = { fileTemplate = "assets/imgs/corner/grey/small_%s.png", anchorX = 23, anchorY = 23 },
+    colorPreference = "inactiveAfPointColor",
+    corner = { fileTemplate = "assets/imgs/corner/%s/normal_%s.png", anchorX = 23, anchorY = 23 },
+    corner_small = { fileTemplate = "assets/imgs/corner/%s/small_%s.png", anchorX = 23, anchorY = 23 },
     bigToSmallTriggerDist = 100,
     minCornerDist = 10,
     angleStep = 5
   },
   face = {
-    corner = { fileTemplate = "assets/imgs/corner/yellow/normal_%s.png", anchorX = 23, anchorY = 23 },
-    corner_small = { fileTemplate = "assets/imgs/corner/yellow/small_%s.png", anchorX = 23, anchorY = 23 },
+    colorPreference = "faceSubjectColor",
+    corner = { fileTemplate = "assets/imgs/corner/%s/normal_%s.png", anchorX = 23, anchorY = 23 },
+    corner_small = { fileTemplate = "assets/imgs/corner/%s/small_%s.png", anchorX = 23, anchorY = 23 },
     bigToSmallTriggerDist = 100,
     minCornerDist = 10,
     angleStep = 5
@@ -106,7 +103,7 @@ DefaultDelegates.pointTemplates = {
     minCornerDist = 10,
     angleStep = 5
   },
-  test = { -- for testing purposes; WIN only since orange color requires Mogrify for rendering
+  test = { -- for testing purposes
     corner = { fileTemplate = "assets/imgs/corner/orange/normal_fat_%s.png", anchorX = 23, anchorY = 23 },
     corner_small = { fileTemplate = "assets/imgs/corner/orange/small_fat_%s.png", anchorX = 23, anchorY = 23 },
     bigToSmallTriggerDist = 100,

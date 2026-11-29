@@ -198,6 +198,9 @@ function FocusPointPrefs.InitializePrefs(prefs)
   if     prefs.hideKofiControl           == nil then prefs.hideKofiControl            = false     end
   if not prefs.focusBoxSize                     then prefs.focusBoxSize               = FocusPointPrefs.focusBoxSize[FocusPointPrefs.initfocusBoxSize] end
   if not prefs.focusBoxColor                    then prefs.focusBoxColor              = "red"     end
+  if not prefs.selectedAfPointColor             then prefs.selectedAfPointColor       = "white"   end
+  if not prefs.inactiveAfPointColor             then prefs.inactiveAfPointColor       = "grey"    end
+  if not prefs.faceSubjectColor                 then prefs.faceSubjectColor           = "yellow"  end
   if     prefs.straightenControls        == nil then prefs.straightenControls         = true      end
   if     prefs.taggingControls           == nil then prefs.taggingControls            = true      end
   if     prefs.keyboardLayout            == nil then prefs.keyboardLayout             = KeyboardLayout.autoDetectLayout end
@@ -1067,7 +1070,7 @@ function FocusPointPrefs.genSectionsForBottomOfDialog( f )
   local function sectionViewingOptions()
     return
     {
-      title = "Viewing Options",
+      title = "Marker Appearance",
       f:row {
         bind_to_object = prefs,
         spacing = f:control_spacing(),
@@ -1082,13 +1085,14 @@ function FocusPointPrefs.genSectionsForBottomOfDialog( f )
           }
         },
         f:static_text {
-          title = "Color for in-focus points",
+          title = "Appearance of in-focus point markers",
         },
         f:spacer{fill_horizontal = 1},
         clickForHelp( urlHelpOnViewingOptions ),
       },
       f:row {
         bind_to_object = prefs,
+        spacing = f:control_spacing(),
         f:popup_menu {
           title = "focusBoxSize",
           value = bind("focusBoxSize"),
@@ -1100,7 +1104,60 @@ function FocusPointPrefs.genSectionsForBottomOfDialog( f )
           }
         },
         f:static_text {
-          title = "  Size of focus box for 'focus pixel' points ",
+          title = "Size of focus-pixel markers",
+        },
+      },
+      f:row {
+        bind_to_object = prefs,
+        spacing = f:control_spacing(),
+        f:popup_menu {
+          title = "selectedAfPointColor",
+          value = bind("selectedAfPointColor"),
+          width_in_chars = dropDownWidth,
+          items = {
+            { title = "White", value = "white" },
+            { title = "Black", value = "black" },
+            { title = "Blue",  value = "blue" },
+            { title = "Red",   value = "red" },
+          }
+        },
+        f:static_text {
+          title = "Appearance of selected focus point markers",
+        },
+      },
+      f:row {
+        bind_to_object = prefs,
+        spacing = f:control_spacing(),
+        f:popup_menu {
+          title = "inactiveAfPointColor",
+          value = bind("inactiveAfPointColor"),
+          width_in_chars = dropDownWidth,
+          items = {
+            { title = "Gray",      value = "grey" },
+            { title = "White",     value = "white" },
+            { title = "Black",     value = "black" },
+            { title = "Invisible", value = "invisible" },
+          }
+        },
+        f:static_text {
+          title = "Appearance of inactive focus point markers (DSLR)",
+        },
+      },
+      f:row {
+        bind_to_object = prefs,
+        spacing = f:control_spacing(),
+        f:popup_menu {
+          title = "faceSubjectColor",
+          value = bind("faceSubjectColor"),
+          width_in_chars = dropDownWidth,
+          items = {
+            { title = "Yellow", value = "yellow" },
+            { title = "Orange", value = "orange" },
+            { title = "Blue",   value = "blue" },
+          }
+        },
+        f:static_text {
+          title = "Appearance of face-detection and subject-detection markers",
         },
       },
     }

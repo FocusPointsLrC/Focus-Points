@@ -203,13 +203,13 @@ end
 
   Creates a visualization of a focus point at a given location (x, y).
   If width and height are specified, the focus point is created as a 'focus box'.
-  Otherwise, it is created as a 'focus pixel point'.
+  Otherwise, it is created as a 'focus-pixel point'.
 ------------------------------------------------------------------------------]]
 function DefaultPointRenderer.createFocusFrame(x, y, w, h)
   local pointType
 
   if not (w and h) then
-    -- focus frame dimensions have not been given -> handle as focus pixel point
+    -- focus frame dimensions have not been given -> handle as focus-pixel point
     if prefs.focusBoxSize == FocusPointPrefs.focusBoxSize[FocusPointPrefs.focusBoxSizeSmall] then
       pointType = DefaultDelegates.POINTTYPE_AF_FOCUS_PIXEL
     else
@@ -385,8 +385,17 @@ function prepareRendering(photo, photoDisplayWidth, photoDisplayHeight, metadata
   local fpTable = {  }
 
   if pointsTable then
+    local pointsToRender = pointsTable.points
+    if prefs.inactiveAfPointColor == "invisible" then
+      pointsToRender = {}
+      for _, point in pairs(pointsTable.points) do
+        if point.pointType ~= DefaultDelegates.POINTTYPE_AF_INACTIVE then
+          table.insert(pointsToRender, point)
+        end
+      end
+    end
 
-    for _, point in pairs(pointsTable.points) do
+    for _, point in pairs(pointsToRender) do
       local template = pointsTable.pointTemplates[point.pointType]
       if not template then
         Log.logError(
@@ -501,7 +510,7 @@ function createOverlayViews(fpTable, photoDisplayWidth, photoDisplayHeight)
           if fpPoint.useSmallIcons and fpPoint.template.center_small then
             centerTemplate = fpPoint.template.center_small
           end
-          table.insert(viewsTable, createPointView(fpPoint.points.center.x, fpPoint.points.center.y, fpPoint.rotation, fpPoint.userMirroring, centerTemplate.fileTemplate, centerTemplate.anchorX, centerTemplate.anchorY, centerTemplate.angleStep))
+          table.insert(viewsTable, createPointView(fpPoint.points.center.x, fpPoint.points.center.y, fpPoint.rotation, fpPoint.userMirroring, centerTemplate.fileTemplate, centerTemplate.anchorX, centerTemplate.anchorY, centerTemplate.angleStep, fpPoint.template.colorPreference))
         end
       end
 
@@ -513,16 +522,16 @@ function createOverlayViews(fpTable, photoDisplayWidth, photoDisplayHeight)
         end
 
         if fpPoint.points.tl.x >= 0 and fpPoint.points.tl.x <= photoDisplayWidth and fpPoint.points.tl.y >= 0 and fpPoint.points.tl.y <= photoDisplayHeight then
-          table.insert(viewsTable, createPointView(fpPoint.points.tl.x, fpPoint.points.tl.y, fpPoint.rotation, fpPoint.userMirroring, cornerTemplate.fileTemplate, cornerTemplate.anchorX, cornerTemplate.anchorY, fpPoint.template.angleStep))
+          table.insert(viewsTable, createPointView(fpPoint.points.tl.x, fpPoint.points.tl.y, fpPoint.rotation, fpPoint.userMirroring, cornerTemplate.fileTemplate, cornerTemplate.anchorX, cornerTemplate.anchorY, fpPoint.template.angleStep, fpPoint.template.colorPreference))
         end
         if fpPoint.points.tr.x >= 0 and fpPoint.points.tr.x <= photoDisplayWidth and fpPoint.points.tr.y >= 0 and fpPoint.points.tr.y <= photoDisplayHeight then
-          table.insert(viewsTable, createPointView(fpPoint.points.tr.x, fpPoint.points.tr.y, fpPoint.rotation - 90, fpPoint.userMirroring, cornerTemplate.fileTemplate, cornerTemplate.anchorX, cornerTemplate.anchorY, fpPoint.template.angleStep))
+          table.insert(viewsTable, createPointView(fpPoint.points.tr.x, fpPoint.points.tr.y, fpPoint.rotation - 90, fpPoint.userMirroring, cornerTemplate.fileTemplate, cornerTemplate.anchorX, cornerTemplate.anchorY, fpPoint.template.angleStep, fpPoint.template.colorPreference))
         end
         if fpPoint.points.br.x >= 0 and fpPoint.points.br.x <= photoDisplayWidth and fpPoint.points.br.y >= 0 and fpPoint.points.br.y <= photoDisplayHeight then
-          table.insert(viewsTable, createPointView(fpPoint.points.br.x, fpPoint.points.br.y, fpPoint.rotation - 180, fpPoint.userMirroring, cornerTemplate.fileTemplate, cornerTemplate.anchorX, cornerTemplate.anchorY, fpPoint.template.angleStep))
+          table.insert(viewsTable, createPointView(fpPoint.points.br.x, fpPoint.points.br.y, fpPoint.rotation - 180, fpPoint.userMirroring, cornerTemplate.fileTemplate, cornerTemplate.anchorX, cornerTemplate.anchorY, fpPoint.template.angleStep, fpPoint.template.colorPreference))
         end
         if fpPoint.points.bl.x >= 0 and fpPoint.points.bl.x <= photoDisplayWidth and fpPoint.points.bl.y >= 0 and fpPoint.points.bl.y <= photoDisplayHeight then
-          table.insert(viewsTable, createPointView(fpPoint.points.bl.x, fpPoint.points.bl.y, fpPoint.rotation - 270, fpPoint.userMirroring, cornerTemplate.fileTemplate, cornerTemplate.anchorX, cornerTemplate.anchorY, fpPoint.template.angleStep))
+          table.insert(viewsTable, createPointView(fpPoint.points.bl.x, fpPoint.points.bl.y, fpPoint.rotation - 270, fpPoint.userMirroring, cornerTemplate.fileTemplate, cornerTemplate.anchorX, cornerTemplate.anchorY, fpPoint.template.angleStep, fpPoint.template.colorPreference))
         end
       end
     end
@@ -628,7 +637,7 @@ end
 
   Returns a f:picture() view
 ------------------------------------------------------------------------------]]
-function createPointView(x, y, rotation, horizontalMirroring, iconFileTemplate, anchorX, anchorY, angleStep)
+function createPointView(x, y, rotation, horizontalMirroring, iconFileTemplate, anchorX, anchorY, angleStep, colorPreference)
   local fileRotationStr
 
   local function count_substring(text, sub)
@@ -646,12 +655,13 @@ function createPointView(x, y, rotation, horizontalMirroring, iconFileTemplate, 
   end
 
   local fileName
+  local iconColor = colorPreference and prefs[colorPreference]
   if count_substring(iconFileTemplate, "%%s") == 2 then
     -- two placeholders to be filled in
-    fileName = string.format(iconFileTemplate, prefs.focusBoxColor, fileRotationStr)
+    fileName = string.format(iconFileTemplate, iconColor, fileRotationStr)
   elseif string.find(iconFileTemplate, "center") then
     -- center dot, fill in the color placeholder
-    fileName = string.format(iconFileTemplate, prefs.focusBoxColor)
+    fileName = string.format(iconFileTemplate, iconColor)
   else
     -- icon filename contains only a rotation placeholder
     fileName = string.format(iconFileTemplate, fileRotationStr)
