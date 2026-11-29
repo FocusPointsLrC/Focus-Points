@@ -63,7 +63,7 @@ For a detailed overview, see the [camera compatibility list](Compatibility.md).
 <br>
 <br>
 
-### Principle of operation
+### Principle of Operation
 
 Focus Points uses [ExifTool](https://exiftool.org/) to retrieve metadata directly from image files. Autofocus-related information is extracted and processed to identify and visualize focus points, faces and subjects detected by the camera.
 
@@ -176,11 +176,6 @@ If you have never used Lightroom plugins before and are looking for some basic i
 ## 2.2 Focus Point Viewer
 Once the plugin has been installed and configured, choose one or more photos and either use the keyboard shortcut or select the appropriate command:
 
-
-Library module:<br>
-`Library → Plug-in Extras → Show Focus Point`
-
-Develop module:<br>
 `File → Plug-in Extras → Show Focus Point`
 
 ### User Interface
@@ -196,7 +191,7 @@ The Focus Point Viewer window is divided into three main areas:
 
 The window cannot be resized dynamically. However, you can customize its size using the [Size of plugin window](#size-of-plugin-window) setting or using `<` and `>` keyboard shortcuts. 
 
-For more detailed information, see the following sections (numbering according to labeling of elements  ):
+For more detailed information, see the following sections (numbering according to labeling of elements):
 
 1. [Photo View](#photo-view)
 2. [Info View](#info-view) with [Focus Result Message](#focus-result-messages)
@@ -351,7 +346,6 @@ The controls work in the same way as their Lightroom counterparts and support th
 - **Note:** The tagging features use the `LrSelection` namespace, which is only available in SDK version 6.0 and later. Therefore, these features are not available in LR5.7.
 
 
-
 ### Straightening Control
 
 You can straighten the photo currently displayed in the Focus Point Viewer and immediately review the result. If necessary, you can restore the previous crop settings using the `Reset` button. This control is the interactive counterpart to the batch [Straighten Images](#24-straighten-images) function. The same options and restrictions apply.
@@ -499,10 +493,6 @@ Payments are processed securely via PayPal or credit/debit card, and no account 
 
 The Metadata Viewer allows you to explore the metadata recorded in an image file. It provides access to a much wider range of information than is available in Lightroom or the Focus Point Viewer, including all metadata tags that ExifTool can extract.
 
-**Library module:**  
-`Library → Plug-in Extras → Show Metadata`
-
-**Develop module:**  
 `File → Plug-in Extras → Show Metadata`
 
 The metadata list can be filtered by group, tag name (key), or value. The filters support pattern matching using the following special characters:
@@ -548,11 +538,7 @@ The pitch angle is 4.1°. Assuming a distance of approximately 50 m, the height 
 ## 2.4 Straighten Images
 
 To straighten a selection of photos in batch mode, choose:
-
-**Library module:**  
-`Library → Plug-in Extras → Straighten Images`
-
-**Develop module:**  
+ 
 `File → Plug-in Extras → Straighten Images`
 
 The function reads the camera's roll angle from the metadata of each selected photo and applies the corresponding crop rotation to compensate for the camera's tilt.
@@ -637,8 +623,7 @@ The plugin can often produce more reliable horizontal leveling than Lightroom's 
 
 To open the plugin's settings, select Focus Point Viewer from the list of installed plugins in Lightroom's Plug-in Manager:
 
-**Library module:**<br>
-`Library → File → Plug-in Manager`
+`File → Plug-in Manager`
 
 The settings page is organized into sections. If you are unsure what a particular setting does, click the [?] symbol next to it to open the corresponding explanation in this manual. A [?] symbol near the border of the settings window refers to a group of settings; otherwise, it refers to an individual setting.
 
@@ -778,14 +763,12 @@ Alternatively, you can locate the log file in the plugin settings. Click `Show f
 
 <img src="images/Logging%20-%20Plugin%20log.jpg" alt="User Interface"/>
 
-<br>
 
 ### Straightening Options
 
 These settings control how [Straighten Images](#24-straighten-images) operates:
 
 <img src="images/Settings%20-%20Straightening%20Options.jpg" alt="User Interface"/>
-
 
 **_Overwrite existing crop angle setting_**. Default setting: `Off`<br>
 Enable this option to apply roll angle compensation even if the photo already has a crop angle set in Lightroom's `Crop & Straighten` tool. The existing crop angle is replaced by the straightening angle, rather than having the two angles added together.<br>
