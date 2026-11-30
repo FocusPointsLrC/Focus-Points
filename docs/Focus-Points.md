@@ -871,7 +871,7 @@ Canon DSLR metadata does not include face or subject detection details, so you w
 <br><br>
 
 <img src="images/Canon 2.jpg" alt="Canon 2" style="width: 1000px;"/><br>
-**5D Mark IV.** Using green color for the AF point in focus for better visibility.
+**5D Mark IV.** Shot taken in Live View. Using green color for the AF point in focus for better visibility.
 <br><br>
 
 <img src="images/Canon 3.jpg" alt="Canon 3" style="width: 1000px;"/><br>
@@ -889,7 +889,7 @@ Note that the part of the image under the white box is not sharp; the focus is o
 
 ### 3.1.2 Canon Mirrorless
 
-Canon mirrorless models feature a hybrid autofocus system. The focus information recorded in EXIF is always represented in the same format: the coordinates (x, y), width, and height of the focus areas used to focus the shot.
+Canon mirrorless models feature a hybrid autofocus system. The focus information recorded in EXIF is always represented in the same format: the coordinates (x, y), width, and height of the focus areas used to focus the shot. This is the information used to visualize focus points.
 
 <img src= "images/Canon 4.jpg" alt="Canon 4" style="width: 1000px;"/><br>
 **R3**. AI Servo AF with subject detection `Animals` and eye detection `Auto`. The R3 does not record a camera roll angle, so straightening images is not supported.
@@ -917,14 +917,14 @@ Canon mirrorless models feature a hybrid autofocus system. The focus information
 <br><br> 
 
 <img src= "images/Canon 9.jpg" alt="Canon 9" style="width: 1000px;"/><br>
-**R1**. When capturing flat subjects, focus point display for Canon R-series can be funny sometimes.
+**R1**. When you're taking photos of flat subjects, the focus point display on the Canon R-series can sometimes look a bit weird.
 <br><br> 
 
 <img src= "images/Canon 10.jpg" alt="Canon 10" style="width: 1000px;"/><br>
 **R5**. Photo taken with [Back-Button Focus](Understanding-Focus-Results.md#back-button-focus-bbf) (BBF).  
 
 As with a shot where focusing is performed by pressing the shutter button halfway, Canon records the position of the selected focus point at the time of capture when using BBF. However, the focus point is stored in the `AFPointsSelected` metadata tag rather than in `AFPointsInFocus`. That's why it is displayed as a user-selected AF point. The Focus Result Message indicates that the camera did not report successful focus acquisition at the time of capture.
-<br>
+<br><br>
 
 ## 3.2 Nikon
 
@@ -932,7 +932,7 @@ Supported features:
 
 |                                       MAC                                       |                                         WIN                                         |       Color       | Meaning                                                                               |
 |:-------------------------------------------------------------------------------:|:-----------------------------------------------------------------------------------:|:-----------------:|---------------------------------------------------------------------------------------|
-|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>    |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |  red<sup>1</sup>  | Active AF point — focus area, using the dimensions reported by the camera                        |
+|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>    |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |  red<sup>1</sup>  | Active AF point — focus area defined by the dimensions reported by the camera                        |
 |   <img src="images/af_inactive.png" alt="inactive" style="width: 20px;"/>   |   <img src="images/af_inactive_win.png" alt="inactive" style="width: 20px;"/>   |       gray        | Inactive AF point — part of the DSLR AF point array, but not used to focus the image                  |
 
 <sup>1</sup> The color of active AF points can be changed to red, green, or blue in [Viewing Options](#viewing-options).<br>
