@@ -865,10 +865,12 @@ Unlike other manufacturers, Canon does not give a single value for the focus dis
 Like Nikon, Canon DSLRs support both PDAF and CAF. The position and size of the PDAF focus points are determined by the individual sensor AF layout of the camera model.
 
 <img src="images/Canon 1.jpg" alt="Canon 1" style="width: 1000px;"/><br>
-1DX Mark III. PDAF-focused shot with Servo AF Preset `Case 1`. The marker that visualizes the locked focus point is displayed in red, the markers for the additional selected focus points in white color. The fields of the AF point grid are indicated in gray.<br><br>
+1DX Mark III. PDAF-focused shot with Servo AF Preset `Case 1`. The marker that visualizes the locked focus point is displayed in red, the markers for the additional selected focus points in white color. The fields of the AF point grid are indicated in gray.
+<br><br>
 
 <img src="images/Canon 2.jpg" alt="Canon 2" style="width: 1000px;"/><br>
 5D Mark IV. CAF-focused shot using green color for in-focus points for better visibility.
+<br><br>
 
 <img src="images/Canon 12.jpg" alt="Canon 12" style="width: 1000px;"/><br>
 5D Mark IV. Shot taken Back-Button focus (BBF). When using BBF, Canon records the position of the selected focus point at time of capture. The focus point is stored as `AFPointsSelected` in metadata rathe than in `AFPointsInFocus`, that's why it it displayed as a user-selected AF point.
