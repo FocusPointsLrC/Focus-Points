@@ -862,10 +862,10 @@ Unlike other manufacturers, Canon does not give a single value for the focus dis
 
 ### 3.1.1 Canon DSLR
 
-Like Nikon, Canon DSLRs support both PDAF and CAF. The position and size of the PDAF focus points are determined by the individual sensor AF layout of the camera model.
+Canon DSLRs support both Phase Detection Autofocus (PDAF) and Contrast Autofocus (CAF). The position and size of the PDAF focus points are determined by the individual sensor AF layout of the camera model.
 
 <img src="images/Canon 1.jpg" alt="Canon 1" style="width: 1000px;"/><br>
-**1DX Mark III.** PDAF-focused shot with `4 point` AF point expansion. The marker that visualizes the locked focus point is displayed in red, the markers for the additional focus points selected are displayed in white color. The fields of the AF point grid are indicated using gray color.
+**1DX Mark III.** PDAF-focused shot with `4 point` AF point expansion. The marker that visualizes the locked focus point is displayed in red, the markers for the additional focus points selected are displayed in white color. The fields of the AF point grid are indicated using gray color. Canon DSLRs do not record a camera roll angle, so straightening images is not supported. 
 <br><br>
 
 <img src="images/Canon 2.jpg" alt="Canon 2" style="width: 1000px;"/><br>
@@ -873,8 +873,9 @@ Like Nikon, Canon DSLRs support both PDAF and CAF. The position and size of the 
 <br><br>
 
 <img src="images/Canon 3.jpg" alt="Canon 3" style="width: 1000px;"/><br>
-**5D Mark IV**. JPG out of camera shot taken Back-Button focus (BBF).<br> When using BBF, Canon records the position of the selected focus point at time of capture. The focus point is stored as `AFPointsSelected` in metadata rather than in `AFPointsInFocus`, that's why it it displayed as a user-selected AF point.<br>
-The part of the image under the white box is not sharp; the focus is on the top of the microphone. The photographer has used the center AF point to focus using the back-button then recomposed before taking the shot. In this situation the focus point display is not useful. 
+**5D Mark IV**. JPG out of camera shot taken Back-Button focus (BBF).<br> When using BBF, Canon records the position of the selected focus point at time of capture. The focus point is stored in the `AFPointsSelected` metadata tag rather than in the `AFPointsInFocus` tag, that's why it it displayed as a user-selected AF point.
+
+Note that the part of the image under the white box is not sharp; the focus is on the top of the microphone. The photographer has used the center AF point to focus using the back-button then recomposed before taking the shot. In this situation the focus point display is not useful. 
 <br><br>
 
 <img src= "images/Canon 11.jpg" alt="Canon 11" style="width: 1000px;"/><br>
