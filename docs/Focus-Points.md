@@ -852,7 +852,7 @@ Supported features:
 |       <img src="images/af_face.png" alt="face" style="width: 20px;"/>       |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |      yellow       | Face or subject detected by the camera (Mirrorless)                                 |
 
 <sup>1</sup> The color of active AF points can be changed to red, green, or blue in [Viewing Options](#viewing-options).<br>
-<sup>2</sup> User-selected AF point will be displayed for shots taken with Back-Button Focus (BBF)
+<sup>2</sup> A user-selected AF point will also be displayed for a shot taken with Back-Button Focus (BBF)
 
 Canon focus point information in EXIF metadata always refers to an area within the frame. Focus point areas are specified by their coordinates (x,y, height, width). Therefore, for Canon focus points, you can select the color of the box, but not the size.
 
@@ -865,36 +865,60 @@ Unlike other manufacturers, Canon does not give a single value for the focus dis
 Like Nikon, Canon DSLRs support both PDAF and CAF. The position and size of the PDAF focus points are determined by the individual sensor AF layout of the camera model.
 
 <img src="images/Canon 1.jpg" alt="Canon 1" style="width: 1000px;"/><br>
-1DX Mark III. PDAF-focused shot with Servo AF Preset `Case 1`. The marker that visualizes the locked focus point is displayed in red, the markers for the additional selected focus points in white color. The fields of the AF point grid are indicated in gray.
+**1DX Mark III.** PDAF-focused shot with `4 point` AF point expansion. The marker that visualizes the locked focus point is displayed in red, the markers for the additional focus points selected are displayed in white color. The fields of the AF point grid are indicated using gray color.
 <br><br>
 
 <img src="images/Canon 2.jpg" alt="Canon 2" style="width: 1000px;"/><br>
-5D Mark IV. CAF-focused shot using green color for in-focus points for better visibility.
+**5D Mark IV.** CAF-focused shot using green color for the AF point in focus for better visibility.
 <br><br>
 
-<img src="images/Canon 12.jpg" alt="Canon 12" style="width: 1000px;"/><br>
-5D Mark IV. Shot taken Back-Button focus (BBF). When using BBF, Canon records the position of the selected focus point at time of capture. The focus point is stored as `AFPointsSelected` in metadata rathe than in `AFPointsInFocus`, that's why it it displayed as a user-selected AF point.
+<img src="images/Canon 3.jpg" alt="Canon 3" style="width: 1000px;"/><br>
+**5D Mark IV**. JPG out of camera shot taken Back-Button focus (BBF).<br> When using BBF, Canon records the position of the selected focus point at time of capture. The focus point is stored as `AFPointsSelected` in metadata rather than in `AFPointsInFocus`, that's why it it displayed as a user-selected AF point.<br>
+The part of the image under the white box is not sharp; the focus is on the top of the microphone. The photographer has used the center AF point to focus using the back-button then recomposed before taking the shot. In this situation the focus point display is not useful. 
 <br><br>
+
+<img src= "images/Canon 11.jpg" alt="Canon 11" style="width: 1000px;"/><br>
+**5D Mark III**. The focus in this photo is obviously not at the location where the focus point is recorded. The photo has been taken using the Focus-and-Recompose technique. For 
+such situations the focus point display is not useful. 
+<br><br>
+
 
 ### 3.1.2 Canon Mirrorless
 
-As with Nikon, Canon mirrorless models feature a hybrid autofocus system. However, in terms of focusing information stored in EXIF, the cooperation of PDAF and CAF is transparent. You can find the x, y positions of the focus point area(s) used to focus the shot as well as their width and height always in the same format.
+Canon mirrorless models feature a hybrid autofocus system. However, in terms of focusing information stored in EXIF, the cooperation of PDAF and CAF is transparent. You can find the x, y positions of the focus point area(s) used to focus the shot as well as their width and height always in the same format.
 
-<img src= "images/Canon 3.jpg" alt="Canon 3" style="width: 1000px;"/>
-<br>
-R3. AI Servo AF with Case A preset and subject detection 'Animals'<br><br> 
+<img src= "images/Canon 4.jpg" alt="Canon 4" style="width: 1000px;"/><br>
+**R3**. AI Servo AF with subject detection `Animals`. R3 does not record a camera roll angle, so straightening images is not supported.
+<br><br> 
 
-<img src= "images/Canon 5.jpg" alt="Canon 5" style="width: 1000px;"/>
-<br>
-R5 Mark II. AI Servo AF with Case A preset and subject detection 'Auto'<br><br> 
+<img src= "images/Canon 5.jpg" alt="Canon 5" style="width: 1000px;"/><br>
+**R5 Mark II**. AI Servo AF with subject detection 'People'. AF Tracking has detected a `Person` with `Head`, `Face` and `Eye`. The left eye has been used to focus the image. 
+<br><br> 
 
-<img src= "images/Canon 6.jpg" alt="Canon 6" style="width: 1000px;"/>
-<br>
-R1. AI Servo AF with Action Priority "On" and Sport Events "Basketball".<br><br> 
+<img src= "images/Canon 6.jpg" alt="Canon 6" style="width: 1000px;"/><br>
+**R1**. Subject detection `People`in Sport Events `Basketball`. AF Tracking has detected a `Person` with `Body` and `Face`. `Face` has been used to focus the image.
+<br><br> 
 
-<img src= "images/Canon 4.jpg" alt="Canon 4" style="width: 1000px;"/>
-<br>
-R1. When capturing flat subjects, focus point display for Canon R-series can be funny sometimes. 
+<img src= "images/Canon 12.jpg" alt="Canon 12" style="width: 1000px;"/><br>
+**R5 Mark II**. Subject detection `People`. AF Tracking has used the `Left` `Eye` of the detected `Person` to focus the image. Straightening has been applied to this photo to let the pillars appear perfectly vertical. 
+<br><br> 
+
+
+<img src= "images/Canon 7.jpg" alt="Canon 7" style="width: 1000px;"/><br>
+**R5 Mark II**. Subject detection `Auto`. AF Tracking has detected a `Person` with `Body`, `Head`, and `Face`. `Face` has been used to focus the image.
+<br><br> 
+
+<img src= "images/Canon 8.jpg" alt="Canon 8" style="width: 1000px;"/><br>
+**R8 Mark II**. Subject detection `Auto`. AF Tracking has detected an `Animals (cat)` with `Eye`. `Eye` has been used to focus the image.
+<br><br> 
+
+<img src= "images/Canon 9.jpg" alt="Canon 9" style="width: 1000px;"/><br>
+**R1**. When capturing flat subjects, focus point display for Canon R-series can be funny sometimes.
+<br><br> 
+
+<img src= "images/Canon 10.jpg" alt="Canon 10" style="width: 1000px;"/><br>
+**R5**. Photo taken with Back-Button focus (BBF).<br> When using BBF, Canon records the position of the selected focus point at time of capture. The focus point is stored as `AFPointsSelected` in metadata rather than in `AFPointsInFocus`, that's why it it displayed as a user-selected AF point.
+<br><br> 
 
 <br>
 
