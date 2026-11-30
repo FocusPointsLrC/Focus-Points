@@ -63,6 +63,15 @@ For a detailed overview, see the [camera compatibility list](Compatibility.md).
 <br>
 <br>
 
+### Focus Points vs. Lightroom Classic
+
+Lightroom Classic now includes a basic display of autofocus points for Canon, Nikon and Sony cameras. However, it displays only a single red focus box and does not provide the detailed visualization and analysis available in Focus Points.
+
+Focus Points supports a much wider range of camera manufacturers and can display active and inactive autofocus points, user-selected focus areas, detected faces and subjects, depending on the camera model and available metadata. In addition, it provides access to camera-specific metadata, focus information and analysis tools, as well as features such as automatic image straightening using recorded roll-angle information.
+
+Focus Points therefore complements Lightroom Classic's built-in functionality by offering a considerably more comprehensive view of how a photograph was captured.
+
+
 ### Principle of Operation
 
 Focus Points uses [ExifTool](https://exiftool.org/) to retrieve metadata directly from image files. Autofocus-related information is extracted and processed to identify and visualize focus points, faces and subjects detected by the camera.
@@ -857,11 +866,14 @@ Like Nikon, Canon DSLRs support both PDAF and CAF. The position and size of the 
 
 <img src="images/Canon 1.jpg" alt="Canon 1" style="width: 1000px;"/>
 <br>
-5D Mark IV. PDAF-focused shot with Servo AF Preset "Case 1" and multiple focus points used.<br><br>
+1DX Mark III. PDAF-focused shot with Servo AF Preset `Case 1`. The marker that visualizes the locked focus point is displayed in red, the markers for the additional selected focus points in white color. The fields of the AF point grid are indicated in gray.<br><br>
 
 <img src="images/Canon 2.jpg" alt="Canon 2" style="width: 1000px;"/>
 <br>
-CAF-focused shot using the 'green' color for in-focus points for better visibility.<br><br>
+5D Mark IV. CAF-focused shot using green color for in-focus points for better visibility.<br><br>
+
+<img src="images/Canon 12.jpg" alt="Canon 12" style="width: 1000px;"/>
+5D Mark IV. Shot taken Back-Button focus (BBF). When using BBF, Canon records the position of the selected focus point at time of capture. The focus point is stored as `AFPointsSelected` in metadata rathe than in `AFPointsInFocus`, that's why it it displayed as a user-selected AF point.<br><br>
 
 ### 3.1.2 Canon Mirrorless
 
