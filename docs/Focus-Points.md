@@ -13,7 +13,7 @@
 *  [Straighten Images](#24-straighten-images)
    - [Operation](#operation), [Customization](#customization), [Keyboard Shortcut](#keyboard-shortcut), [General Remarks](#general-remarks) 
 *  [Configuration and Settings](#25-configuration-and-settings)
-   - [Screen Scaling](#screen-scaling), [User Interface](#user-interface-settings), [Viewing Options](#viewing-options), [Logging](#logging), [Straightening Options](#straightening-options), [Update Check](#update-check)
+   - [Screen Scaling](#screen-scaling), [User Interface](#user-interface-settings), [Marker Appearance](#marker-appearance), [Logging](#logging), [Straightening Options](#straightening-options), [Update Check](#update-check)
 
 ### [Display of Focus Points](#3-display-of-focus-points)
 
@@ -220,18 +220,16 @@ The plugin uses markers to visualize autofocus (AF) points, detected faces and s
 
 The table below summarizes the different types of information the plugin can display and the corresponding marker colors and appearance. On Windows, markers are displayed as solid frames; on macOS, they are displayed using corner markers*.
 
-|                                       MAC                                    |                                         WIN                                     |       Color       | Meaning                                                                                  |
-|:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:-----------------:|------------------------------------------------------------------------------------------|
-|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |  red<sup>1</sup>  | Active AF point — focus area defined by the dimensions reported by the camera                |
-| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> | red<sup>1,2</sup> | Active AF point — focus location defined by the pixel coordinates reported by the camera |
-|   <img src="images/af_selected.png" alt="selected" style="width: 29px;"/>    |   <img src="images/af_selected_win.png" alt="selected" style="width: 29px;"/>   |       white       | User-selected AF point                                                                   |
-|   <img src="images/af_inactive.png" alt="inactive" style="width: 20px;"/>    |   <img src="images/af_inactive_win.png" alt="inactive" style="width: 20px;"/>   |       gray        | Inactive AF point — part of the DSLR AF point array, but not used to focus the image     |
-|       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |      yellow       | Face or subject detected by the camera                                                   |
-|       <img src="images/af_crop.png" alt="crop" style="width: 20px;"/>        |       <img src="images/af_crop_win.png" alt="crop" style="width: 20px;"/>       |       black       | Area of the image used by the camera in crop mode                                        |
+|                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
+|:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
+|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point — focus area defined by the dimensions reported by the camera            |
+| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point — focus location defined by the pixel coordinates reported by the camera |
+|   <img src="images/af_selected.png" alt="selected" style="width: 29px;"/>    |   <img src="images/af_selected_win.png" alt="selected" style="width: 29px;"/>   |   white    | User-selected AF point                                                                   |
+|   <img src="images/af_inactive.png" alt="inactive" style="width: 20px;"/>    |   <img src="images/af_inactive_win.png" alt="inactive" style="width: 20px;"/>   |   gray     | Inactive AF point — part of the DSLR AF point array, but not used to focus the image     |
+|       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or subject detected by the camera                                                   |
+|       <img src="images/af_crop.png" alt="crop" style="width: 20px;"/>        |       <img src="images/af_crop_win.png" alt="crop" style="width: 20px;"/>       |   black    | Area of the image used by the camera in crop mode                                        |
 
-<sup>1</sup> The color of active AF points can be changed to red, green, or blue in [Viewing Options](#viewing-options).<br>
-<sup>2</sup> The shape and size of focus-pixel markers can be configured in [Viewing Options](#viewing-options).<br>
-
+<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
 
 \* *Technical note:* Windows and macOS use different methods to render overlays, which is why the display of focus points and other elements differs between the two platforms. On macOS, markers for focus points, face and subject detection, and crop areas are displayed using corner markers. On Windows, all markers are displayed as solid frames.
 
@@ -272,7 +270,7 @@ Typically, focus distance values are less accurate at short focal lengths. They 
 
 **Technical note:** ExifTool creates the pseudo tags `DepthOfField` and `HyperfocalDistance`, which can be seen in the ExifTool output. For its DoF calculation, it uses the standard circle of confusion (CoC) value for the respective sensor. This value is based on conventional viewing conditions and represents a threshold for what is considered acceptably sharp. However, perceived sharpness also depends on how an image is viewed. Viewing an image at a larger size, from a closer distance, or at high magnification on a high-resolution display can reveal details and blur that would otherwise go unnoticed. Under these conditions, a smaller CoC would be required, resulting in a narrower depth of field.
 
-<img src="images/BasicOperation5.jpg" alt="Basic Operation 5" style="width: 800px;"/>
+<img src="images/BasicOperation5.jpg" alt="Basic Operation 5" style="width: 850px;"/>
 
 Example: The DoF in this photo is only about 2 cm. At the selected aperture of f/1.8, the eyes will therefore be outside the zone of sharpness if focus is set on the front whiskers.
 
@@ -622,12 +620,11 @@ The plugin can often produce more reliable horizontal leveling than Lightroom's 
 
 **Comparison using Lightroom's `Upright Level`:**
 
-<img src="images/Straighten%207.jpg" alt="User Interface" style="width: 1000px;"/>
+<img src="images/Straighten Control 4.jpg" alt="Straighten Control 4" style="width: 1000px;"/>
 
 **Using Focus Point Viewer's Straighten Images function:**
 
-<img src="images/Straighten%208.jpg" alt="User Interface" style="width: 1000px;"/>
-<br>
+<img src="images/Straighten Control 6.jpg" alt="Straighten Control 6" style="width: 1000px;"/>
 
 ## 2.5 Configuration and Settings
 
@@ -708,14 +705,32 @@ These two settings control how the image displayed in the Focus Point Viewer (th
 See [How to reduce long wait times when opening the plugin window on Windows](#how-to-reduce-long-wait-times-when-opening-the-plugin-window-on-windows) for a detailed explanation of these settings and how they affect preview generation.
 
 
-### Viewing Options
+### Marker Appearance
 
-**_Color for active AF points_**. Default setting: `Red`<br> You can choose between three colors for displaying active focus points: red, green, and blue.
+This section contains settings that let you customize the appearance of the focus points, face-detection, and subject-detection markers.
 
-<span id="size-of-focus box"></span>
-**_Size of focus box for 'focus-pixel' points_**. Default setting: `Medium`<br>
-Depending on the camera maker and model, focus points may be reported with dimensions (width and height) or as a focus-pixel, which provides only a position (x, y).<br>
+<img src="images/Settings%20-%20Marker%20Appearance.jpg" alt="Settings - Marker Appearance"/>
+
+**_Size of focus-pixel markers_**. Default setting: `Medium`  
+Depending on the camera maker and model, focus points may be reported with dimensions (width and height) or as a focus-pixel, which provides only a position (x, y).
+
+**_Appearance of in-focus point markers_**. Default setting: `Red`  
+You can choose between three colors for displaying focus points identified as being in focus: red, green, and blue.
+
 For focus points with dimensions, the plugin displays a marker using the size reported by the camera. For focus-pixels, you can choose how they are displayed: as a small box, or as a medium or large box with a center dot.
+
+**_Appearance of selected focus point markers_**. Default setting: `White`  
+You can choose between four colors for displaying focus points selected by the camera: white, black, blue, and red.
+
+The red option is particularly useful for Canon cameras when using Back-Button Focus (BBF), as it allows selected focus points to be displayed in the same color as in-focus point markers.
+
+**_Appearance of inactive focus point markers (DSLR)_**. Default setting: `Gray`  
+Inactive focus points are part of the DSLR autofocus-point layout but are not used to focus the image.
+
+You can choose between three colors (gray, white, and black) or select `Invisible` to hide inactive focus point markers entirely. This effectively removes the background AF-point layout from view.
+
+**_Appearance of face-detection and subject-detection markers_**. Default setting: `Yellow`  
+You can choose between three colors for displaying markers identifying detected faces and subjects: yellow, orange, and blue.
 
 
 ### Logging
@@ -846,15 +861,15 @@ The Focus Points plugin fully relies on what [ExifTool](https://exiftool.org/) i
 
 Supported features:
 
-|                                       MAC                                       |                                         WIN                                         |       Color       | Meaning                                                                               |
-|:-------------------------------------------------------------------------------:|:-----------------------------------------------------------------------------------:|:-----------------:|---------------------------------------------------------------------------------------|
-|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>    |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |  red<sup>1</sup>  | Active AF point — focus area defined by the dimensions reported by the camera                        |
-|   <img src="images/af_selected.png" alt="selected" style="width: 29px;"/>   |   <img src="images/af_selected_win.png" alt="selected" style="width: 29px;"/>   |       white       | User-selected AF point<sup>2</sup>                                                                |
-|   <img src="images/af_inactive.png" alt="inactive" style="width: 20px;"/>   |   <img src="images/af_inactive_win.png" alt="inactive" style="width: 20px;"/>   |       gray        | Inactive AF point — part of the DSLR AF point array, but not used to focus the image   |
-|       <img src="images/af_face.png" alt="face" style="width: 20px;"/>       |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |      yellow       | Face or subject detected by the camera (Mirrorless)                                 |
+|                                       MAC                                   |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
+|:---------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------------------:|------------------------------------------------------------------------------------------|
+|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>    |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |        red             | Active AF point — focus area defined by the dimensions reported by the camera            |
+|   <img src="images/af_selected.png" alt="selected" style="width: 29px;"/>   |   <img src="images/af_selected_win.png" alt="selected" style="width: 29px;"/>   |       white            | User-selected AF point<sup>2</sup>                                                                |
+|   <img src="images/af_inactive.png" alt="inactive" style="width: 20px;"/>   |   <img src="images/af_inactive_win.png" alt="inactive" style="width: 20px;"/>   |       gray             | Inactive AF point — part of the DSLR AF point array, but not used to focus the image   |
+|       <img src="images/af_face.png" alt="face" style="width: 20px;"/>       |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |      yellow            | Face or subject detected by the camera (Mirrorless)                                 |
 
-<sup>1</sup> The color of active AF points can be changed to red, green, or blue in [Viewing Options](#viewing-options).<br>
-<sup>2</sup> A user-selected AF point will also be displayed for a shot taken with Back-Button Focus (BBF).
+<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
+<sup>2</sup> User-selected AF points will also be displayed for shots taken with Back-Button Focus (BBF).
 
 Canon focus point information in EXIF metadata always refers to an area within the frame. Focus point areas are specified by their coordinates (x, y) and dimensions (height, width). Therefore, for Canon focus points, you can select the color of the marker, but not its size.
 
@@ -932,16 +947,12 @@ As with a shot where focusing is performed by pressing the shutter button halfwa
 
 Supported features:
 
-|                                       MAC                                       |                                         WIN                                         |       Color       | Meaning                                                                               |
-|:-------------------------------------------------------------------------------:|:-----------------------------------------------------------------------------------:|:-----------------:|---------------------------------------------------------------------------------------|
-|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>    |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |  red<sup>1</sup>  | Active AF point — focus area defined by the dimensions reported by the camera                        |
-|   <img src="images/af_inactive.png" alt="inactive" style="width: 20px;"/>   |   <img src="images/af_inactive_win.png" alt="inactive" style="width: 20px;"/>   |       gray        | Inactive AF point — part of the DSLR AF point array, but not used to focus the image                  |
+|                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
+|:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
+|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point — focus area defined by the dimensions reported by the camera            |
+|   <img src="images/af_inactive.png" alt="inactive" style="width: 20px;"/>    |   <img src="images/af_inactive_win.png" alt="inactive" style="width: 20px;"/>   |   gray     | Inactive AF point — part of the DSLR AF point array, but not used to focus the image     |
 
-<sup>1</sup> The color of active AF points can be changed to red, green, or blue in [Viewing Options](#viewing-options).<br>
-
-
-
-
+<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
 
 The logic for interpreting Nikon-specific autofocus data has been adapted to match the focus point display of NX Studio and Capture NX-D. While this is not rocket science for the Nikon Z, it has been a challenge for Nikon DSLRs. Nikon stores different types of focus point information in different places, making it difficult to find the relevant information and name it consistently. I would like to take this opportunity to thank [Warren Hatch](https://www.warrenhatchimages.com/) for his great support in deciphering and correctly interpreting the Nikon AF information!
 
@@ -1005,15 +1016,15 @@ Z7. The first Nikon mirrorless models tended to determine the focus point using 
 
 Supported features:
 
-|                                       MAC                                    |                                         WIN                                     |       Color       | Meaning                                                                                  |
-|:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:-----------------:|------------------------------------------------------------------------------------------|
-|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |  red<sup>1</sup>  | Active AF point — focus area, using the dimensions reported by the camera                |
-| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> | red<sup>1,2</sup> | Active AF point — focus location defined by the pixel coordinates reported by the camera |
-|   <img src="images/af_inactive.png" alt="inactive" style="width: 20px;"/>    |   <img src="images/af_inactive_win.png" alt="inactive" style="width: 20px;"/>   |       gray        | Focal plane phase detect AF-point used during focusing      |
-|       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |      yellow       | Face or subject detected by the camera                                                   |
 
-<sup>1</sup> The color of active AF points can be changed to red, green, or blue in [Viewing Options](#viewing-options).<br>
-<sup>2</sup> The shape and size of focus-pixel markers can be configured in [Viewing Options](#viewing-options).<br>
+|                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
+|:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
+|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point — focus area defined by the dimensions reported by the camera            |
+| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point — focus location defined by the pixel coordinates reported by the camera |
+|   <img src="images/af_inactive.png" alt="inactive" style="width: 20px;"/>    |   <img src="images/af_inactive_win.png" alt="inactive" style="width: 20px;"/>   |       gray        | Focal plane phase detect AF-point used during focusing      |
+|       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or subject detected by the camera                                                   |
+
+<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
 
 In Sony models, the focus point of an image is specified by the (x, y) coordinates in the `FocusLocation` tag. Newer models also support a `FocusFrameSize` tag, which specifies the size of the focus area. Custom focus frame size settings in the plugin's settings only apply when the focus frame size is not available in the metadata. In this case, medium and large focus boxes will display a center dot.
 
@@ -1053,15 +1064,13 @@ In contrast to Canon and Nikon, there is not much that you can find in the EXIF 
 
 Supported features:
 
-|                                       MAC                                    |                                         WIN                                     |       Color       | Meaning                                                                                  |
-|:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:-----------------:|------------------------------------------------------------------------------------------|
-| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> | red<sup>1,2</sup> | Active AF point — focus location defined by the pixel coordinates reported by the camera |
-|       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |      yellow       | Face, subject or subject detail detected by the camera                                                   |
-|       <img src="images/af_crop.png" alt="crop" style="width: 20px;"/>        |       <img src="images/af_crop_win.png" alt="crop" style="width: 20px;"/>       |       black       | Area of the image used by the camera in crop mode                                        |
+|                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
+|:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
+| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point — focus location defined by the pixel coordinates reported by the camera |
+|       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or subject detected by the camera                                                   |
+|       <img src="images/af_crop.png" alt="crop" style="width: 20px;"/>        |       <img src="images/af_crop_win.png" alt="crop" style="width: 20px;"/>       |   black    | Area of the image used by the camera in crop mode                                        |
 
-<sup>1</sup> The color of active AF points can be changed to red, green, or blue in [Viewing Options](#viewing-options).<br>
-<sup>2</sup> The shape and size of focus-pixel markers can be configured in [Viewing Options](#viewing-options).<br>
-
+<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
 
 Fujifilm metadata contains information on both face and subject recognition. Whether the detected subject is a person, an animal, a bicycle, a car, an airplane, or a train, and whether the detected eye is a real eye or a cockpit, all the information for visualizing a detected subject and its parts is stored in the same place and format.
 
@@ -1087,15 +1096,13 @@ Finepix X100 shot with face detection. The plugin supports also compact FinePix 
 
 Supported features:
 
-|                                       MAC                                    |                                         WIN                                     |       Color       | Meaning                                                                                  |
-|:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:-----------------:|------------------------------------------------------------------------------------------|
-|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |  red<sup>1</sup>  | Active AF point — focus area, using the dimensions reported by the camera                |
-| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> | red<sup>1,2</sup> | Active AF point — focus location defined by the pixel coordinates reported by the camera |
-|       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |      yellow       | Face or eye detected by the camera                                                   |
+|                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
+|:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
+|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point — focus area defined by the dimensions reported by the camera            |
+| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point — focus location defined by the pixel coordinates reported by the camera |
+|       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or subject detected by the camera                                                   |
 
-<sup>1</sup> The color of active AF points can be changed to red, green, or blue in [Viewing Options](#viewing-options).<br>
-<sup>2</sup> The shape and size of focus-pixel markers can be configured in [Viewing Options](#viewing-options).<br>
-
+<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
 
 Since 2008, Olympus has been using the same format for storing autofocus information in EXIF for all of its mirrorless cameras (starting with the E-M5 in 2012) as well as the last E-System models (E-5, E-420, E-520, E-620). Therefore, the focus point display is the same for all these models. The `AFPointSelected` tag contains the pixel coordinates of the focus point. The size and color of the focus box can be adjusted in the plugin's settings.
 
@@ -1129,16 +1136,15 @@ The plugin is compatible with the entire E-System. While the benefit of supporti
 
 Supported features:
 
-|                                       MAC                                    |                                         WIN                                     |       Color       | Meaning                                                                                  |
-|:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:-----------------:|------------------------------------------------------------------------------------------|
-|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |  red<sup>1</sup>  | Active AF point — focus area, using the dimensions reported by the camera                |
-| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> | red<sup>1,2</sup> | Active AF point — focus location defined by the pixel coordinates reported by the camera |
-|   <img src="images/af_selected.png" alt="selected" style="width: 29px;"/>    |   <img src="images/af_selected_win.png" alt="selected" style="width: 29px;"/>   |       white       | User-selected AF point<sup>3</sup>                                                                   |
-|       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |      yellow       | Face, subject or subject detail  detected by the camera                                                   |
+|                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
+|:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
+|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point — focus area defined by the dimensions reported by the camera            |
+| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point — focus location defined by the pixel coordinates reported by the camera |
+|   <img src="images/af_selected.png" alt="selected" style="width: 29px;"/>    |   <img src="images/af_selected_win.png" alt="selected" style="width: 29px;"/>   |   white    | User-selected AF point<sup>2</sup>                                                                   |
+|       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or subject detected by the camera                                                   |
 
-<sup>1</sup> The color of active AF points can be changed to red, green, or blue in [Viewing Options](#viewing-options).<br>
-<sup>2</sup> The shape and size of focus-pixel markers can be configured in [Viewing Options](#viewing-options).<br> 
-<sup>3</sup> User-selected AF point will be displayed for shots taken with Back-Button Focus (BBF)
+<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
+<sup>2</sup> User-selected AF points will also be displayed for shots taken with Back-Button Focus (BBF).
 
 OM System has its own chapter in this user documentation. This is mainly because previously unknown metadata tags have been identified and decoded: `AFSelection`, `AFFocusArea` and `SubjectDetectionArea`.
 
@@ -1226,14 +1232,13 @@ Train and driver compartment detected, focus is on the driver compartment.<br><b
 
 Supported features:
 
-|                                       MAC                                    |                                         WIN                                     |       Color       | Meaning                                                                                  |
-|:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:-----------------:|------------------------------------------------------------------------------------------|
-|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |  red<sup>1</sup>  | Active AF point — focus area, using the dimensions reported by the camera                |
-| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> | red<sup>1,2</sup> | Active AF point — focus location defined by the pixel coordinates reported by the camera |
-|       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |      yellow       | Face or subject detected by the camera                                                   |
+|                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
+|:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
+|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point — focus area defined by the dimensions reported by the camera            |
+| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point — focus location defined by the pixel coordinates reported by the camera |
+|       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or subject detected by the camera                                                   |
 
-<sup>1</sup> The color of active AF points can be changed to red, green, or blue in [Viewing Options](#viewing-options).<br>
-<sup>2</sup> The shape and size of focus-pixel markers can be configured in [Viewing Options](#viewing-options).<br>
+<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
 
 Similar to Olympus, Panasonic hasn't changed the basic logic of focus point data in ages. Since 2008 to be exact. They use the same logic and format in all their cameras. As a result, Panasonic cameras are widely supported across all model lines, from mirrorless to bridge to compact.
 
@@ -1254,13 +1259,12 @@ Panasonic doesn't support a "focus distance" specification in the metadata, so t
 
 Supported features:
 
-|                                       MAC                                    |                                         WIN                                     |       Color       | Meaning                                                                                  |
-|:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:-----------------:|------------------------------------------------------------------------------------------|
-| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> | red<sup>1,2</sup> | Active AF point — focus location defined by the pixel coordinates reported by the camera |
-|       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |      yellow       | Face or subject detected by the camera                                                   |
+|                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
+|:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
+| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point — focus location defined by the pixel coordinates reported by the camera |
+|       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or subject detected by the camera                                                   |
 
-<sup>1</sup> The color of active AF points can be changed to red, green, or blue in [Viewing Options](#viewing-options).<br>
-<sup>2</sup> The shape and size of focus-pixel markers can be configured in [Viewing Options](#viewing-options).<br>
+<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
 
 Although the plugin can display AF metadata for many Leica cameras dating back to the beginning of the century, only a few cameras are supported for focus point display:
 
@@ -1320,11 +1324,11 @@ The Leica D-Lux 8 shares a platform with the Lumix LX series, and therefore has 
 
 Supported features:
 
-|                                       MAC                                    |                                         WIN                                     |       Color       | Meaning                                                                                  |
-|:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:-----------------:|------------------------------------------------------------------------------------------|
-|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |  red<sup>1</sup>  | Active AF point — focus area, using the dimensions reported by the camera                |
+|                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
+|:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
+|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point — focus area defined by the dimensions reported by the camera            |
 
-<sup>1</sup> The color of active AF points can be changed to red, green, or blue in [Viewing Options](#viewing-options).<br>
+<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
 
 The plugin supports displaying focus points and related autofocus information for the following Hasselblad cameras:
 
@@ -1403,14 +1407,14 @@ X1D – basic information (focus point, focus mode)
 
 Supported features:
 
-|                                       MAC                                    |                                         WIN                                     |       Color       | Meaning                                                                                  |
-|:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:-----------------:|------------------------------------------------------------------------------------------|
-|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |  red<sup>1</sup>  | Active AF point — focus area, using the dimensions reported by the camera                |
-|   <img src="images/af_selected.png" alt="selected" style="width: 29px;"/>    |   <img src="images/af_selected_win.png" alt="selected" style="width: 29px;"/>   |       white       | User-selected AF point                                                                   |
-|   <img src="images/af_inactive.png" alt="inactive" style="width: 20px;"/>    |   <img src="images/af_inactive_win.png" alt="inactive" style="width: 20px;"/>   |       gray        | Inactive AF point — part of the DSLR AF point array, but not used to focus the image     |
-|       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |      yellow       | Face or eye detected by the camera                                                   |
+|                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
+|:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
+|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point — focus area defined by the dimensions reported by the camera            |
+|   <img src="images/af_selected.png" alt="selected" style="width: 29px;"/>    |   <img src="images/af_selected_win.png" alt="selected" style="width: 29px;"/>   |   white    | User-selected AF point                                                                   |
+|   <img src="images/af_inactive.png" alt="inactive" style="width: 20px;"/>    |   <img src="images/af_inactive_win.png" alt="inactive" style="width: 20px;"/>   |   gray     | Inactive AF point — part of the DSLR AF point array, but not used to focus the image     |
+|       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or subject detected by the camera                                                   |
 
-<sup>1</sup> The color of active AF points can be changed to red, green, or blue in [Viewing Options](#viewing-options).<br>
+<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
 
 Pentax is not only on par with other camera manufacturers and models in terms of supported features, it is even ahead of the "Big Three", Canon, Nikon and Sony.
 
@@ -1460,12 +1464,12 @@ Support for Pentax DSLRs dates back to the *ist D models introduced in 2003. How
 
 Supported features:
 
-|                                       MAC                                    |                                         WIN                                     |       Color       | Meaning                                                                                  |
-|:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:-----------------:|------------------------------------------------------------------------------------------|
-|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |  red<sup>1</sup>  | Active AF point — focus area, using the dimensions reported by the camera                |
-|       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |      yellow       | Face or eye detected by the camera                                                   |
+|                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
+|:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
+|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point — focus area defined by the dimensions reported by the camera            |
+|       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or eye detected by the camera                                                   |
 
-<sup>1</sup> The color of active AF points can be changed to red, green, or blue in [Viewing Options](#viewing-options).<br>
+<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
 
 Starting with the GR III, Ricoh's GR models use the same metadata structures as the latest Pentax models (K-3 III), so support for these cameras is a by-product of adding support for the K-3 III.
 
@@ -1485,12 +1489,12 @@ Detection of multiple faces and eyes.
 
 Supported features:
 
-|                                       MAC                                    |                                         WIN                                     |       Color       | Meaning                                                                                  |
-|:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:-----------------:|------------------------------------------------------------------------------------------|
-|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |  red<sup>1</sup>  | Active AF point — focus area, using the dimensions reported by the camera                |
-|       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |      yellow       | Face or eye detected<sup>2</sup>                                                     |
+|                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
+|:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
+|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point — focus area defined by the dimensions reported by the camera            |
+|       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or eye detected by the camera<sup>2</sup>                                                   |
 
-<sup>1</sup> The color of active AF points can be changed to red, green, or blue in [Viewing Options](#viewing-options).<br>
+<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
 <sup>2</sup> Face detection is not done while the shot is being taken, but by Apple's Photos app.
 
 
