@@ -50,7 +50,7 @@ One or more active focus points are partially or completely outside the visible 
 
 **Example:** Cropped image (focus point outside visible crop):
 
-<img src="images/Understanding 2a.jpg" alt="Understanding 2a" style="width: 1000px;"/>
+<img src="images/Understanding 2a.jpg" alt="Understanding 2a" style="width: 700px;"/>
 
 Original image with focus point:
 
@@ -156,7 +156,7 @@ For more details and concrete examples, see [Scope and Limitations](Focus-Points
 
 For example, this image was imported into Lightroom as a RAW file and then edited in Photoshop. The re-imported TIFF file is missing the MakerNotes and focus information, so the plugin does not have the data it needs to work.
 
-<img src="images/Understanding 9.jpg" alt="Understanding 9" style="width: 1000px;"/>
+<img src="images/Understanding 9.jpg" alt="Understanding 9" style="width: 700px;"/>
 <br><br>
 
 ### "Camera model not supported"
@@ -169,7 +169,7 @@ Please refer to the [list of supported camera brands and models](Compatibility.m
 
 **Example:** Photo taken with the original Canon 1D from 2001:
 
-<img src="images/Understanding 10.jpg" alt="Understanding 10" style="width: 1000px;"/>
+<img src="images/Understanding 10.jpg" alt="Understanding 10" style="width: 700px;"/>
 <br><br>
 
 ### "Camera maker not supported"
@@ -180,7 +180,7 @@ Adding at least basic support for a camera manufacturer is often relatively stra
 
 Please refer to the [list of supported camera brands and models](Compatibility.md#cameras-that-support-display-of-autofocus-points).
 
-<img src="images/Understanding 11.jpg" alt="Understanding 11" style="width: 1000px;"/>
+<img src="images/Understanding 11.jpg" alt="Understanding 11" style="width: 700px;"/>
 <br><br>
 
 ### "No camera-specific metadata found"
