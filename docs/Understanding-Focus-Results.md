@@ -2,13 +2,13 @@
 
 ## Success, Warning, and Error Messages
 
-This document explains the various Focus Point Viewer messages displayed at the top of the `Focus Information` section. These messages indicate whether the plugin was successful in detecting and visualizing focus points:
+This document explains the various Focus Point Viewer messages displayed at the top of the `Focus Information` section. These messages summarize the focus-related information found in the photo metadata and indicate whether it can be displayed and interpreted reliably:
 
 * [Focus achieved](#focus-achieved)
 * [Focus points outside cropped image area](#focus-points-outside-cropped-image-area)
 * [Focus points may be misaligned due to Transform](#focus-points-may-be-misaligned-due-to-transform-settings)
-* [Subject detected, but focus not achieved](#subject-detected-but-focus-not-achieved)
-* [Focus points selected, but focus not achieved](#focus-points-selected-but-focus-not-achieved)
+* [Subject detected, but no AF point recorded as in focus](#subject-detected-but-focus-not-achieved)
+* [Focus points selected, but none recorded as in focus](#focus-points-selected-but-focus-not-achieved)
 * [No focus points recorded](#no-focus-points-recorded)
 * [Focus point recorded in manual focus mode](#focus-point-recorded-in-manual-focus-mode)
 * [Manual focus, no AF points recorded](#manual-focus-no-af-points-recorded)
@@ -33,20 +33,20 @@ Appendix:
 
 ### "Focus achieved"
 
-Information about the active focus points has been detected in the photo metadata. When the shot was taken, the camera reported successful autofocus acquisition for one or more focus points.
+Information about active focus points has been detected in the photo metadata. The camera recorded one or more AF points as being in focus at the time of capture.
 
 Depending on how a particular camera records its metadata, the "Focus achieved" message may or may not be displayed for shots taken using **Back-Button Focus** (BBF). For further information, see [Back-Button Focus (BBF)](#back-button-focus-bbf).
 
-If the photo has been taken using the **Focus and Recompose** technique, the displayed focus point does NOT correspond to the spot where the autofocus has focused. In this case, the focus point display is misleading. See  [Focus and Recompose](#focus-and-recompose) for further explanation.
+If the photo has been taken using the **Focus and Recompose** technique, the displayed focus point does NOT correspond to the spot where the autofocus has focused. In this case, the focus point display is misleading. See [Focus and Recompose](#focus-and-recompose) for further explanation.
 
 <img src="images/Understanding 1.jpg" alt="Understanding 1" style="width: 1000px;"/>
 <br><br>
 
 ### "Focus points outside cropped image area"
 
-Active focus points have been detected, but they are either partially or completely outside the visible cropped image area.
+One or more active focus points are partially or completely outside the visible cropped image area.
 
-**Note:** This message is not triggered by face or subject detection frames, only focus points. 
+**Note:** This message is not triggered by face or subject detection frames, only focus points.
 
 **Example:** Cropped image (focus point outside visible crop):
 
@@ -57,15 +57,16 @@ Original image with focus point:
 <img src="images/Understanding 2b.jpg" alt="Understanding 2b" style="width: 1000px;"/>
 <br><br>
 
-### "Focus points may be misaligned due to Transform settings"
+<span id="focus-points-may-be-misaligned-due-to-transform-settings"></span>
+### "Focus points may be misaligned due to Transform"
 
-The focus point information recorded by the camera refers to the original image. The plugin can correctly position focus points when the photo has been cropped, rotated, or flipped using Lightroom's Crop tool. However, it cannot compensate for Transform or Upright operations. As a result, the displayed focus points may no longer accurately correspond to their actual positions in the transformed image.
+The focus point information recorded by the camera refers to the original image. The plugin can correctly position focus points when the photo has been cropped, rotated, or flipped using Lightroom's Crop tool. However, it cannot compensate for Transform or Upright operations. As a result, focus points and subject-detection frames may be displayed in incorrect positions in the transformed image.
 
-**Example:** Original photo. Autofocus point and bird head detection is positioned on the bird's head:   
+**Example:** Original photo. The autofocus point and bird head detection frame are positioned on the bird's head:
 
 <img src="images/Understanding 3a.jpg" alt="Understanding 3a" style="width: 1000px;"/>
 
-The photo has been processed with Transform, Upright 'Auto'. Transform operations change the geometry of the image content, so the focus point and subject detection frames may no longer be properly aligned with the subject features (such as the bird's body and head) that triggered autofocus:
+The photo has been processed with Transform, Upright 'Auto'. Transform operations change the geometry of the image content, so the focus point and subject-detection frames may no longer be properly aligned with the subject features (such as the bird's body and head) that triggered autofocus:
 
 <img src="images/Understanding 3b.jpg" alt="Understanding 3b" style="width: 1000px;"/>
 
@@ -74,48 +75,42 @@ The actual error depends on the type and degree of transformation. A small Trans
 If accurate focus point positioning is important, always check the photo with Transform operations disabled.
 <br><br>
 
-### "Subject detected, but focus not achieved"
+<span id="subject-detected-but-focus-not-achieved"></span>
+### "Subject detected, but no AF point recorded as in focus"
 
-The camera has detected a subject or a face, but has not recorded information identifying which AF points, if any, were in focus when the shot was taken. This typically indicates that focus was not achieved.
+The camera recorded subject or face detection information, but did not record any AF point as being in focus. This does not necessarily mean that autofocus failed or that the subject was out of focus; it describes the information available in the metadata.
 
-The exact reason for this depends on the specific camera model and the way the camera manufacturer has designed the AF system to work.
+The reason why no AF point was recorded as in focus depends on the camera model and how its autofocus system records focus information. One possible explanation is that the AF system had not completed its task when the photo was taken. For example, the camera may have been set to "Release Priority", allowing the shutter to be released before autofocus had completed.
 
-One possible reason for this situation is that the AF system has not been able to complete its task. For example, the camera may have been set to "Release Priority", allowing the shutter to be released even though autofocus had not yet completed its task. 
-
-**Example:** A face has been detected but the `AF Search` tag in `Focus Information` shows `Not Ready`: 
+**Example:** A face has been detected but the `AF Search` tag in `Focus Information` shows `Not Ready`:
 
 <img src="images/Understanding 4.jpg" alt="Understanding 4" style="width: 1000px;"/>
 <br><br>
 
-### "Focus points selected, but focus not achieved"
+<span id="focus-points-selected-but-focus-not-achieved"></span>
+### "Focus points selected, but none recorded as in focus"
 
-One or more focus points have been selected, but focus was not achieved.
+One or more AF points were selected, but the camera did not record any AF point as being in focus. This does not necessarily mean that autofocus failed; it describes the focus information available in the metadata.
 
-Information about AF points "in focus" is not available in the metadata; it was not recorded by the camera.
-
-The camera has not recorded information identifying which AF points, if any, were in focus when the shot was taken.
-
-One possible reason for this situation is that the AF system has not been able to complete its task. For example, the camera may have been set to "Release Priority", allowing the shutter to be released even though autofocus had not yet completed its task. 
+One possible reason is that the AF system had not completed its task when the photo was taken. For example, the camera may have been set to "Release Priority", allowing the shutter to be released before autofocus had completed.
 
 Another typical reason is that the photo was taken using **Back-Button Focus**. Some cameras (e.g., Canon and OM System) record the focus point used when the photographer presses the AF button as the "selected focus point". Releasing the shutter button does not necessarily record any additional focus information. If the camera has been moved between focusing and releasing the shutter button, the displayed selected focus point may no longer correspond to the actual location where autofocus was performed.
 
 <img src="images/Understanding 5.jpg" alt="Understanding 5" style="width: 1000px;"/>
 <br><br>
 
-
 ### "No focus points recorded"
 
-The camera has not recorded any information about focus points. The absence of this information typically means that focus was not achieved.
+The camera did not record any information about selected AF points or AF points in focus. This often indicates that focus was not achieved.
 
-This is a more general case of the situations [Subject detected, but focus not achieved](#subject-detected-but-focus-not-achieved) and [Focus points selected, but focus not achieved](#focus-points-selected-but-focus-not-achieved). Not all cameras record information about detected subjects or the focus points selected when taking a shot.
+This is a more general case of the situations [Subject detected, but no AF point recorded as in focus](#subject-detected-but-focus-not-achieved) and [Focus points selected, but none recorded as in focus](#focus-points-selected-but-focus-not-achieved). Not all cameras record information about detected subjects or the AF points selected when taking a shot.
 
 <img src="images/Understanding 6.jpg" alt="Understanding 6" style="width: 1000px;"/>
 <br><br>
 
-
 ### "Focus point recorded in manual focus mode"
 
-Some cameras, including certain Fujifilm and Hasselblad models, record focus information even when manual focus mode is selected.
+Some cameras, including certain Fujifilm and Hasselblad models, record a focus area even when manual focus mode is selected.
 
 Unlike autofocus-determined focus points, the focus point displayed for a photo taken in manual focus mode (AF-M for Fujifilm, MF for Hasselblad) does not necessarily indicate a sharp area of the image. Instead, it represents an area selected by the photographer that can be used with various manual-focus assistance functions.
 
@@ -139,17 +134,16 @@ These functions can help the photographer achieve focus at the selected location
 <img src="images/Understanding 7.jpg" alt="Understanding 7" style="width: 1000px;"/>
 <br><br>
 
-
 ### "Manual focus, no AF points recorded"
-This is a special but very common case of "No focus points recorded". The photo was taken using manual focus (MF), no autofocus (AF) information is available in the metadata.
+
+This is a special but very common case of "No focus points recorded". The photo was taken in manual focus (MF) mode, and no autofocus (AF) information is available in the metadata.
 
 <img src="images/Understanding 8.jpg" alt="Understanding 8" style="width: 1000px;"/>
 <br><br>
 
-
 ### "Focus info missing from file"
 
-Camera information is available, but the required original focus metadata is missing.
+The original camera-specific metadata required to process and display focus information is missing from the file.
 
 The selected photo does not contain the original camera metadata needed to process and visualize focus information. This error message typically occurs when you try to view focus points for an image that was processed outside of Lightroom (for example, in Photoshop).
 
@@ -158,13 +152,12 @@ The plugin requires the original camera metadata to process and visualize focus 
 
 Lightroom does not preserve the original MakerNotes when creating rendered files. Consequently, when an image is exported to another application such as Photoshop and subsequently re-imported into Lightroom as a TIFF, the original MakerNotes and the focus information they contain are generally no longer available. The plugin therefore lacks the information needed to visualize the focus points.
 
-For more details and concrete examples, see [Scope and Limitations](Focus-Points.md#1-scope-and-limitations).  
+For more details and concrete examples, see [Scope and Limitations](Focus-Points.md#1-scope-and-limitations).
 
 For example, this image was imported into Lightroom as a RAW file and then edited in Photoshop. The re-imported TIFF file is missing the MakerNotes and focus information, so the plugin does not have the data it needs to work.
 
 <img src="images/Understanding 9.jpg" alt="Understanding 9" style="width: 1000px;"/>
 <br><br>
-
 
 ### "Camera model not supported"
 
@@ -179,10 +172,9 @@ Please refer to the [list of supported camera brands and models](Compatibility.m
 <img src="images/Understanding 10.jpg" alt="Understanding 10" style="width: 1000px;"/>
 <br><br>
 
-
 ### "Camera maker not supported"
 
-The camera manufacturer is known, but its metadata format is not supported.
+The camera manufacturer is known, but its AF metadata format is not supported by the plugin.
 
 Adding at least basic support for a camera manufacturer is often relatively straightforward, provided that the relevant AF metadata is available and can be decoded by ExifTool. This is not always the case, for example with some manufacturers such as Sigma and Samsung.
 
@@ -190,7 +182,6 @@ Please refer to the [list of supported camera brands and models](Compatibility.m
 
 <img src="images/Understanding 11.jpg" alt="Understanding 11" style="width: 1000px;"/>
 <br><br>
-
 
 ### "No camera-specific metadata found"
 
@@ -203,10 +194,9 @@ The selected photo does not contain information identifying the camera used. Bot
 <img src="images/Understanding 12.jpg" alt="Understanding 12" style="width: 1000px;"/>
 <br><br>
 
-
 ### "Severe error encountered"
 
-This message is displayed when something serious and unexpected happens during the process of reading focus information from the metadata, processing it, and displaying the visualization elements.
+An unexpected error occurred while reading, processing, or displaying focus information.
 
 Possible causes include installation problems, unexpected metadata, or situations that are not properly handled by the plugin code. The log file may give some indication of what the problem is, but usually it is not something a user can fix.
 
@@ -251,15 +241,15 @@ The camera records the position of the autofocus point used to acquire focus. Ho
 
 | Focus Result Message | Type | Meaning |
 |---|:-:|---|
-| [Focus achieved](#focus-achieved) | Success | The camera reported successful autofocus acquisition for one or more focus points. |
-| [Focus points outside cropped image area](#focus-points-outside-cropped-image-area) | Warning | Active focus points are partially or completely outside the visible cropped image area. |
-| [Focus points may be misaligned due to Transform](#focus-points-may-be-misaligned-due-to-transform-settings) | Warning | Transform or Upright operations may have changed the image geometry, causing focus points and subject detection frames to be incorrectly positioned. |
-| [Subject detected, but focus not achieved](#subject-detected-but-focus-not-achieved) | Warning  | A subject or face was detected, but the camera did not record successful focus acquisition. |
-| [Focus points selected, but focus not achieved](#focus-points-selected-but-focus-not-achieved) | Warning | One or more focus points were selected, but the camera did not record successful focus acquisition. |
-| [No focus points recorded](#no-focus-points-recorded) | Warning | The camera did not record any focus point information. This typically means that focus was not achieved. |
-| [Focus point recorded in manual focus mode](#focus-point-recorded-in-manual-focus-mode) | Warning | The camera recorded a focus area in manual focus mode. This may simply be an area selected for manual-focus assistance, not necessarily where the photographer actually focused. |
+| [Focus achieved](#focus-achieved) | Success | The camera recorded one or more AF points as being in focus. |
+| [Focus points outside cropped image area](#focus-points-outside-cropped-image-area) | Warning | One or more active focus points are partially or completely outside the visible cropped image area. |
+| [Focus points may be misaligned due to Transform](#focus-points-may-be-misaligned-due-to-transform-settings) | Warning | Transform or Upright operations may have changed the image geometry, causing focus points and subject-detection frames to be displayed in incorrect positions. |
+| [Subject detected, but no AF point recorded as in focus](#subject-detected-but-focus-not-achieved) | Warning | The camera recorded subject or face detection information, but did not record any AF point as being in focus. |
+| [Focus points selected, but none recorded as in focus](#focus-points-selected-but-focus-not-achieved) | Warning | One or more AF points were selected, but the camera did not record any AF point as being in focus. |
+| [No focus points recorded](#no-focus-points-recorded) | Warning | The camera did not record information about selected AF points or AF points in focus. This often indicates that focus was not achieved. |
+| [Focus point recorded in manual focus mode](#focus-point-recorded-in-manual-focus-mode) | Warning | The camera recorded a focus area even though the photo was taken in manual focus mode. This may simply be an area selected for manual-focus assistance, not necessarily the area where the photographer actually focused. |
 | [Manual focus, no AF points recorded](#manual-focus-no-af-points-recorded) | Warning | The photo was taken in manual focus mode, and no autofocus information is available in the metadata. |
-| [Focus info missing from file](#focus-info-missing-from-file) | Error | The original camera metadata required to process and visualize focus information is missing. |
+| [Focus info missing from file](#focus-info-missing-from-file) | Error | The original camera-specific metadata required to process and display focus information is missing from the file. |
 | [Camera model not supported](#camera-model-not-supported) | Error | The camera model is not supported by the plugin. |
 | [Camera maker not supported](#camera-maker-not-supported) | Error | The camera manufacturer is known, but its AF metadata format is not supported by the plugin. |
 | [No camera-specific metadata found](#no-camera-specific-metadata-found) | Error | The camera make and model cannot be identified from the available metadata. |
