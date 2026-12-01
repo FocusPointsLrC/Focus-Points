@@ -272,7 +272,7 @@ Typically, focus distance values are less accurate at short focal lengths. They 
 
 **Technical note:** ExifTool creates the pseudo tags `DepthOfField` and `HyperfocalDistance`, which can be seen in the ExifTool output. For its DoF calculation, it uses the standard circle of confusion (CoC) value for the respective sensor. This value is based on conventional viewing conditions and represents a threshold for what is considered acceptably sharp. However, perceived sharpness also depends on how an image is viewed. Viewing an image at a larger size, from a closer distance, or at high magnification on a high-resolution display can reveal details and blur that would otherwise go unnoticed. Under these conditions, a smaller CoC would be required, resulting in a narrower depth of field.
 
-<img src="images/BasicOperation5.jpg" alt="Basic Operation 5" style="width: 1000px;"/>
+<img src="images/BasicOperation5.jpg" alt="Basic Operation 5" style="width: 800px;"/>
 
 Example: The DoF in this photo is only about 2 cm. At the selected aperture of f/1.8, the eyes will therefore be outside the zone of sharpness if focus is set on the front whiskers.
 
