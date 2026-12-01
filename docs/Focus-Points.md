@@ -281,13 +281,14 @@ Example: The DoF in this photo is only about 2 cm. At the selected aperture of f
 
 The first line in the `Focus Information` section displays a **Focus Result Message**. It summarizes the focus information recorded by the camera and indicates whether focus was successfully achieved. The message is color-coded according to its type: green for success, orange for warnings, and red for errors.
 
+
 | Focus Result Message | Type | Meaning |
 |---|:-:|---|
 | [Focus achieved](Understanding-Focus-Results.md#focus-achieved) | Success | The camera recorded one or more AF points as being in focus. |
 | [Focus points outside cropped image area](Understanding-Focus-Results.md#focus-points-outside-cropped-image-area) | Warning | One or more active focus points are partially or completely outside the visible cropped image area. |
 | [Focus points may be misaligned due to Transform](Understanding-Focus-Results.md#focus-points-may-be-misaligned-due-to-transform-settings) | Warning | Transform or Upright operations may have changed the image geometry, causing focus points and subject-detection frames to be displayed in incorrect positions. |
-| [Subject detected, but focus not achieved](Understanding-Focus-Results.md#subject-detected-but-focus-not-achieved) | Warning  | The camera recorded subject or face detection information, but did not record any AF point as being in focus. |
-| [Focus points selected, but focus not achieved](Understanding-Focus-Results.md#focus-points-selected-but-focus-not-achieved) | Warning | One or more AF points were selected, but the camera did not record any AF point as being in focus. |
+| [Subject detected, but no AF point recorded as in focus](Understanding-Focus-Results.md#subject-detected-but-focus-not-achieved) | Warning | The camera recorded subject or face detection information, but did not record any AF point as being in focus. |
+| [Focus points selected, but none recorded as in focus](Understanding-Focus-Results.md#focus-points-selected-but-focus-not-achieved) | Warning | One or more AF points were selected, but the camera did not record any AF point as being in focus. |
 | [No focus points recorded](Understanding-Focus-Results.md#no-focus-points-recorded) | Warning | The camera did not record information about selected AF points or AF points in focus. This often indicates that focus was not achieved. |
 | [Focus point recorded in manual focus mode](Understanding-Focus-Results.md#focus-point-recorded-in-manual-focus-mode) | Warning | The camera recorded a focus area even though the photo was taken in manual focus mode. This may simply be an area selected for manual-focus assistance, not necessarily the area where the photographer actually focused. |
 | [Manual focus, no AF points recorded](Understanding-Focus-Results.md#manual-focus-no-af-points-recorded) | Warning | The photo was taken in manual focus mode, and no autofocus information is available in the metadata. |
@@ -296,6 +297,7 @@ The first line in the `Focus Information` section displays a **Focus Result Mess
 | [Camera maker not supported](Understanding-Focus-Results.md#camera-maker-not-supported) | Error | The camera manufacturer is known, but its AF metadata format is not supported by the plugin. |
 | [No camera-specific metadata found](Understanding-Focus-Results.md#no-camera-specific-metadata-found) | Error | The camera make and model cannot be identified from the available metadata. |
 | [Severe error encountered](Understanding-Focus-Results.md#severe-error-encountered) | Error | An unexpected error occurred while reading, processing, or displaying focus information. |
+
 
 Each message in the table links to a detailed explanation of what it means and, where applicable, how to deal with the warning or error.
 
