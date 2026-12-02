@@ -954,63 +954,79 @@ Supported features:
 
 <sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
 
-The logic for interpreting Nikon-specific autofocus data has been adapted to match the focus point display of NX Studio and Capture NX-D. While this is not rocket science for the Nikon Z, it has been a challenge for Nikon DSLRs. Nikon stores different types of focus point information in different places, making it difficult to find the relevant information and name it consistently. I would like to take this opportunity to thank [Warren Hatch](https://www.warrenhatchimages.com/) for his great support in deciphering and correctly interpreting the Nikon AF information!
+The logic for interpreting Nikon-specific autofocus data has been developed to match the focus-point display in NX Studio and Capture NX-D. While interpreting AF data from Nikon Z cameras is relatively straightforward, Nikon DSLRs have presented a greater challenge. Nikon stores different types of AF information in different places, and the available information and its interpretation vary between models.
 
-Nikon focus point information in EXIF metadata always refers to an area within the frame. For CAF results, this is the coordinates (x,y, height, width). For PDAF results it's the name(s) of the focus points (e.g. A1, C6, E4) that the plugin maps to the corresponding pixel coordinates. Thus, for Nikon focus points, you can select the color of the box but not its size.
+I'd like to take this opportunity to thank [Warren Hatch](https://www.warrenhatchimages.com/) for his great support in deciphering and correctly interpreting Nikon AF information!
 
-Nikon metadata does not include face or subject detection data, so you won't see any corresponding detection frames. This does not mean that this information is not present in the file - it just has not yet been decoded by the maintainers and active supporters of ExifTool.
+Nikon's AF metadata uses two different ways to represent focus areas.
 
+For contrast-detection AF (CAF), the metadata provides the coordinates (x, y) and dimensions (height, width) of the focus area.
+
+For phase-detection AF (PDAF), the metadata identifies one or more focus points by name (e.g., A1, C6, E4). The plugin maps these identifiers to pixel coordinates using the AF-point layout for the respective camera model.
+
+In both cases, the plugin determines the position and size of the displayed marker from the camera-specific information. You can select the marker color, but not its size.
+
+Nikon metadata includes certain subject-detection information, such as the selected subject type. However, ExifTool does not currently decode the positional information needed to display separate face- or subject-detection frames.
 
 ### 3.2.1 Nikon DSLR
 
+Most Nikon DSLRs use a dedicated phase-detection autofocus (PDAF) sensor when shooting through the optical viewfinder.
 
-Nikon DSLRs typically have two autofocus systems. A high-performance phase-detection autofocus (PDAF) and a slower contrast autofocus when using Live View.
+Live View autofocus works differently and depends on the camera model. Many Nikon DSLRs use contrast-detection AF on the imaging sensor, while some later models, such as the D780, use hybrid phase-detection/contrast-detection AF.
 
-The position and size of the PDAF focus points are determined by the camera model's individual sensor AF layout. PDAF points cover only a portion of the frame. For DSLRs with limited focus coverage, the full matrix of focus points is displayed along with the in-focus point.
+The position and size of the PDAF focus points are determined by the camera model's individual AF-sensor layout. These points cover only part of the image frame. For DSLRs with limited focus coverage, the plugin displays the complete AF-point matrix alongside the point or points reported as being in focus.
 
 Examples:
 
-<img src="images/Nikon 8.jpg" alt="Nikon 8" style="width: 1000px;"/><br>
- D7500, Single Area shot. The AF point in focus is highlighted within the matrix of 51 AF points.<br><br>
-
 <img src="images/Nikon 1.jpg" alt="Nikon 1" style="width: 1000px;"/><br>
- D850, Single Area shot. The AF point in focus is highlighted within the matrix of 55 user-selectable AF points (out of a total of 153).<br><br>
-
-<img src="images/Nikon 3.jpg" alt="Nikon 3" style="width: 1000px;"/><br>
-D850, Group Area shot.<br><br>
-
-<img src="images/Nikon 9.jpg" alt="Nikon 9" style="width: 1000px;"/><br>
-D3S, Dynamic Area (3D tracking) shot.<br><br>
-
-<img src="images/Nikon 7.jpg" alt="Nikon 7" style="width: 1000px;"/><br>
-D6, Dynamic Area (3D tracking) shot. Multiple AF points were used to focus the image; the primary AF point is indicated by a center dot.<br><br>
+ **D7500**. Single-point AF shot. The AF point in focus is highlighted within the matrix of 51 AF points.<br><br>
 
 <img src="images/Nikon 2.jpg" alt="Nikon 2" style="width: 1000px;"/><br>
-D500, Live View shot. In Contrast AF modes, the focus "point" is an area that varies in size depending on the shooting conditions.<br><br>
+ **D850**. Single Area shot. The AF point in focus is highlighted within the matrix of 55 user-selectable AF points (out of a total of 153).<br><br>
+
+<img src="images/Nikon 3.jpg" alt="Nikon 3" style="width: 1000px;"/><br>
+**D850, Group Area AF.** The photo was taken with Back-Button Focus (BBF). The `AF Activation` tag indicates that autofocus is configured to be activated using `AF-ON` only, rather than by a half-press of the shutter button.
+
+Unlike Canon, Nikon reports the focus points selected at the time of capture as active AF points. ExifTool also defines an `AFPointsSelected` tag, but it is not consistently available across all Nikon models. Nikon's NX Studio likewise does not distinguish between active and selected focus points.<br><br>
+
+<img src="images/Nikon 4.jpg" alt="Nikon 4" style="width: 1000px;"/><br>
+**D5600.** This appears to be a Focus-and-Recompose shot: the focus point recorded by the camera does not coincide with either person in the final composition. The display shows which AF point was used to acquire focus, but not where the focused subject ended up after recomposition. In such situations, the focus point display can be misleading.<br><br>
+
+<img src="images/Nikon 5.jpg" alt="Nikon 5" style="width: 1000px;"/><br>
+D500. Live View shot using contrast-detection AF. The focus area can vary in size depending on the shooting conditions.<br><br>
 
 <img src="images/Nikon 6.jpg" alt="Nikon 6" style="width: 1000px;"/><br>
-D780, Live View shot, with several of the sensor based 81 AF areas engaged. The primary AF area is indicated by a center dot.<br><br>
+D780. Live View shot using hybrid AF. Several of the 81 sensor-based AF areas are displayed as active.<br><br>
 
 
 ### 3.2.2 Nikon Mirrorless
 
-Nikon's mirrorless cameras feature a hybrid autofocus system that uses both PDAF and CAF to achieve fast and accurate focusing. While earlier models like the Z6 produced a fair amount of images with PDAF results, these images become rare in modern cameras like the Z9, as CAF technology becomes more powerful.
+Nikon's mirrorless cameras feature a hybrid autofocus system that combines phase-detection AF (PDAF) and contrast-detection AF (CAF). The recorded focus information can reflect either method, depending on the camera model and shooting conditions.
 
-Early Z models had an 81-point (9x9) PDAF, which grew to 493 points (27x15) on the Z8/Z9. Unlike DSLRs, information about inactive (unused) focus points is less useful here, so it is not displayed.
+In practice, PDAF-related results are found relatively often in files from earlier models such as the Z6, but appear less frequently in files from newer models such as the Z9.
+
+Nikon's Z cameras use on-sensor autofocus points distributed across a much larger portion of the image frame than the dedicated AF sensors in DSLRs.
+
+The number of selectable AF points varies by camera model. For example, the Z6 offers 273 points, while the Z7, Z8, and Z9 offer 493.
+
+ExifTool also uses an 81-point (9 × 9) grid to represent certain AF-area information from some earlier hybrid-detection models. This metadata representation should not be confused with the camera's total number of selectable AF points.
+
+Unlike DSLRs, Nikon Z cameras cover a much larger portion of the image frame with their on-sensor AF systems. Displaying all unused AF points would therefore add little useful information, so the plugin displays only the points reported as used.
 
 Examples:
 
-<img src="images/Nikon 4.jpg" alt="Nikon 4" style="width: 1000px;"/><br>
-Z9, subject detection "People".<br><br>
-
 <img src="images/Nikon 10.jpg" alt="Nikon 10" style="width: 1000px;"/><br>
-Z5 II, no subject detection.<br><br>
+**Z9.** Subject detection `People`. The camera is configured for Back-Button Focus, with `AF Activation` set to `AF-On Only` .<br><br>
 
-<img src="images/Nikon 5.jpg" alt="Nikon 5" style="width: 1000px;"/><br>
-Z7. The first Nikon mirrorless models tended to determine the focus point using the PDAF grid, especially for "flat" scenes.
+<img src="images/Nikon 11.jpg" alt="Nikon 11" style="width: 1000px;"/><br>
+**Z6 III**. Single-frame shooting. Subject detection `Animals`.<br><br>
 
-<br> 
+<img src="images/Nikon 12.jpg" alt="Nikon 12" style="width: 1000px;"/><br>
+**Z8**. Subject detection `Auto`. Continuous shooting; this is the ninth frame in the burst.<br><br>
 
+<img src="images/Nikon 13.jpg" alt="Nikon 13" style="width: 1000px;"/><br>
+**Z7.** On some of the first Nikon mirrorless models, focus information for flat subjects tended to be represented using the PDAF grid, as illustrated in this example.<br><br>
+ 
 
 ## 3.3 Sony
 
