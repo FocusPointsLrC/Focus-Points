@@ -1044,35 +1044,39 @@ Supported features:
 
 In Sony models, the focus point of an image is specified by the (x, y) coordinates in the `FocusLocation` tag. Newer models also support a `FocusFrameSize` tag, which specifies the size of the focus area. Custom focus frame size settings in the plugin's settings only apply when the focus frame size is not available in the metadata. In this case, medium and large focus boxes will display a center dot.
 
-<img src= "images/Sony 1a.jpg" alt="Sony 1a.jpg" style="width: 1000px;"/><br>
-α9. The focus point recorded by the camera corresponds to the center dot. The box is only there to make the dot more visible.<br><br>
+Sony supports face detection on almost all of their mirrorless (alpha) and also compact (RX series) camera. The plugin can display the yellow face detection frames even on images taken with cameras 14 years back where it's not possible to detect focus points using metadata.
 
-<img src= "images/Sony 1b.jpg" alt="Sony 1b.jpg" style="width: 1000px;"/><br>
-α9 II. If the focal plane phase detection autofocus points have been engaged during the focusing process, they will be displayed in grey.<br><br>
+<img src= "images/Sony 1.jpg" alt="Sony 1.jpg" style="width: 1000px;"/><br>
+**α9**. The focus point recorded by the camera corresponds to the center dot. The box is only there to make the dot more visible. Note that the `Straighten Control` is disabled. Even if this information is recorded by the camera, it is not known to ExifTool. This applies to all Sony cameras.<br><br>
 
+<img src= "images/Sony 2.jpg" alt="Sony 2.jpg" style="width: 1000px;"/><br>
+**α9 II**. If focal plane phase detection autofocus points have been engaged during the focusing process, they will be displayed in gray.
 
-<img src= "images/Sony 2.jpg" alt="Sony 2" style="width: 1000px;"/><br>
-α9 III. When focus frame size is given in metadata, the focus box cannot be changed in size (since this is determined by the camera) and the box will not have a center dot.<br><br>
-
-
-Sony supports face detection on almost all of their mirrorless (alpha) and also compact (RX series) camera. The plugin can display the yellow face detection frames even on images taken with cameras 14 years back where it's not possible to detect focus points using EXIF data.
-
-<img src= "images/Sony 5.jpg" alt="Sony 5" style="width: 750px;"/><br>
-α6600 Detected face indicated by a yellow frame. Detected eye in focus indicated by a red dot.<br><br>
+In contrast to Canon and Nikon, there is not much information on Sony's AF menu settings in the metadata decoded by ExifTool. This is why the `Focus Information` section is rather empty. Sony also lacks a focus distance tag, meaning there is no `Depth of Field` section.
+<br><br>
 
 <img src= "images/Sony 3.jpg" alt="Sony 3" style="width: 1000px;"/><br>
-α7 IV. Two face detected, one eye in focus.<br><br>
+**α9 III**. If the dimensions of an active AF point are recorded in metadata, the plugin will use this information to display the marker.<br><br>   
 
-<img src= "images/Sony 6.jpg" alt="Sony 6" style="width: 750px;"/><br>
-RX10 IV. Detected face indicated by a yellow frame. Detected eye in focus indicated by a red dot.<br><br>
+<img src= "images/Sony 4.jpg" alt="Sony 4" style="width: 600px;"/><br>
+**α6600**. The detected face is marked by a yellow frame. The focus is on the eye.<br><br>
 
+<img src= "images/Sony 5.jpg" alt="Sony 5" style="width: 1000px;"/><br>
+**α7R IV**. Two faces detected, one eye in focus.<br><br>
 
-In contrast to Canon and Nikon, there is not much that you can find in the EXIF maker notes for Sony's AF menu settings. This is why the focus information section is rather empty. Sony also lacks a focus distance tag, meaning there is no Depth of Field section.
+<img src= "images/Sony 6.jpg" alt="Sony 6" style="width: 600px;"/><br>
+**α1 II**. The number of AF settings entries is small compared to a Canon R5 Mark II. There may be more relevant information present in metadata but this is not exposed by ExifTool at this time.<br><br>
 
-<img src= "images/Sony 4.jpg" alt="Sony 4" style="width: 750px;"/><br>
-α1 II. The number of known* AF settings entries is small compared to a Canon R5 Mark II.<br>
+<img src= "images/Sony 7.jpg" alt="Sony 7" style="width: 1000px;"/><br>
+**α1**. The photo was taken in Manual Focus (MF) mode. The camera recorded a focus-area position over the coin's portrait, which suggests that the photographer may have used this position to magnify the corresponding image area and achieve precise manual focus. Whether magnification was actually used, and which magnification method was involved, cannot be determined from the available metadata.<br><br>
 
-\* not "known" means that information may be present in metadata but has not been identified and decoded yet.
+Examples for Sony RX10/RX100 (similar to Sony α):
+
+<img src= "images/Sony 8.jpg" alt="Sony 8" style="width: 600px;"/><br>
+RX10 IV<br><br>
+<img src= "images/Sony 9.jpg" alt="Sony 9" style="width: 1000px;"/><br>
+RX100 VII<br><br>
+
 
 
 
