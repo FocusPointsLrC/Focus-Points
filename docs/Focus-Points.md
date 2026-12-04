@@ -1201,33 +1201,43 @@ Supported features:
 
 <sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
 
-Since 2008, Olympus has been using the same format for storing autofocus information in EXIF for all of its mirrorless cameras (starting with the E-M5 in 2012) as well as the last E-System models (E-5, E-420, E-520, E-620). Therefore, the focus point display is the same for all these models. The `AFPointSelected` tag contains the pixel coordinates of the focus point. The size and color of the focus box can be adjusted in the plugin's settings.
+Since 2008, Olympus has used a common format for recording autofocus information in its cameras.
 
-Earlier E-System models used the `AFAreas` tag, which gives a fixed size area that is displayed without a center point.
+The format first appeared in later E-System DSLR models, such as the E-420, E-520, E-620, and E-5, and was subsequently adopted in all Olympus mirrorless models, beginning with the E-M5 in 2012.
 
-Examples:
+The `AFPointSelected` tag stores the focus-point position as coordinates expressed as percentages of the image dimensions. Focus Points converts these coordinates to pixel positions for display. The marker size and color can be customized in the plugin settings.
+
+Earlier E-System models use the `AFAreas` tag instead. It provides fixed-size focus areas, which are displayed without a center dot.
+
+Straighten Images is supported for the Olympus E-M1 Mark III, E-M5 Mark III, and E-M10 Mark III, which record `RollAngle` information in their metadata.
+
+### Examples
 
 <img src="images/Olympus 1.jpg" alt="Olympus 1" style="width: 750px;"/><br>
-This is the typical display for all Olympus cameras from 2008 (E-420, E-520) to 2019 (E-M1X). A single focus point is reported as the focus position.<br><br>
+**E-M1 Mark III.** A typical display for Olympus cameras using the `AFPointSelected` metadata format. The camera records a single focus position. The `Straighten` control is disabled because the recorded `RollAngle` is 0°.
+<br><br>
 
-<img src="images/Olympus 2.jpg" alt="Olympus 2" style="width: 750px;"/><br>
-By tweaking the AF-Point settings, the focus point display can be adjusted to look like Olympus / OM shooters are used to from the OM Workspace application.<br><br>
-
-Olympus makernotes also contains information on face detection:
+<img src="images/Olympus 2.jpg" alt="Olympus 2" style="width: 600px;"/><br>
+**E-M1 Mark III.** By setting the active AF-point marker to small and green, the display resembles the focus-point visualization in OM Workspace.
+<br><br>
 
 <img src="images/Olympus 3.jpg" alt="Olympus 3" style="width: 1000px;"/><br>
-E-M1 Mark III shot with face detection and Both Eyes priority.<br>
+**E-M1 Mark III.** Olympus MakerNotes also contain information about face and eye detection.
 
-Olympus cameras store two sets of recognized faces (a maximum of eight faces per set). The exact position of a face may differ between the two sets, or a face present in one set may not be present in the other. Since it is neither possible to deduce which set has "better" information, nor to combine the information of the two sets (at least not with reasonable effort), all faces in both sets are visualized by yellow face detection frames.<br><br>
+Olympus cameras store two sets of recognized faces, with up to eight faces per set. The position of a face may differ between the two sets, or a face detected in one set may be absent from the other. Since the metadata does not indicate which set contains the more reliable information, and combining the two sets is not practical, Focus Points displays all faces from both sets using yellow detection frames.
+<br><br>
 
-<img src="images/Olympus 5.jpg" alt="Olympus 5" style="width: 750px;"/><br>
-A typical example of a situation where no focus point is displayed.
-Focus Information shows that the `AFSearch` tag has a value of "Not Ready", which means that the camera was unable to lock focus when the shutter was pressed. A typical use case is when shooting with release priority or using the back button focus.<br><br>
+<img src="images/Olympus 5.jpg" alt="Olympus 5" style="width: 600px;"/><br>
+**E-620.** An example of a photo for which no focus point was recorded. The `AFSearch` tag has a value of `Not Ready`, meaning that the camera did not report its autofocus search as ready in the metadata.
 
-<img src="images/Olympus 4.jpg" alt="Olympus 4" style="width: 1000px;"/>
-The plugin is compatible with the entire E-System. While the benefit of supporting the focus point display for the old DSLR models is questionable<sup>3</sup> due to their very limited number of AF points (e.g. the E-1 has only 3 AF points), the implementation effort was small since the pre-2008 E-System models follow a very similar logic as the mirrorless models. Instead of using `AFPointSelected`, the focus area stored in `AFAreas` can be used to visualize the focus point/area.
+This situation can occur, for example, when using Release Priority, which allows the shutter to be released before autofocus is ready, or when using Back-Button Focus, where releasing the shutter does not necessarily trigger another autofocus operation.<br><br>
 
-<sup>3</sup> Using autofocus with a camera that has few focus points usually results in a two-step process: 1. focus on the desired point, then 2. hold the shutter button halfway down and pan the camera to achieve the desired composition. While this can produce great results, it's impossible to reconstruct the actual focus point. However, the focus point indicator can be useful for action shots, as "focus and pan" is not the best way to capture such scenes.
+<img src="images/Olympus 4.jpg" alt="Olympus 4" style="width: 1000px;"/><br>
+**E-1** The plugin supports the entire Olympus E-System. The benefit of displaying focus points for older DSLR models is limited because some have very few AF points (the E-1, for example, has only three). Nevertheless, support was relatively straightforward because these older models store focus-area information in a format similar to that used by later Olympus cameras.
+
+Instead of `AFPointSelected`, they use the `AFAreas` tag to describe the focus area. This is displayed as a fixed-size marker without a center dot.
+
+<sup>3</sup> With a camera that has only a few AF points, photographers often focus on the desired subject and then recompose by panning the camera while holding the shutter button halfway down. Although this can produce excellent results, the original focus location cannot be reconstructed reliably from the recorded AF point. The indicator can still be useful for action photography, where focus-and-recompose is less practical.
 
 ## 3.6 OM System
 
@@ -1235,94 +1245,119 @@ Supported features:
 
 |                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
-|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point — focus area defined by the dimensions reported by the camera            |
-| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point — focus location defined by the pixel coordinates reported by the camera |
+|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point — focus area defined by the dimensions reported by the camera            || <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point — focus location defined by the pixel coordinates reported by the camera |
 |   <img src="images/af_selected.png" alt="selected" style="width: 29px;"/>    |   <img src="images/af_selected_win.png" alt="selected" style="width: 29px;"/>   |   white    | User-selected AF point<sup>2</sup>                                                                   |
 |       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or subject detected by the camera                                                   |
 
 <sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
 <sup>2</sup> User-selected AF points will also be displayed for shots taken with Back-Button Focus (BBF).
 
-OM System has its own chapter in this user documentation. This is mainly because previously unknown metadata tags have been identified and decoded: `AFSelection`, `AFFocusArea` and `SubjectDetectionArea`.
+OM System has its own section because additional autofocus and subject-detection information in the MakerNotes has been decoded.
 
-With this information, it is possible to visualize not only the AF area selected by the user and the point of focus, but also the frames used to detect the subject. These frames are the same frames that you can see in the viewfinder or on the camera display when shooting with Subject Detection enabled.
+This makes it possible to visualize not only the AF area selected by the photographer and the focus area reported by the camera, but also the frames used for subject detection. These correspond to the frames shown in the viewfinder or on the camera display when shooting with Subject Detection enabled.
 
 ### 3.6.1 OM System - AF Selection
 
-The AF area selected by the user is highlighted in white. The focus area is displayed in the color specified in the plugin settings. The size of the focus area cannot be selected, as the dimensions are set by the camera.
+With Subject Detection turned off, the AF area selected by the user is displayed in white. The focus area reported by the camera is displayed using the color selected in the plugin settings.
+
+The size of the focus area cannot be customized because its dimensions are determined by the camera. The center of the focus area coincides with the position recorded in the `AFPointSelected` tag.
 
 Here are some examples for visualization of in-focus vs selected AF points (subject detection mode OFF): 
 
-<img src="images/OM System 4.jpg" alt="OM System 4" style="width: 750px;"/><br>
-"Single" AF Area selected<br><br>
+<img src="images/OM System 4.jpg" alt="OM System 4" style="width: 600px;"/><br>
+Single AF Area selected<br><br>
 
 <img src="images/OM System 2.jpg" alt="OM System 2" style="width: 1000px;"/><br>
-"Small" AF Area selected<br><br>
+Small AF Area selected<br><br>
 
-<img src="images/OM System 1.jpg" alt="OM System 1" style="width: 750px;"/><br>
-"Medium" AF Area selected<br><br>
+<img src="images/OM System 1.jpg" alt="OM System 1" style="width: 600px;"/><br>
+Medium AF Area selected<br><br>
 
 <img src="images/OM System 3.jpg" alt="OM System 3" style="width: 1000px;"/><br>
-"Custom" AF Area selected<br><br>
+Custom AF Area selected<br><br>
 
 ### 3.6.2 OM System - Subject Detection
 
-The plugin visualizes the subject detection frames as they appear in the viewfinder/on-camera display at the time of capture, according to the available subject detection modes:
+The plugin visualizes the subject-detection frames recorded by the camera. These correspond to the frames shown in the viewfinder or on the camera display at the time of capture, depending on the selected subject-detection mode:
 
 <img src="images/OM System 5.jpg" alt="User Interface (Multi-image)" style="width: 650px;"/>
 
-The subject and subject detail detection frames are displayed in yellow. The focus area is displayed in the color specified in the plugin settings. The size of the focus area cannot be selected, as the dimensions are set by the camera. The focus area has a center because the center of this area coincides with the coordinates specified by the `AFPointSelected` tag.
+Subject and subject-detail detection frames are displayed in yellow. The focus area is displayed using the color specified in the plugin settings. Its size cannot be customized because the dimensions are determined by the camera.
+
+The center of the focus area coincides with the position recorded in the `AFPointSelected` tag.
 
 **Birds:**
 
 <img src="images/OM System 6.jpg" alt="OM System 6" style="width: 1000px;"/><br>
-Body and head detected, focus is on the head.<br><br>
+**OM-1.** The bird's body and head are detected; focus is on the head.
+<br><br>
 
 <img src="images/OM System 7.jpg" alt="OM System 7" style="width: 1000px;"/><br>
-Body and head eye detected, focus is on the eye.<br><br>
+**OM-1.** The bird's body, head, and eye are detected; focus is on the eye.
+<br><br>
 
-<img src="images/OM System 20.jpg" alt="OM System 20" style="width: 750px;"/><br>
-Body and eye detected, focus is on the eye.<br><br>
+<img src="images/OM System 20.jpg" alt="OM System 20" style="width: 600px;"/><br>
+**OM-1.** The bird's body and eye are detected; focus is on the eye.
+<br><br>
 
 **Dogs & Cats:**
 
 <img src="images/OM System 8.jpg" alt="OM System 8" style="width: 1000px;"/><br>
-Body and head detected, focus is on the head<br><br>
+**OM-1.** The dog's body and head are detected; focus is on the head.
+<br><br>
 
-<img src="images/OM System 9.jpg" alt="OM System 9" style="width: 1000px;"/>
-Same subject and scene, better detection - head and eye detected, focus is on the eye<br><br>
+<img src="images/OM System 9.jpg" alt="OM System 9" style="width: 1000px;"/><br>
+**OM-1.** The same subject and scene, but with more detailed detection: the head and eye are now detected, and focus is on the eye.
+<br><br>
 
 
 **Motorsports:**
 
 <img src="images/OM System 10.jpg" alt="OM System 10" style="width: 1000px;"/><br>
-Racing car found, chassis and driver detected. Focus is on the driver.<br><br>
+**OM-1.** A racing car is detected, with separate frames identifying the vehicle and driver. Focus is on the driver.
+<br><br>
 
 <img src="images/OM System 11.jpg" alt="OM System 11" style="width: 1000px;"/><br>
-Motorcycle found, vehicle and driver detected. Focus is on the driver.<br><br>
+**OM-1.** A motorcycle is detected, with separate frames identifying the vehicle and driver. Focus is on the driver.
+<br><br>
 
 <img src="images/OM System 12.jpg" alt="OM System 12" style="width: 1000px;"/><br>
-Car found, chassis and front detected. Focus is on the front.<br><br>
+**OM-1.** A car is detected, with separate frames identifying the chassis and front. Focus is on the front.
+<br><br>
 
 <img src="images/OM System 13.jpg" alt="OM System 13" style="width: 1000px;"/><br>
-The cart is detected as racing car, chassis and driver detected. Focus is on the driver.<br><br>
-
+**OM-1.** The go-kart is identified as a racing car. The vehicle and driver are detected, and focus is on the driver.
+<br><br>
 
 **Airplanes**
 
-<img src="images/OM System 14.jpg" alt="OM System 14" style="width: 1000px;"/>
-<img src="images/OM System 15.jpg" alt="OM System 15" style="width: 1000px;"/>
-<img src="images/OM System 16.jpg" alt="OM System 16" style="width: 1000px;"/>
-<img src="images/OM System 17.jpg" alt="OM System 17" style="width: 1000px;"/>
+<img src="images/OM System 14.jpg" alt="OM System 14" style="width: 1000px;"/><br>
+**OM-1.** A passenger/transport plane is detected. The yellow frame outlines the aircraft, while a smaller frame identifies the cockpit area. Focus is on the cockpit.
+<br><br>
+
+<img src="images/OM System 15.jpg" alt="OM System 15" style="width: 1000px;"/><br>
+**OM-1.** Another passenger/transport plane example, with focus on the cockpit.
+<br><br>
+
+<img src="images/OM System 16.jpg" alt="OM System 16" style="width: 1000px;"/><br>
+**OM-1.** A small plane is detected. The focus area is positioned over the cockpit.
+<br><br>
+
+<img src="images/OM System 17.jpg" alt="OM System 17" style="width: 1000px;"/><br>
+**OM-1.** A fighter jet is detected. The focus area is positioned over the cockpit.
+<br><br>
 
 **Trains**
 
 <img src="images/OM System 18.jpg" alt="OM System 18" style="width: 1000px;"/><br>
-Train and driver compartment detected, focus is on the driver compartment.<br><br>
+**OM-1.** The train is detected, with a separate frame identifying the driver's compartment. Focus is on the driver's compartment.
+<br><br>
 
 **Human**
 
-<img src="images/OM System 19.jpg" alt="OM System 19" style="width: 1000px;"/>
+<img src="images/OM System 19.jpg" alt="OM System 19" style="width: 1000px;"/><br>
+**OM-1 Mark II.** Human subject detection is enabled. Yellow frames identify detected people and their body or head areas. The active focus area is positioned on the player in the green jersey.
+<br><br>
 
 
 ## 3.7 Panasonic
