@@ -28,7 +28,7 @@
   * Face detection
   
 
-* Fuji
+* Fujifilm
   * Mirroless: X-series (from X100 in 2011 up to X-H2S today), GFX-series
   * Compact: FinePix models after 2007  
   * Face and subject detection
@@ -83,14 +83,14 @@ The Straightening function relies on the presence of the `RollAngle` tag in the 
   - R6m2 (FW 1.4), R6m3
   - R7 (FW 1.3), R8 (FW 1.2), R10??
 - Nikon (D5, D500 and later models)
-- Fuji (XT-5 and later models)<sup>1</sup>
+- Fujifilm (XT-5 and later models)<sup>1</sup>
 - Olympus/OM (EM-1/5/10 III and later models)
 - Panasonic (Lumix G6 and later models)
 - Leica (SL3, SL3-S, SL3P, Q3, Q3 M, Q3 43)
 - Pentax (K-7 and later models)<sup>2</sup>
 - Ricoh (GR III and later models)<sup>2</sup>
 
-<sup>1</sup> Fuji represents roll angle information within the range of -1° to +1° as `RollAngle=0`. <br>
+<sup>1</sup> Fujifilm represents roll angle information within the range of -1° to +1° as `RollAngle=0`. <br>
 <sup>2</sup> Pentax and Ricoh also record roll angle information for the specified models. However, when used to straighten photos, the results are typically not as precise as those provided by other camera manufacturers.
 
 - The value's numeric precision is 0.5°, so you will see roll angle values of 0, 0.5, 1.0, 1.5, and so on.

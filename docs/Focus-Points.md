@@ -883,12 +883,18 @@ Some Canon DSLRs also support autofocus in Live View using the imaging sensor. T
 
 Canon DSLR metadata does not include face or subject detection details, so you won't see any corresponding detection frames. 
 
+### Examples
+
 <img src="images/Canon 1.jpg" alt="Canon 1" style="width: 1000px;"/><br>
 **1DX Mark III.** PDAF-focused shot with `4 point` AF point expansion. The marker that visualizes the locked focus point is displayed in red, the markers for the additional focus points selected are displayed in white color. The fields of the AF point grid are indicated using gray color. Canon DSLRs do not record a camera roll angle, so straightening images is not supported. 
 <br><br>
 
 <img src="images/Canon 2.jpg" alt="Canon 2" style="width: 1000px;"/><br>
 **5D Mark IV.** Shot taken in Live View. Using green color for the AF point in focus for better visibility.
+<br><br>
+
+<img src="images/Canon 13.jpg" alt="Canon 13" style="width: 1000px;"/><br>
+**5DS R.** The inactive AF points are hidden, leaving only the active AF point visible. To achieve this, set `Appearance of inactive focus point markers (DSLR)` to `Invisible` in the [Marker Appearance](#marker-appearance) settings.
 <br><br>
 
 <img src="images/Canon 3.jpg" alt="Canon 3" style="width: 1000px;"/><br>
@@ -907,6 +913,8 @@ Note that the part of the image under the white box is not sharp; the focus is o
 ### 3.1.2 Canon Mirrorless
 
 Canon mirrorless models feature a hybrid autofocus system. The focus information recorded in EXIF is always represented in the same format: the coordinates (x, y), width, and height of the focus areas used to focus the shot. This is the information used to visualize focus points.
+
+### Examples
 
 <img src= "images/Canon 4.jpg" alt="Canon 4" style="width: 1000px;"/><br>
 **R3**. AI Servo AF with subject detection `Animals` and eye detection `Auto`. The R3 does not record a camera roll angle, so straightening images is not supported.
@@ -976,27 +984,37 @@ Live View autofocus works differently and depends on the camera model. Many Niko
 
 The position and size of the PDAF focus points are determined by the camera model's individual AF-sensor layout. These points cover only part of the image frame. For DSLRs with limited focus coverage, the plugin displays the complete AF-point matrix alongside the point or points reported as being in focus.
 
-Examples:
+### Examples
 
-<img src="images/Nikon 1.jpg" alt="Nikon 1" style="width: 1000px;"/><br>
- **D7500**. Single-point AF shot. The AF point in focus is highlighted within the matrix of 51 AF points.<br><br>
+<img src="images/Nikon 1a.jpg" alt="Nikon 1a" style="width: 1000px;"/><br>
+ **D7500**. Single-point AF shot. The AF point in focus is highlighted within the matrix of 51 AF points.
+<br><br>
+
+<img src="images/Nikon 1b.jpg" alt="Nikon 1b" style="width: 1000px;"/><br>
+The same photo displayed with the inactive AF points hidden, leaving only the active AF point visible. To achieve this, set `Appearance of inactive focus point markers (DSLR)` to `Invisible` in the [Marker Appearance](#marker-appearance) settings.
+<br><br>
 
 <img src="images/Nikon 2.jpg" alt="Nikon 2" style="width: 1000px;"/><br>
- **D850**. Single Area shot. The AF point in focus is highlighted within the matrix of 55 user-selectable AF points (out of a total of 153).<br><br>
+ **D850**. Single Area shot. The AF point in focus is highlighted within the matrix of 55 user-selectable AF points (out of a total of 153).
+<br><br>
 
 <img src="images/Nikon 3.jpg" alt="Nikon 3" style="width: 1000px;"/><br>
 **D850, Group Area AF.** The photo was taken with Back-Button Focus (BBF). The `AF Activation` tag indicates that autofocus is configured to be activated using `AF-ON` only, rather than by a half-press of the shutter button.
 
-Unlike Canon, Nikon reports the focus points selected at the time of capture as active AF points. ExifTool also defines an `AFPointsSelected` tag, but it is not consistently available across all Nikon models. Nikon's NX Studio likewise does not distinguish between active and selected focus points.<br><br>
+Unlike Canon, Nikon reports the focus points selected at the time of capture as active AF points. ExifTool also defines an `AFPointsSelected` tag, but it is not consistently available across all Nikon models. Nikon's NX Studio likewise does not distinguish between active and selected focus points.
+<br><br>
 
 <img src="images/Nikon 4.jpg" alt="Nikon 4" style="width: 1000px;"/><br>
-**D5600.** This appears to be a Focus-and-Recompose shot: the focus point recorded by the camera does not coincide with either person in the final composition. The display shows which AF point was used to acquire focus, but not where the focused subject ended up after recomposition. In such situations, the focus point display can be misleading.<br><br>
+**D5600.** This appears to be a Focus-and-Recompose shot: the focus point recorded by the camera does not coincide with either person in the final composition. The display shows which AF point was used to acquire focus, but not where the focused subject ended up after recomposition. In such situations, the focus point display can be misleading.
+<br><br>
 
 <img src="images/Nikon 5.jpg" alt="Nikon 5" style="width: 1000px;"/><br>
-D500. Live View shot using contrast-detection AF. The focus area can vary in size depending on the shooting conditions.<br><br>
+D500. Live View shot using contrast-detection AF. The focus area can vary in size depending on the shooting conditions.
+<br><br>
 
 <img src="images/Nikon 6.jpg" alt="Nikon 6" style="width: 1000px;"/><br>
-D780. Live View shot using hybrid AF. Several of the 81 sensor-based AF areas are displayed as active.<br><br>
+D780. Live View shot using hybrid AF. Several of the 81 sensor-based AF areas are displayed as active.
+<br><br>
 
 
 ### 3.2.2 Nikon Mirrorless
@@ -1013,19 +1031,22 @@ ExifTool also uses an 81-point (9 × 9) grid to represent certain AF-area inform
 
 Unlike DSLRs, Nikon Z cameras cover a much larger portion of the image frame with their on-sensor AF systems. Displaying all unused AF points would therefore add little useful information, so the plugin displays only the points reported as used.
 
-Examples:
+### Examples
 
 <img src="images/Nikon 10.jpg" alt="Nikon 10" style="width: 1000px;"/><br>
-**Z9.** Subject detection `People`. The camera is configured for Back-Button Focus, with `AF Activation` set to `AF-On Only` .<br><br>
+**Z9.** Subject detection `People`. The camera is configured for Back-Button Focus, with `AF Activation` set to `AF-On Only`.
+<br><br>
 
 <img src="images/Nikon 11.jpg" alt="Nikon 11" style="width: 1000px;"/><br>
-**Z6 III**. Single-frame shooting. Subject detection `Animals`.<br><br>
+**Z6 III**. Single-frame shooting. Subject detection `Animals`.
+<br><br>
 
 <img src="images/Nikon 12.jpg" alt="Nikon 12" style="width: 1000px;"/><br>
 **Z8**. Subject detection `Auto`. Continuous shooting; this is the ninth frame in the burst.<br><br>
 
 <img src="images/Nikon 13.jpg" alt="Nikon 13" style="width: 1000px;"/><br>
-**Z7.** On some of the first Nikon mirrorless models, focus information for flat subjects tended to be represented using the PDAF grid, as illustrated in this example.<br><br>
+**Z7.** On some of the first Nikon mirrorless models, focus information for flat subjects tended to be represented using the PDAF grid, as illustrated in this example.
+<br><br>
  
 
 ## 3.3 Sony
@@ -1037,47 +1058,60 @@ Supported features:
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
 |    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point — focus area defined by the dimensions reported by the camera            |
 | <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point — focus location defined by the pixel coordinates reported by the camera |
-|   <img src="images/af_inactive.png" alt="inactive" style="width: 20px;"/>    |   <img src="images/af_inactive_win.png" alt="inactive" style="width: 20px;"/>   |       gray        | Focal plane phase detect AF-point used during focusing      |
-|       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or subject detected by the camera                                                   |
+|   <img src="images/af_inactive.png" alt="inactive" style="width: 20px;"/>    |   <img src="images/af_inactive_win.png" alt="inactive" style="width: 20px;"/>   |       gray        | Focal-plane phase-detection AF point used during focusing      |
+|       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face detected by the camera                                                   |
 
 <sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
 
-In Sony models, the focus point of an image is specified by the (x, y) coordinates in the `FocusLocation` tag. Newer models also support a `FocusFrameSize` tag, which specifies the size of the focus area. Custom focus frame size settings in the plugin's settings only apply when the focus frame size is not available in the metadata. In this case, medium and large focus boxes will display a center dot.
+Sony stores the position of the active focus point in the `FocusLocation` tag. Newer models also provide a `FocusFrameSize` tag, which specifies the dimensions of the focus frame centered on that location.
 
-Sony supports face detection on almost all of their mirrorless (alpha) and also compact (RX series) camera. The plugin can display the yellow face detection frames even on images taken with cameras 14 years back where it's not possible to detect focus points using metadata.
+When the focus frame size is not available in the metadata, the marker is treated as a focus-pixel. Its appearance can then be customized using the `Size of focus-pixel markers` setting. The available options are a small box or a medium or large box with a center dot.
+
+Sony records face-detection information in the metadata of a wide range of its mirrorless α and compact RX-series cameras. Focus Points can therefore display yellow face-detection frames even for older models, including cameras for which AF-point information cannot be decoded from the metadata.
+
+### Examples
 
 <img src= "images/Sony 1.jpg" alt="Sony 1.jpg" style="width: 1000px;"/><br>
-**α9**. The focus point recorded by the camera corresponds to the center dot. The box is only there to make the dot more visible. Note that the `Straighten Control` is disabled. Even if this information is recorded by the camera, it is not known to ExifTool. This applies to all Sony cameras.<br><br>
+**α9.** The focus point recorded by the camera is indicated by the center dot. The box is only there to make the dot more visible.
+
+Note that the `Straighten` control is disabled. Although roll-angle information may be recorded by Sony cameras, ExifTool does not currently decode it. Consequently, Straighten Images is not supported for Sony cameras.
+<br><br>
 
 <img src= "images/Sony 2.jpg" alt="Sony 2.jpg" style="width: 1000px;"/><br>
-**α9 II**. If focal plane phase detection autofocus points have been engaged during the focusing process, they will be displayed in gray.
+**α9 II**. Focal-plane phase-detection AF points used during focusing are displayed in gray.
 
-In contrast to Canon and Nikon, there is not much information on Sony's AF menu settings in the metadata decoded by ExifTool. This is why the `Focus Information` section is rather empty. Sony also lacks a focus distance tag, meaning there is no `Depth of Field` section.
+In contrast to Canon and Nikon, there is not much information on Sony's AF menu settings in the metadata decoded by ExifTool. This is why the `Focus Information` section is rather empty. Sony also lacks a focus distance tag, so there is no `Depth of Field` section.
 <br><br>
 
 <img src= "images/Sony 3.jpg" alt="Sony 3" style="width: 1000px;"/><br>
-**α9 III**. If the dimensions of an active AF point are recorded in metadata, the plugin will use this information to display the marker.<br><br>   
+**α9 III**. The camera records the dimensions of the active focus area in the metadata. The plugin uses this information to size the focus marker.
+<br><br>
 
 <img src= "images/Sony 4.jpg" alt="Sony 4" style="width: 600px;"/><br>
-**α6600**. The detected face is marked by a yellow frame. The focus is on the eye.<br><br>
+**α6600**. The detected face is marked by a yellow frame. The focus is on the eye.
+<br><br>
 
 <img src= "images/Sony 5.jpg" alt="Sony 5" style="width: 1000px;"/><br>
-**α7R IV**. Two faces detected, one eye in focus.<br><br>
+**α7R IV**. Two faces detected, one eye used for focusing.
+<br><br>
 
 <img src= "images/Sony 6.jpg" alt="Sony 6" style="width: 600px;"/><br>
-**α1 II**. The number of AF settings entries is small compared to a Canon R5 Mark II. There may be more relevant information present in metadata but this is not exposed by ExifTool at this time.<br><br>
+**α1 II.** The number of AF-setting entries decoded by ExifTool is small compared with the Canon R5 Mark II. Additional AF information may be present in the metadata, but it is not currently exposed by ExifTool.
+<br><br>
 
 <img src= "images/Sony 7.jpg" alt="Sony 7" style="width: 1000px;"/><br>
-**α1**. The photo was taken in Manual Focus (MF) mode. The camera recorded a focus-area position over the coin's portrait, which suggests that the photographer may have used this position to magnify the corresponding image area and achieve precise manual focus. Whether magnification was actually used, and which magnification method was involved, cannot be determined from the available metadata.<br><br>
+**α1.** The photo was taken in Manual Focus (MF) mode. The camera recorded a focus-area position over the portrait depicted on the coin. This suggests that the photographer may have used this position to magnify the corresponding image area for precise manual focusing. Whether magnification was actually used, and which magnification method was involved, cannot be determined from the available metadata.
+<br><br>
 
-Examples for Sony RX10/RX100 (similar to Sony α):
+Examples from Sony RX-series cameras (similar to Sony α models):
 
 <img src= "images/Sony 8.jpg" alt="Sony 8" style="width: 600px;"/><br>
-RX10 IV<br><br>
+**RX10 IV.** The yellow frame identifies the detected face; the red marker indicates the eye used for focusing.
+<br><br>
+
 <img src= "images/Sony 9.jpg" alt="Sony 9" style="width: 1000px;"/><br>
-RX100 VII<br><br>
-
-
+**RX100 VII.** The red marker shows the recorded focus location. Gray markers indicate the focal-plane phase-detection AF points used during focusing.Examples for Sony RX10/RX100 (similar to Sony α):
+<br><br>
 
 
 ## 3.4 Fujifilm
@@ -1092,24 +1126,67 @@ Supported features:
 
 <sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
 
-Fujifilm metadata contains information on both face and subject recognition. Whether the detected subject is a person, an animal, a bicycle, a car, an airplane, or a train, and whether the detected eye is a real eye or a cockpit, all the information for visualizing a detected subject and its parts is stored in the same place and format.
+Fujifilm metadata contains detailed information about both face and subject recognition. Depending on the detected subject, the metadata can identify elements such as a person's head, face, and eyes; an animal's or bird's body, head, and eyes; or specific parts of vehicles, aircraft, and trains. The positions and types of these detected elements are recorded in the same metadata structure.
 
-Fujifilm focus points are 'focus pixel' points with no dimension. For better visualization, you can change the size and color of the focus box in the plugin's settings.
+Fujifilm stores the position of the active focus point in the `FocusPixel` tag as a pair of pixel coordinates (x, y). The tag does not include the dimensions of the focus area, so these points are treated as focus-pixels.
 
-<img src="images/Fuji 1.jpg" alt="Fuji 1" style="width: 1000px;"/><br>
-GFX100 II shot with face detection. Heads, faces and eyes are detected for both people (indicated by yellow frames). The focus point is slightly off the detected eye; this can also be seen in shots taken with OM system cameras. It seems that the subject detection analysis performed on a 2D image on the sensor is more accurate than what the 3D autofocus can achieve.<br><br> 
+For better visualization, you can customize the marker size and color using the settings under [Marker Appearance](#marker-appearance).
 
-<img src="images/Fuji 3.jpg" alt="Fuji 2" style="width: 1000px;"/><br>
-X-H2S shot with subject detection. The bird's head and eye were detected.<br><br>
+The Fujifilm X-T5 and certain later models record `RollAngle` information, allowing photos taken with these cameras to be straightened using the plugin.
 
-<img src="images/Fuji 2.jpg" alt="Fuji 2" style="width: 1000px;"/><br>
-X-T5 shot with subject detection. 4 birds were detected, with different level of details. In addition to the coordinates of the detected elements these are also listed in `SubjectElementTypes`.<br><br>
+However, the recorded value has limited precision. Small camera tilts within approximately −1° to +1° may be reported as 0°. Consequently, a photo may still be slightly tilted even when the recorded `RollAngle` is 0°.
 
-<img src="images/Fuji 4.jpg" alt="Fuji 2" style="width: 1000px;"/><br>
-X-T5 shot with face detection. Fuji provides comprehensive information on camera and AF settings in the photo's metadata.<br><br>
 
-<img src="images/Fuji 5.jpg" alt="Fuji 2" style="width: 750px;"/><br>
-Finepix X100 shot with face detection. The plugin supports also compact FinePix models after 2007 .<br><br>
+ ### Examples
+
+<img src="images/Fujifilm 5.jpg" alt="Fujifilm 5" style="width: 1000px;"/><br>
+**X-T5.**. Fujifilm provides comprehensive information on camera and AF settings in the photo's metadata. A face was detected, but no eyes. This is also reflected in `SubjectElementTypes`, which lists only `Head`. 
+
+The `Straighten` control is disabled because the recorded `RollAngle` is 0. In fact, the photo is not really perfectly straight but the precision of the recorded value is limited within the range of -1° to +1°.
+<br><br>
+
+<img src="images/Fujifilm 1.jpg" alt="Fujifilm 1" style="width: 1000px;"/><br>
+**GFX100 II.** Two heads, two faces, and two pairs of eyes were detected, as indicated by the yellow markers. The active focus point is slightly offset from the detected eye. This illustrates that subject detection and autofocus positioning are separate processes: detecting an eye does not necessarily mean that the active focus point will be positioned exactly on it.
+<br><br> 
+
+<img src="images/Fujifilm 2.jpg" alt="Fujifilm 2" style="width: 1000px;"/><br>
+**X-H2S.** Subject detection identified the bird's head and right eye. Straighten Images is not supported because this camera does not provide usable RollAngle information.
+<br><br>
+
+<img src="images/Fujifilm 3.jpg" alt="Fujifilm 3" style="width: 1000px;"/><br>
+**X-T5.** Four birds were detected, with different levels of detail. In addition to the coordinates of the detected elements, their types are listed in `SubjectElementTypes`.
+<br><br>
+
+<img src="images/Fujifilm 4.jpg" alt="Fujifilm 4" style="width: 1000px;"/><br>
+**GFX100RF.** Fujifilm provides particularly detailed subject-detection information. In this example, the metadata identifies the detected animal's body, head, face, and both eyes.
+<br><br>
+
+<img src="images/Fujifilm 6.jpg" alt="Fujifilm 6" style="width: 1000px;"/><br>
+**X100VI.** The photo was taken in MF mode, but the camera still recorded the selected focus area. The red marker therefore indicates the selected area, not necessarily where the photographer actually focused. 
+
+Fujifilm mirrorless cameras in the X and GFX series can also record a focus-area position in Manual Focus (MF) mode. This position corresponds to the focus area selected when the photo was taken, but does not necessarily indicate where the photographer actually focused.
+
+The selected focus area can serve different purposes in MF mode. For example, it can be used with **Instant AF** to perform an autofocus operation at that location. Alternatively, the photographer may use **Focus Check** to magnify the selected area for precise manual focusing.
+
+However, the available metadata does not reveal which of these functions, if any, was used. The selected focus area may also simply have been left at an arbitrary position, like in this shot:
+
+<img src="images/Fujifilm 9.jpg" alt="Fujifilm 9" style="width: 1000px;"/><br>
+**X-E4.** Another example of a focus area recorded in MF mode. The metadata identifies the selected position but cannot reveal whether it was used for Instant AF, focus magnification, or neither.
+<br><br>
+
+<img src="images/Fujifilm 7.jpg" alt="Fujifilm 7" style="width: 1000px;"/><br>
+**X-E5.** Photo taken using Back-Button Focus (BBF). The photographer initially focused on the camera's grip, but the focus area recorded at the time of capture is positioned over the lens.
+
+With Fujifilm cameras, the focus-area position recorded when the shutter is released corresponds to the focus area selected at that time. If the photographer recomposes after focusing or moves the focus area to a different position—for example, to use it for exposure metering—the recorded position may no longer correspond to where autofocus was originally performed. In such situations, the focus point display can be misleading.
+<br><br>
+
+<img src="images/Fujifilm 8.jpg" alt="Fujifilm 8" style="width: 1000px;"/><br>
+**X-E5.** This appears to be a Focus-and-Recompose shot. The focus point recorded by the camera does not coincide with the area that appears sharpest in the final image. The marker shows the recorded focus-area position, not necessarily where the subject was positioned when focus was acquired. In such situations, the focus point display can be misleading.
+<br><br>
+
+<img src="images/Fujifilm 10.jpg" alt="Fujifilm 10" style="width: 600px;"/><br>
+**FinePix X100.** A face is detected and outlined in yellow; the red marker indicates the recorded focus point. Focus Points also supports compact FinePix models released from 2007 onward.
+<br><br>
 
 
 ## 3.5 Olympus
