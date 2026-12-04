@@ -1057,11 +1057,12 @@ Supported features:
 |                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
 |    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point — focus area defined by the dimensions reported by the camera            |
-| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point — focus location defined by the pixel coordinates reported by the camera |
+| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point — focus location defined by the pixel coordinates reported by the camera<sup>2</sup> |
 |   <img src="images/af_inactive.png" alt="inactive" style="width: 20px;"/>    |   <img src="images/af_inactive_win.png" alt="inactive" style="width: 20px;"/>   |       gray        | Focal-plane phase-detection AF point used during focusing      |
 |       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face detected by the camera                                                   |
 
 <sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
+<sup>2</sup> In manual focus mode, the marker may correspond to an MF Assist indicator.
 
 Sony stores the position of the active focus point in the `FocusLocation` tag. Newer models also provide a `FocusFrameSize` tag, which specifies the dimensions of the focus frame centered on that location.
 
@@ -1120,11 +1121,12 @@ Supported features:
 
 |                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
-| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point — focus location defined by the pixel coordinates reported by the camera |
+| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point — focus location defined by the pixel coordinates reported by the camera<sup>2</sup> |
 |       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or subject detected by the camera                                                   |
 |       <img src="images/af_crop.png" alt="crop" style="width: 20px;"/>        |       <img src="images/af_crop_win.png" alt="crop" style="width: 20px;"/>       |   black    | Area of the image used by the camera in crop mode                                        |
 
 <sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
+<sup>2</sup> In manual focus mode, the marker may correspond to an MF Assist indicator.
 
 Fujifilm metadata contains detailed information about both face and subject recognition. Depending on the detected subject, the metadata can identify elements such as a person's head, face, and eyes; an animal's or bird's body, head, and eyes; or specific parts of vehicles, aircraft, and trains. The positions and types of these detected elements are recorded in the same metadata structure.
 
@@ -1286,6 +1288,8 @@ Subject and subject-detail detection frames are displayed in yellow. The focus a
 
 The center of the focus area coincides with the position recorded in the `AFPointSelected` tag.
 
+### Examples
+
 **Birds:**
 
 <img src="images/OM System 6.jpg" alt="OM System 6" style="width: 1000px;"/><br>
@@ -1368,23 +1372,27 @@ Supported features:
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
 |    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point — focus area defined by the dimensions reported by the camera            |
 | <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point — focus location defined by the pixel coordinates reported by the camera |
-|       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or subject detected by the camera                                                   |
+|       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face detected by the camera                                                   |
 
 <sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
 
-Similar to Olympus, Panasonic hasn't changed the basic logic of focus point data in ages. Since 2008 to be exact. They use the same logic and format in all their cameras. As a result, Panasonic cameras are widely supported across all model lines, from mirrorless to bridge to compact.
+Similar to Olympus, Panasonic has retained essentially the same basic format for recording autofocus information since 2008. This format is used across its camera lines, from mirrorless models to bridge and compact cameras. As a result, Panasonic cameras are widely supported.
 
-<img src="images/Panasonic 1.jpg" alt="Panasonic 1" style="width: 1000px;"/>
+### Examples
 
-While the focus point given by `AFPointPosition` metadata tag has no dimensions, recent Lumix models support an `AFAreaSize` tag in addition. This tag gives the size of the area used to find focus in subject detection modes. Whenever `AFAreaSize` exists, `AFPointPosition` represents the center of this area.
+<img src="images/Panasonic 1.jpg" alt="Panasonic 1" style="width: 1000px;"/><br>
+**G1.** The `AFPointPosition` metadata tag records the center position of the primary AF area as normalized X/Y coordinates. It does not include the dimensions of the focus area, so the position is initially treated as a focus-pixel.
 
-<img src="images/Panasonic 2.jpg" alt="Panasonic 2" style="width: 1000px;"/>
+Recent Lumix models also support the `AFAreaSize` tag, which provides the dimensions of the AF area used in subject-detection modes. Whenever `AFAreaSize` is available, `AFPointPosition` represents the center of this area.
+<br><br>
 
-Panasonic also supports face detection identification in EXIF metadata. This information is available for recent mirrorless models, for compact cameras I have seen an ZS20 (2012 model!) image that used the same logic and notation for face detection frames.
+<img src="images/Panasonic 2.jpg" alt="Panasonic 2" style="width: 1000px;"/><br>
+**GH7.** Panasonic also records face-detection positions in its EXIF MakerNotes. This information is available in recent Lumix mirrorless models. It is also present in at least some compact cameras; for example, a 2012 Lumix ZS20 sample uses the same format for face-detection frames.
+<br><br>
 
-<img src="images/Panasonic 3.jpg" alt="Panasonic 3" style="width: 750px;"/>
-
-Panasonic doesn't support a "focus distance" specification in the metadata, so there is not much to go on other than the focus mode and AF area mode listed in the focus information section.
+<img src="images/Panasonic 3.jpg" alt="Panasonic 3" style="width: 600px;"/><br>
+**S5 II.** For the Lumix models covered here, no usable focus-distance information is available in the metadata. Consequently, the Focus Information section provides little beyond the focus mode and AF area mode.
+<br><br>
 
 
 ## 3.8 Leica
@@ -1437,18 +1445,18 @@ The information available depends on the camera model.
 **Focus Mode:** AF-S, AF-C, MF, etc.
 **AF Mode:** Spot, Field, Zone, Tracking, Face Detection, etc.
 
-Examples:
+### Examples
 
-<img src="images/Leica 1.jpg" alt="Leica 1" style="width: 1000px;"/>
-Q3 - Displaying all available information
+<img src="images/Leica 1.jpg" alt="Leica 1" style="width: 1000px;"/><br>
+**Q3.** Displaying all available information
 <br><br>
 
-<img src="images/Leica 2.jpg" alt="Leica 2" style="width: 1000px;"/>
-SL2-S - Displaying basic information (no focus points, Focus Mode, AF Mode)
+<img src="images/Leica 2.jpg" alt="Leica 2" style="width: 1000px;"/><br>
+**SL2-S.** Displaying basic information (no focus points, Focus Mode, AF Mode)
 <br><br>
 
-<img src="images/Leica 3.jpg" alt="Leica 3" style="width: 750px;"/><br>
-The Leica D-Lux 8 shares a platform with the Lumix LX series, and therefore has a similar focus point display to Panasonic cameras. 
+<img src="images/Leica 3.jpg" alt="Leica 3" style="width: 600px;"/><br>
+**D-Lux 8.** The Leica D-Lux 8 shares a platform with the Lumix LX series, and therefore has a similar focus point display to Panasonic cameras. 
 <br>
 
 
@@ -1458,11 +1466,12 @@ Supported features:
 
 |                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
-|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point — focus area defined by the dimensions reported by the camera            |
+|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point — focus area defined by the dimensions reported by the camera<sup>2</sup>            |
 
 <sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
+<sup>2</sup> In manual focus mode, the marker may correspond to an MF Assist indicator.
 
-The plugin supports displaying focus points and related autofocus information for the following Hasselblad cameras:
+The plugin supports displaying focus-point information and related focusing metadata for the following Hasselblad cameras:
 
 - X2D II 100C
 - X2D 100C
@@ -1473,7 +1482,7 @@ The plugin supports displaying focus points and related autofocus information fo
 
 The available information varies by camera model.
 
-Image straightening is not supported because it is currently unclear whether Hasselblad cameras record RollAngle information and, if so, where this information is stored in the image metadata.
+Straighten Images is not currently supported for Hasselblad cameras because Focus Points does not yet identify a usable roll-angle value in their image metadata.
 
 | Camera Model | Introduced | Focus Points | Focus Mode¹ | Focus Point Mode² | MF Assist Status³ | Tracking Status⁴ | Subject Detection Status⁵ |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -1490,49 +1499,47 @@ Image straightening is not supported because it is currently unclear whether Has
 – Not supported<br>
 \* Insufficient test images to decode the information<br>
 
-¹ AF-S, AF-C, MF
 
-² Spot, Expanded Spot, Custom, Wide
+¹ Focus modes: AF-S and MF; AF-C (X2D II 100C only).
 
-³ On, Off
+² Focus point modes (X2D II 100C): Spot, Expand Spot, Custom, Wide.
 
-⁴ On, Off (Ready), On (Active)
+³ MF Assist status: On, Off.
 
-⁵ Subject Detected (the specific subject type selected – Human, Cat/Dog, or Vehicle – is not available in the metadata).
-<br>
+⁴ Tracking status: On, Off (Ready), On (Active).
 
-Examples
+⁵ The metadata indicates when a subject is detected, but does not record the selected detection type (Human, Cat/Dog, or Vehicle).
 
 
-<img src="images/Hasselblad 1.jpg" alt="Hasselblad 1" style="width: 1000px;"/>
-This photo, taken with the X2D II 100C, displays all the available focus information.
+
+### Examples
+
+<img src="images/Hasselblad 1.jpg" alt="Hasselblad 1" style="width: 600px;"/><br>
+**X2D II 100C.** This photo shows the focus-related information decoded by Focus Points for this model.
 <br><br>
 
-<img src="images/Hasselblad 5.jpg" alt="Hasselblad 5" style="width: 1000px;"/>
-This X2D II 100C photo was taken using manual focus. The displayed focus point corresponds to the area of the 'Focus Indicator' chosen by the photographer as MF Assist function. 
+<img src="images/Hasselblad 5.jpg" alt="Hasselblad 5" style="width: 1000px;"/><br>
+**X2D II 100C**. This photo was taken in manual focus mode. The displayed marker indicates the area that would be magnified by the camera's Auto Zoom MF Assist function. 
 <br><br>
 
-<img src="images/Hasselblad 6.jpg" alt="Hasselblad 6" style="width: 1000px;"/>
-CFV 100C/907X – basic information (focus point, focus mode)
+<img src="images/Hasselblad 6.jpg" alt="Hasselblad 6" style="width: 1000px;"/><br>
+**CFV 100C/907X.** Basic focus information: focus point and focus mode.
 <br><br>
 
-<img src="images/Hasselblad 7.jpg" alt="Hasselblad 7" style="width: 1000px;"/>
-X2D 100C – basic information (focus point, focus mode)
+<img src="images/Hasselblad 7.jpg" alt="Hasselblad 7" style="width: 1000px;"/><br>
+**X2D 100C.** Basic focus information: focus point and focus mode.
 <br><br>
 
-<img src="images/Hasselblad 2.jpg" alt="Hasselblad 2" style="width: 1000px;"/>
-X1D II 50C – basic information (focus point, focus mode)
+<img src="images/Hasselblad 2.jpg" alt="Hasselblad 2" style="width: 1000px;"/><br>
+**X1D II 50C.** Basic focus information: focus point and focus mode.
 <br><br>
 
-<img src="images/Hasselblad 3.jpg" alt="Hasselblad 3" style="width: 1000px;"/>
-This X2D II 100C photo was taken using manual focus. The displayed focus point corresponds to the area where MF Assist 'Auto Zoom' would be if enabled if selected. 
+<img src="images/Hasselblad 3.jpg" alt="Hasselblad 3" style="width: 1000px;"/><br>
+**X2D II 100C.** This photo was taken using manual focus. The displayed focus point corresponds to the area where MF Assist 'Auto Zoom' would be if enabled if selected. 
 
-<img src="images/Hasselblad 4.jpg" alt="Hasselblad 4" style="width: 1000px;"/>
-X1D – basic information (focus point, focus mode)
+<img src="images/Hasselblad 4.jpg" alt="Hasselblad 4" style="width: 1000px;"/><br>
+**X1D 50C.** Basic focus information: focus point and focus mode.
 <br><br>
-
-
-
 
 
 ## 3.10 Pentax
@@ -1560,7 +1567,7 @@ With the Pentax additions to ExifTool versions 13.30 to 13.34, Pentax metadata n
 
 The exact level of support depends on the camera model, as not all models support all features (e.g. face detection is not available on K-5 and even older models)
 
-Here are some examples:
+### Examples
 
 <img src="images/Pentax 1.jpg" alt="Pentax 1" style="width: 1000px;"/><br>
 K-3 III image taken with viewfinder, selected focusing area "Auto Area" (all 101 AF points) and "Subject Recognition" on.<br><br>
