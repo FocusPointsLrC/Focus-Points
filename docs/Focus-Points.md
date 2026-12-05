@@ -888,13 +888,14 @@ Canon DSLR metadata does not include face or subject detection details, so you w
 <a href="images/Canon 1.jpg" target="_blank">
   <img src="images/Canon 1.jpg" alt="Canon 1.jpg">
 </a>
-
-<img src="images/Canon 1.jpg" alt="Canon 1"/><br>
-**1DX Mark III.** PDAF-focused shot with `4 point` AF point expansion. The marker that visualizes the locked focus point is displayed in red, the markers for the additional focus points selected are displayed in white color. The fields of the AF point grid are indicated using gray color. Canon DSLRs do not record a camera roll angle, so straightening images is not supported. 
+<strong>1DX Mark III.</strong> PDAF-focused shot with `4 point` AF point expansion. The marker that visualizes the locked focus point is displayed in red, the markers for the additional focus points selected are displayed in white color. The fields of the AF point grid are indicated using gray color. Canon DSLRs do not record a camera roll angle, so straightening images is not supported. 
 <br><br>
 
-<img src="images/Canon 2.jpg" alt="Canon 2" style="width: 1000px;"/><br>
-**5D Mark IV.** Shot taken in Live View. Using green color for the AF point in focus for better visibility.
+<a href="images/Canon 2.jpg" target="_blank">
+  <img src="images/Canon 2.jpg" alt="Canon 2" style="width: 1000px;"/>
+</a>
+<br>
+<strong>5D Mark IV.</strong> Shot taken in Live View. Using green color for the AF point in focus for better visibility.
 <br><br>
 
 <img src="images/Canon 13.jpg" alt="Canon 13" style="width: 1000px;"/><br>
@@ -940,6 +941,13 @@ Canon mirrorless models feature a hybrid autofocus system. The focus information
 <img src= "images/Canon 7.jpg" alt="Canon 7" style="width: 1000px;"/><br>
 **R5 Mark II**. Subject detection `Auto`. AF Tracking has detected a `Person` with `Body`, `Head`, and `Face`. `Face` has been used to focus the image.
 <br><br> 
+
+<a href="images/Canon 8.jpg" target="_blank">
+  <img src="images/Canon 8.jpg" alt="Canon 2" style="width: 600px;"/>
+</a>
+<br>
+<strong>R8 Mark II.</strong> Subject detection `Auto`. AF Tracking has detected an `Animals (cat)` with `Eye`. `Eye` has been used to focus the image.
+<br><br>
 
 <img src= "images/Canon 8.jpg" alt="Canon 8" style="width: 600px;"/><br>
 **R8 Mark II**. Subject detection `Auto`. AF Tracking has detected an `Animals (cat)` with `Eye`. `Eye` has been used to focus the image.
