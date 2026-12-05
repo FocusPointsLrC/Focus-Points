@@ -1139,7 +1139,7 @@ The Fujifilm X-T5 and certain later models record `RollAngle` information, allow
 However, the recorded value has limited precision. Small camera tilts within approximately −1° to +1° may be reported as 0°. Consequently, a photo may still be slightly tilted even when the recorded `RollAngle` is 0°.
 
 
- ### Examples
+### Examples
 
 <img src="images/Fujifilm 5.jpg" alt="Fujifilm 5" style="width: 1000px;"/><br>
 **X-T5.**. Fujifilm provides comprehensive information on camera and AF settings in the photo's metadata. A face was detected, but no eyes. This is also reflected in `SubjectElementTypes`, which lists only `Head`. 
@@ -1569,7 +1569,7 @@ The exact level of support depends on the camera model, as not all models suppor
 
 ### Examples
 
-<img src="images/Pentax 1.jpg" alt="Pentax 1" style="width: 1000px;"/><br>
+<img src="images/Pentax 1.jpg" alt="Pentax 1"/><br>
 K-3 III image taken with viewfinder, selected focusing area "Auto Area" (all 101 AF points) and "Subject Recognition" on.<br><br>
 
 <img src="images/Pentax 4.jpg" alt="Pentax 4" style="width: 1000px;"/><br>
