@@ -885,6 +885,10 @@ Canon DSLR metadata does not include face or subject detection details, so you w
 
 ### Examples
 
+<a href="images/Canon 1.jpg" target="_blank">
+  <img src="images/Canon 1.jpg" alt="Canon 1.jpg">
+</a>
+
 <img src="images/Canon 1.jpg" alt="Canon 1"/><br>
 **1DX Mark III.** PDAF-focused shot with `4 point` AF point expansion. The marker that visualizes the locked focus point is displayed in red, the markers for the additional focus points selected are displayed in white color. The fields of the AF point grid are indicated using gray color. Canon DSLRs do not record a camera roll angle, so straightening images is not supported. 
 <br><br>
