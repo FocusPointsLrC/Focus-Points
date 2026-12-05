@@ -43,7 +43,7 @@ Focus Points is a plugin for Adobe Lightroom Classic<sup>1</sup> on Windows and 
 - Review user-selected autofocus points and areas<sup>3,4</sup>.
 - Visualize faces and subjects detected by the camera<sup>3,5</sup>.
 - Inspect and search image metadata, including camera-specific information.
-- Rate, flag and label photographs directly within the plugin interface<sup>7</sup>.
+- Rate, flag, and label photographs directly within the plugin interface<sup>7</sup>.
 - Straighten photographs using the camera's recorded roll angle<sup>3,6,7</sup>.
 
 <sup>1</sup> Focus Points is compatible with Lightroom Classic, LR5.7 and LR6 perpetual licenses and LrC subscriptions.<br>
@@ -67,7 +67,9 @@ For a detailed overview, see the [camera compatibility list](Compatibility.md).
 
 Lightroom Classic now includes a basic display of autofocus points for Canon, Nikon and Sony cameras. However, it displays only a single red focus box and does not provide the detailed visualization and analysis available in Focus Points.
 
-Focus Points supports a much wider range of camera manufacturers and can display active and inactive autofocus points, user-selected focus areas, detected faces and subjects, depending on the camera model and available metadata. In addition, it provides access to camera-specific metadata, focus information and analysis tools, as well as features such as automatic image straightening using recorded roll-angle information.
+Focus Points supports a much wider range of camera manufacturers. Depending on the camera model and available metadata, it can display active and inactive AF points, user-selected focus areas, and faces and subjects detected by the camera.
+
+In addition, it provides access to camera-specific metadata, focus information and analysis tools, as well as features such as automatic image straightening using recorded roll-angle information.
 
 Focus Points therefore complements Lightroom Classic's built-in functionality by offering a considerably more comprehensive view of how a photograph was captured.
 
@@ -86,12 +88,12 @@ When a photograph is sent to an external editor using Lightroom's *Edit In* comm
 
 Consequently, photographs returned from external editors may no longer contain the information needed to display focus points.
 
-**Examples of image files for which focus point information is unavailable:**
-- Photo edited in Photoshop and returned as PSD or TIF
-- Photo transferred as TIFF/JPG to a 3rd party editor (`Photo → Edit In`) and returned as TIF, e.g. Topaz, NIK, Photomatix
-- DNG files created by Lightroom's Photo Merge (HDR, Panorama)
-- Photos exported to disk that have been re-imported in Lightroom
-- Smart Preview but the original image file is not present 
+**Examples of situations in which focus point information is unavailable:**
+- Photo edited in Photoshop and returned as a PSD or TIFF file
+- Photo transferred to a third-party editor as a TIFF or JPEG file (Photo → Edit In) and returned as a TIFF file, e.g., Topaz, Nik, or Photomatix.
+- DNG files created by Lightroom's Photo Merge (HDR or Panorama)
+- Photos exported to disk and subsequently re-imported into Lightroom
+- A Smart Preview when the original image file is unavailable 
 
 External applications launched from Lightroom that use the original RAW file as input (typically through the *Plug-in Extras* menu) may preserve the information required by Focus Points.
 
@@ -100,7 +102,7 @@ In this case, Lightroom passes the image file's path to the external application
 <span id="supported-dng-files"></span>
 **Examples of DNG files that may retain the required camera metadata:**
 
-- DNG files converted from RAW by Adobe's DNG Converter (standalone app, or inside Lightroom)
+- DNG files converted from RAW using Adobe's DNG Converter, either as a standalone application or from within Lightroom.
 - DNG files created by DxO PhotoLab, Luminar Neo, Topaz Photo AI
 - DNG files created by Lightroom's Enhance feature, e.g. AI Denoise (prior to LrC 14.4)
 
@@ -158,7 +160,7 @@ If you don't already have a dedicated folder for your plugins, you can use Light
    You can also create a separate folder for your Lightroom plugins, for example, `Documents\Lightroom Plugins` (Windows) or a folder in your user account on macOS.
 
 
-4. To **update an existing installation**, first remove or rename the folder containing the previous version of Focus Points. This must be done at the operating system level. Removing a plugin through Lightroom's Plug-in Manager only removes it from Lightroom's list of installed plugins; the actual files remain on disk.<br>
+4. To **update an existing installation**, first remove or rename the folder containing the previous version of Focus Points. This must be done at the operating system level. Removing a plugin from Lightroom's Plug-in Manager only removes it from Lightroom's list of installed plugins. The actual plugin files remain on disk.<br>
  Renaming the folder rather than deleting it allows you to revert to the previous version if the update causes problems.<br>
 **Important:** Copying the downloaded files over those in the existing folder is not recommended!
 
@@ -166,14 +168,14 @@ If you don't already have a dedicated folder for your plugins, you can use Light
 5. Move the downloaded plugin folder `focuspoints.lrplugin` to the folder where you keep your Lightroom plugins.<br> 
 
 
-6. Open Lightroom and go to `File → Plug-in Manager`.<br>
-**New installation**:<br>
+6. Open Lightroom Classic and select `File → Plug-in Manager`.<br>
+**New installation:**<br>
 _Windows_: Click the `Add` button and select the plugin.<br>
 _MAC_: If you copied the plugin to Lightroom Classic's default plug-in location, it should already be listed. Simply activate it. Otherwise, click `Add` and select the plugin.<br>
-**Update installation**:<br>
+**Updating an existing installation:**<br>
 If Lightroom Classic was left running while the plugin files were replaced, select Focus Points in Plug-in Manager and click `Reload Plug-in`.
 
-Before using the plugin for the first time, it is recommended that you review the settings and make a basic configuration to suit your needs. See the [Quick Setup Guide](V4-Quick-Setup-Guide.md) for instructions on the essential settings, including how to set up a keyboard shortcut to run the plugin.
+Before using the plugin for the first time, it is recommended that you review the settings and configure the plugin to suit your needs. See the [Quick Setup Guide](V4-Quick-Setup-Guide.md) for instructions on the essential settings, including how to set up a keyboard shortcut to run the plugin.
 
 
 **Tip:**
@@ -198,7 +200,7 @@ The Focus Point Viewer window is divided into three main areas:
 
 <img src="images/User%20Interface.jpg" alt="User Interface" style="width: 1000px;"/>
 
-The window cannot be resized dynamically. However, you can customize its size using the [Size of plugin window](#size-of-plugin-window) setting or using `<` and `>` keyboard shortcuts. 
+The window cannot be resized by dragging its edges. However, you can customize its size using the [Size of plugin window](#size-of-plugin-window) setting or using `<` and `>` keyboard shortcuts. 
 
 For more detailed information, see the following sections (numbering according to labeling of elements):
 
@@ -222,8 +224,8 @@ The table below summarizes the different types of information the plugin can dis
 
 |                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
-|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point — focus area defined by the dimensions reported by the camera            |
-| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point — focus location defined by the pixel coordinates reported by the camera |
+|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point represented by a focus area with dimensions reported by the camera            |
+| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point represented by a position defined by pixel coordinates reported by the camera |
 |   <img src="images/af_selected.png" alt="selected" style="width: 29px;"/>    |   <img src="images/af_selected_win.png" alt="selected" style="width: 29px;"/>   |   white    | User-selected AF point                                                                   |
 |   <img src="images/af_inactive.png" alt="inactive" style="width: 20px;"/>    |   <img src="images/af_inactive_win.png" alt="inactive" style="width: 20px;"/>   |   gray     | Inactive AF point — part of the DSLR AF point array, but not used to focus the image     |
 |       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or subject detected by the camera                                                   |
@@ -316,7 +318,7 @@ For the example above, where the Focus Result Message is "Focus info missing fro
 <img src="images/BasicOperation3.jpg" alt="BasicOperation3" style="width: 1000px;"/>
 
 There are two warnings and one error:
-The tag `CameraSettingsVersion` has not been found which means that this file does not contain a makernotes section with AF information (which is required for the plugin to work). The image file was not created in-camera but by an application. In this case, it is a JPG file exported from (and created! by) Lightroom.
+The tag `CameraSettingsVersion` has not been found which means that this file does not contain a MakerNotes section with AF information (which is required for the plugin to work). The image file was not created in-camera but by an application. In this case, it is a JPG file exported from (and created! by) Lightroom.
 
 
 ### Navigation Controls
@@ -850,7 +852,7 @@ The subchapters in this section describe in more detail which features are suppo
 
 The plugin uses different colors to visualize these elements (see [User Interface](#user-interface)).
 
-The extent to which these features can be supported for a given camera model ultimately depends on a) the availability of the corresponding data in the EXIF makernotes and b) the fact whether this information is known to ExifTool.
+The extent to which these features can be supported for a given camera model ultimately depends on a) the availability of the corresponding data in the EXIF MakerNotes and b) the fact whether this information is known to ExifTool.
 
 Even if certain data is recorded by a camera manufacturer, this does not mean that it is "available". _Makernotes_ is a proprietary metadata section that contains manufacturer-specific information that is not standardized across different brands. Camera makers can use this information to diagnose camera issues, for instance.
 
@@ -863,7 +865,7 @@ Supported features:
 
 |                                       MAC                                   |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
 |:---------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------------------:|------------------------------------------------------------------------------------------|
-|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>    |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |        red             | Active AF point — focus area defined by the dimensions reported by the camera            |
+|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>    |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |        red             | Active AF point represented by a focus area with dimensions reported by the camera            |
 |   <img src="images/af_selected.png" alt="selected" style="width: 29px;"/>   |   <img src="images/af_selected_win.png" alt="selected" style="width: 29px;"/>   |       white            | User-selected AF point<sup>2</sup>                                                                |
 |   <img src="images/af_inactive.png" alt="inactive" style="width: 20px;"/>   |   <img src="images/af_inactive_win.png" alt="inactive" style="width: 20px;"/>   |       gray             | Inactive AF point — part of the DSLR AF point array, but not used to focus the image   |
 |       <img src="images/af_face.png" alt="face" style="width: 20px;"/>       |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |      yellow            | Face or subject detected by the camera (Mirrorless)                                 |
@@ -969,7 +971,7 @@ Supported features:
 
 |                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
-|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point — focus area defined by the dimensions reported by the camera            |
+|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point represented by a focus area with dimensions reported by the camera            |
 |   <img src="images/af_inactive.png" alt="inactive" style="width: 20px;"/>    |   <img src="images/af_inactive_win.png" alt="inactive" style="width: 20px;"/>   |   gray     | Inactive AF point — part of the DSLR AF point array, but not used to focus the image     |
 
 <sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
@@ -1068,8 +1070,8 @@ Supported features:
 
 |                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
-|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point — focus area defined by the dimensions reported by the camera            |
-| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point — focus location defined by the pixel coordinates reported by the camera<sup>2</sup> |
+|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point represented by a focus area with dimensions reported by the camera            |
+| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point represented by a position defined by pixel coordinates reported by the camera<sup>2</sup> |
 |   <img src="images/af_inactive.png" alt="inactive" style="width: 20px;"/>    |   <img src="images/af_inactive_win.png" alt="inactive" style="width: 20px;"/>   |       gray        | Focal-plane phase-detection AF point used during focusing      |
 |       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face detected by the camera                                                   |
 
@@ -1133,7 +1135,7 @@ Supported features:
 
 |                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
-| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point — focus location defined by the pixel coordinates reported by the camera<sup>2</sup> |
+| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point represented by a position defined by pixel coordinates reported by the camera<sup>2</sup> |
 |       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or subject detected by the camera                                                   |
 |       <img src="images/af_crop.png" alt="crop" style="width: 20px;"/>        |       <img src="images/af_crop_win.png" alt="crop" style="width: 20px;"/>       |   black    | Area of the image used by the camera in crop mode                                        |
 
@@ -1209,8 +1211,8 @@ Supported features:
 
 |                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
-|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point — focus area defined by the dimensions reported by the camera            |
-| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point — focus location defined by the pixel coordinates reported by the camera |
+|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point represented by a focus area with dimensions reported by the camera            |
+| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point represented by a position defined by pixel coordinates reported by the camera |
 |       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or subject detected by the camera                                                   |
 
 <sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
@@ -1259,7 +1261,7 @@ Supported features:
 
 |                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
-|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point — focus area defined by the dimensions reported by the camera            || <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point — focus location defined by the pixel coordinates reported by the camera |
+|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point represented by a focus area with dimensions reported by the camera            || <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point represented by a position defined by pixel coordinates reported by the camera |
 |   <img src="images/af_selected.png" alt="selected" style="width: 29px;"/>    |   <img src="images/af_selected_win.png" alt="selected" style="width: 29px;"/>   |   white    | User-selected AF point<sup>2</sup>                                                                   |
 |       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or subject detected by the camera                                                   |
 
@@ -1382,8 +1384,8 @@ Supported features:
 
 |                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
-|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point — focus area defined by the dimensions reported by the camera            |
-| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point — focus location defined by the pixel coordinates reported by the camera |
+|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point represented by a focus area with dimensions reported by the camera            |
+| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point represented by a position defined by pixel coordinates reported by the camera |
 |       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face detected by the camera                                                   |
 
 <sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
@@ -1413,7 +1415,7 @@ Supported features:
 
 |                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
-| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point — focus location defined by the pixel coordinates reported by the camera |
+| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point represented by a position defined by pixel coordinates reported by the camera |
 |       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or subject detected by the camera                                                   |
 
 <sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
@@ -1478,7 +1480,7 @@ Supported features:
 
 |                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
-|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point — focus area defined by the dimensions reported by the camera<sup>2</sup>            |
+|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point represented by a focus area with dimensions reported by the camera<sup>2</sup>            |
 
 <sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
 <sup>2</sup> In manual focus mode, the marker may correspond to an MF Assist indicator.
@@ -1560,9 +1562,9 @@ Supported features:
 
 |                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
-|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point — focus area defined by the dimensions reported by the camera            |
+|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point represented by a focus area with dimensions reported by the camera            |
 |   <img src="images/af_selected.png" alt="selected" style="width: 29px;"/>    |   <img src="images/af_selected_win.png" alt="selected" style="width: 29px;"/>   |   white    | User-selected AF point                                                                   |
-|   <img src="images/af_inactive.png" alt="inactive" style="width: 20px;"/>    |   <img src="images/af_inactive_win.png" alt="inactive" style="width: 20px;"/>   |   gray     | Inactive AF point — part of the DSLR AF point array, but not used to focus the image     |
+|   <img src="images/af_inactive.png" alt="inactive" style="width: 20px;"/>    |   <img src="images/af_inactive_win.png" alt="inactive" style="width: 20px;"/>   |   gray     | Inactive AF point — part of the DSLR AF-point layout, but not reported as being in focus for this image     |
 |       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face detected by the camera                                                   |
 
 <sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
@@ -1573,35 +1575,36 @@ Pentax metadata supports visualization of:
 * Detected faces
 * Inactive AF points (to visualize the complete AF layout)
 
-The exact level of support depends on the camera model, as not all models support all features (e.g. face detection is not available on K-5 and even older models)
 
-Pentax cameras introduced after the K-01 in 2012 feature two different sets of AF modes. One that is used when shooting with the viewfinder, and a second one for shooting with Live View.
+The exact level of support depends on the camera model. For example, face-position markers are not supported for the K-5 and earlier models, although some of these cameras do support face-detection AF in Live View.
 
-When shooting with the viewfinder, the phase-detect autofocus (PDAF) points of the DSLR AF point array will be highlighted as active, selected or inactive, according to their status.
+On Pentax DSLRs that offer both an optical viewfinder and Live View, viewfinder shooting uses a dedicated phase-detection AF sensor. Live View normally uses contrast-detection AF on the imaging sensor. Some models also offer phase-difference AF as an option in the Live View AF settings. When selected, the Live View display temporarily disappears while the dedicated AF sensor performs focusing.
 
-Live View modes work based on a contrast detect autofocus (CAF) that uses focus points in rectangular grid. For instance, for the K-3 and K-3 II there are 45 focus points in a 9x5 grid, for the K-1 and K-1 II 35 focus points in a 7x5 grid.     
+Pentax uses a separate metadata structure for contrast-detect AF-point information. ExifTool documents the `CAFPointInfo` structure for the K-01 and later models. The number and arrangement of focus areas vary by camera model. For example, the K-01 uses 100 areas in a 10 × 10 grid; the K-3 and K-3 II use 45 areas in a 9 × 5 grid; and the K-1 and K-1 II use 35 areas in a 7 × 5 grid.
 
-**Straighten Images** is supported for the K-7 (from 2009) and subsequent models, which record `RollAngle` information in their metadata. However, the results are typically not as precise as those provided by other camera manufacturers.
 
-- The value’s numeric precision is 0.5°, so you will see roll angle values of 0, 0.5, 1.0, 1.5, and so on.
-- The recorded roll angle value does not always seem to correspond reasonably to the actual tilt angle. Consequently, images aligned based on the RollAngle tag do not always appear straight.
-- With older Pentax models in particular, a Roll Angle of -45/+45° is sometimes recorded, despite this value bearing no relation to the captured image.
+**Straighten Images** is supported for the K-7 and later Pentax models for which Focus Points can read a usable `RollAngle` value from the metadata. However, the reported values are not always reliable, so the straightening results should be checked visually.
 
-Nevertheless, the plugin will support the straightening of photos taken with Pentax cameras. Whether this feature is useful for straightening images is up to the individual user to decide.
+- In the sample files examined, the recorded values occur in 0.5° increments.
+- The reported roll angle does not always correspond to the actual camera tilt. Consequently, images straightened using this information may not appear level.
+- In sample images from some older Pentax models, values of −45° or +45° occur that bear no relation to the apparent tilt in the photograph.
+
+Despite these limitations, Focus Points supports straightening for the models that provide this information. Whether the results are useful depends on the individual image and the accuracy of the recorded value.
 
 
 ### Examples
 
-<a href="images/Pentax 7a.jpg" target="_blank">
-  <img src="images/Pentax 7a.jpg" alt="Pentax 7a" style="width: 1000px;">
+<a href="images/Pentax 1a.jpg" target="_blank">
+  <img src="images/Pentax 1a.jpg" alt="Pentax 1a" style="width: 1000px;">
 </a>
 
-**KP.** Photo taken with viewfinder using "Expanded Area (S)" (9 AF points). The AF point in focus is displayed in red, the selected AF points are displayed in white, and the remaining (inactive) AF points are displayed in gray.
+
+**KP.** Viewfinder shot using `Expanded Area 9-point (S)`. This mode uses one user-selected AF point and eight peripheral backup points in AF-C. The AF point reported in focus is displayed in red, the other points in the selected area in white, and the remaining AF points in gray.
 
 The same photo displayed with inactive AF points hidden:
 
-<a href="images/Pentax 7b.jpg" target="_blank">
-  <img src="images/Pentax 7b.jpg" alt="Pentax 7b" style="width: 1000px;">
+<a href="images/Pentax 1b.jpg" target="_blank">
+  <img src="images/Pentax 1b.jpg" alt="Pentax 1b" style="width: 1000px;">
 </a>
 
 To achieve this, set `Appearance of inactive focus point markers (DSLR)` to `Invisible` in the [Marker Appearance](#marker-appearance) settings.
@@ -1611,93 +1614,104 @@ To achieve this, set `Appearance of inactive focus point markers (DSLR)` to `Inv
   <img src="images/Pentax 2.jpg" alt="Pentax 2" style="width: 1000px;">
 </a>
 
-**K-3 Mark III.** Photo taken with viewfinder, "Zone Select" focus area (21 AF points) selected, AF-C and "Continuous" drive mode. Action settings and AF-C control settings (AF hold, focus sensitivity, point tracking) for the shot are listed in "Focus Information".
+**K-3 Mark III.** Photo taken with viewfinder, "Zone Select" focus area (21 AF points) selected, AF-C and "Continuous" drive mode. 
+
+Note that numerous AF-related settings and AF-C control settings (AF hold, focus sensitivity, point tracking) for the shot are listed in "Focus Information".
 <br><br>
 
 <a href="images/Pentax 3a.jpg" target="_blank">
   <img src="images/Pentax 3a.jpg" alt="Pentax 3a" style="width: 1000px;">
 </a>
 
-**K-3 Mark III.** Photo taken with viewfinder using "Expanded Area M" (5 selected AF points plus 60 peripheral AF points). The selected AF points are displayed in white, and the peripheral points are displayed in gray. 
 
-Same photo with inactive AF points hidden, leaving only the active AF point visible:
+**K-3 Mark III.** Viewfinder shot using `AF-C`and `Expanded Area M` (five user-selected AF points plus 60 peripheral backup points).
+The active AF point is displayed in red, the other four selected points in white, and the peripheral backup points in gray.
+
+Same image with the peripheral backup points hidden. The active AF point (red) and the four other selected points (white) remain visible.
 
 <a href="images/Pentax 3b.jpg" target="_blank">
   <img src="images/Pentax 3b.jpg" alt="Pentax 3b" style="width: 1000px;">
 </a>
 <br><br>
 
-In Live View mode which was introduced with the K-01 in 2012, the focus points are organized in a rectangular grid. Unlike for the phase-detect autofocus points in Viewfinder mode, only the active and the selected focus points will be displayed; inactive points will not be displayed in this mode: 
-
-<a href="images/Pentax 9.jpg" target="_blank">
-  <img src="images/Pentax 9.jpg" alt="Pentax 9" style="width: 600px;">
-</a>
-
-**K-01.** Image taken with viewfinder using the `Multiple AF Points` AF mode with 4 points out 10x10=100 available areas. Not used (inactive) areas are not displayed.
-<br><br>
-
-<a href="images/Pentax 12.jpg" target="_blank">
-  <img src="images/Pentax 12.jpg" alt="Pentax 12" style="width: 1000px;">
-</a>
-
-**K-1.** Photo taken in Live View using the `Multiple AF Points` AF mode with 9 points out 7x5=35 available areas. Not used (inactive) areas are not displayed.
-<br><br>
+In Live View, focus areas are arranged in a rectangular grid. The `CAFPointInfo` metadata structure identifies the active and selected areas but does not provide position data for the remaining areas. Consequently, Focus Points does not display inactive-area markers for them.
 
 <a href="images/Pentax 4.jpg" target="_blank">
-  <img src="images/Pentax 4.jpg" alt="Pentax 4" style="width: 1000px;">
+  <img src="images/Pentax 4.jpg" alt="Pentax 4" style="width: 600px;">
 </a>
 
-**K-3 Mark III**. Photo taken with Live View using the `Auto Area` AF mode. The K-3 III uses a 5x5 grid.
-<br><br>
-
-Pentax cameras feature Live-View based **Face Detection** since the K-01 (2012).
-
-<a href="images/Pentax 13.jpg" target="_blank">
-  <img src="images/Pentax 13.jpg" alt="Pentax 13" style="width: 600px;">
-</a>
-
-**K-1**. Live View shot with detected face.
+**K-01.** Live View shot using `Multiple AF Points`, with four of the camera's 100 available AF areas selected. The remaining areas are not displayed.
 <br><br>
 
 <a href="images/Pentax 5.jpg" target="_blank">
   <img src="images/Pentax 5.jpg" alt="Pentax 5" style="width: 1000px;">
 </a>
 
-**K-3 Mark III.** Photo taken with Live View using `Face Detection`. Two faces with two pair of eyes have been detected by the camera and recorded in metadata, one face is in focus. 
-
-**Note:** The **K-3 Mark III** records two sets of face detection information. Since there is no way to decide which set has "better" information, both sets are displayed.
+**K-3 Mark III.** Live View shot using `Contrast-detect Auto Area`. In this example, Focus Points displays the AF areas in a 5 × 5 grid.
 <br><br>
 
 <a href="images/Pentax 6.jpg" target="_blank">
   <img src="images/Pentax 6.jpg" alt="Pentax 6" style="width: 1000px;">
 </a>
 
-**K-3 Mark III.** Photo image taken with Live View using "Face Detection". The K-3 III can detect up to 10 faces. Double images occur because two independent sets of face detection information are recorded. In this image, some faces are part of only one set. If more than 4 faces are detected in an image, the plugin will not display the eye information to avoid optical clutter.
+**K-1.** Live View shot using `Multiple AF Points`, with nine areas selected from the camera's 35 areas arranged in a 7 × 5 grid.
 <br><br>
-The K-3 III can detect faces and eyes also through the optical viewfinder, using its RGB IR metering sensor and real-time scene analysis: 
 
-<a href="images/Pentax 1.jpg" target="_blank">
-  <img src="images/Pentax 1.jpg" alt="Pentax 1" style="width: 1000px;">
+The availability of face markers in Focus Points depends on whether the image metadata contains usable face-position information. This is separate from the camera's own face-detection autofocus capabilities: Pentax offered Face Recognition AF in Live View on the K-7 in 2009, and the K-5 also supports face-detection AF in Live View.
+
+<a href="images/Pentax 7.jpg" target="_blank">
+  <img src="images/Pentax 7.jpg" alt="Pentax 7" style="width: 600px;">
 </a>
 
-**K-3 Mark III.** Photo taken with viewfinder, selected focusing area "Auto Area" (all 101 AF points) and "Subject Recognition" on.
+**K-1**. Live View shot with detected face.
 <br><br>
-Support for Pentax DSLRs dates back to the *ist D models introduced in 2003. However, due to the established Focus-and-Recompose method on older DSLRs with only a few AF points, the use of the plugin for these cameras is rather limited.
+
+<a href="images/Pentax 8.jpg" target="_blank">
+  <img src="images/Pentax 8.jpg" alt="Pentax 8" style="width: 1000px;">
+</a>
+
+
+**K-3 Mark III.** Live View shot using `Face Detection`. Two faces and both pairs of eyes are recorded in the face-detection metadata. The red marker indicates the active focus area.
+
+**Note:** The K-3 Mark III records two separate sets of face-detection information. Since the metadata does not indicate which set should take precedence, Focus Points displays both.
+<br><br>
+
+<a href="images/Pentax 9.jpg" target="_blank">
+  <img src="images/Pentax 9.jpg" alt="Pentax 9" style="width: 1000px;">
+</a>
+
+
+**K-3 Mark III.** Live View shot using `Face Detection`. The camera can detect up to ten faces. Some faces appear twice because two independent sets of face-detection information are recorded. Other faces may appear in only one set. When more than four faces are detected, Focus Points suppresses the eye markers to avoid visual clutter.
+<br><br>
+
+The K-3 Mark III can also detect faces and eyes during viewfinder shooting, using its RGBIr metering sensor and real-time scene analysis:
 
 <a href="images/Pentax 10.jpg" target="_blank">
-  <img src="images/Pentax 10.jpg" alt="Pentax 10" style="width: 600px;">
+  <img src="images/Pentax 10.jpg" alt="Pentax 10" style="width: 1000px;">
 </a>
 
-***ist D.** The focus point recorded by the camera does not coincide with the area that appears sharpest in the final image. The marker shows the recorded focus-area position, not necessarily where the subject was positioned when focus was acquired. In such situations, the focus point display can be misleading.
+
+**K-3 Mark III.** Viewfinder shot using `Auto Area` (all 101 AF points), with `Subject Recognition` enabled.
+<br><br>
+Support for Pentax DSLRs dates back to the Pentax \*ist D, introduced in 2003.   
+On older DSLRs with only a few AF points, the displayed focus-point position can be less useful, particularly when the photographer uses the Focus-and-Recompose technique.
+
+
+<a href="images/Pentax 11.jpg" target="_blank">
+  <img src="images/Pentax 11.jpg" alt="Pentax 11" style="width: 600px;">
+</a>
+
+
+**\*ist D.** The red marker shows the AF point recorded by the camera. It does not coincide with the sharpest part of the subject in the final image. This could be consistent with Focus-and-Recompose, but the metadata alone cannot confirm that.
 
 **Note:** For better visibility the appearance of inactive AF points has been changed in [Marker Appearance settings](#marker-appearance) from its default gray color to black.
 <br><br>
 
-<a href="images/Pentax 11.jpg" target="_blank">
-  <img src="images/Pentax 11.jpg" alt="Pentax 11" style="width: 1000px;">
+<a href="images/Pentax 12.jpg" target="_blank">
+  <img src="images/Pentax 12.jpg" alt="Pentax 12" style="width: 1000px;">
 </a>
 
-**K-3 Mark III.** The selected focus point in the center of the image suggests that this photo has been taken with Back-Button Focus and then recomposing. There are no known Pentax metadata tags that could confirm this, but the pattern is very similar to how Canon and OM System handle such a situation.
+**K-3 Mark III.** Although the subject appears sharp, the camera did not record an AF point as being in focus. The selected focus point remains near the center of the frame, away from the subject. This pattern could be consistent with Back-Button Focus followed by recomposition, but the available metadata does not establish that this is what happened.
 <br><br>
 
 
@@ -1707,24 +1721,43 @@ Supported features:
 
 |                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
-|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point — focus area defined by the dimensions reported by the camera            |
+|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point represented by a focus area with dimensions reported by the camera            |
 |       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or eye detected by the camera                                                   |
 
 <sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
 
-Starting with the GR III, Ricoh's GR models use the same metadata structures as the latest Pentax models (K-3 III), so support for these cameras is a by-product of adding support for the K-3 III.
 
-Examples:
+Starting with the GR III, Ricoh's GR cameras use the same AF-related metadata structures as the Pentax K-3 Mark III. Consequently, the AF metadata support added for the K-3 Mark III also enabled support for the GR III and GR IIIx.
 
-<img src="images/Ricoh 1.jpg" alt="Ricoh 1" style="width: 1000px;"/><br>
-Single focus point selected and used to focus the image.<br><br>
+### Examples
 
-<img src="images/Ricoh 2.jpg" alt="Ricoh 2" style="width: 1000px;"/><br>
-Multiple focus points from "Auto Area" selection used to focus the image.<br><br>
+<a href="images/Ricoh 1.jpg" target="_blank">
+  <img src="images/Ricoh 1.jpg" alt="Ricoh 1"  style="width: 1000px;">
+</a>
 
-<img src="images/Ricoh 3.jpg" alt="Ricoh 3" style="width: 750px;"/><br>
-Detection of multiple faces and eyes.
+**GR IIIx.** Single focus point selected and used to focus the image.
+<br><br>
 
+<a href="images/Ricoh 3.jpg" target="_blank">
+  <img src="images/Ricoh 3.jpg" alt="Ricoh 3"  style="width: 1000px;">
+</a>
+
+**GR IIIx.** Multiple AF areas reported as in focus with `Auto-area AF`.
+<br><br> 
+
+<a href="images/Ricoh 4.jpg" target="_blank">
+  <img src="images/Ricoh 4.jpg" alt="Ricoh 4"  style="width: 1000px;">
+</a>
+
+**GR III.** Macro shot using Tracking AF. 
+<br><br>
+
+<a href="images/Ricoh 2.jpg" target="_blank">
+  <img src="images/Ricoh 2.jpg" alt="Ricoh 2"  style="width: 600px;">
+</a>
+
+**GR IIIx.** `Auto-area AF` with two faces and both pairs of eyes detected.
+<br><br>
 
 ## 3.12 Apple
 
@@ -1732,28 +1765,53 @@ Supported features:
 
 |                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
-|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point — focus area defined by the dimensions reported by the camera            |
-|       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or eye detected by the camera<sup>2</sup>                                                   |
+|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point represented by a focus area with dimensions reported by the camera            |
+|       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or eye region identified by Apple Photos after capture<sup>2</sup>                                                   |
 
 <sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
-<sup>2</sup> Face detection is not done while the shot is being taken, but by Apple's Photos app.
+<sup>2</sup> These regions result from face analysis performed by Apple Photos after capture. They are not autofocus or face-detection data recorded by the camera.
+
+Apple uses the standard EXIF `SubjectArea` tag to record the location and, where available, dimensions of the main subject area. This approach has remained essentially unchanged since at least the iPhone 5.
+
+Apple's MakerNotes contain relatively little autofocus-related information. Some older iPhone models do not even include a separate `Apple` MakerNotes section. The focus-area information described above is independent of these MakerNotes; it is stored in the standard EXIF `SubjectArea` tag.
+
+Recent Apple devices provide additional autofocus-related MakerNote tags that can be used to extend the Shooting Information section. Examples include `AFPerformance`, `AFMeasuredDepth`, and `AFConfidence`.
+
+ExifTool identifies `AFMeasuredDepth` and `AFConfidence` as values from the time-of-flight-assisted autofocus estimator. The two components of `AFPerformance` are only tentatively understood and may relate to focus distance and focus accuracy.
+
+However, the available documentation does not provide sufficient detail to interpret these values reliably.
 
 
-Apple maintains a very simple logic to store the focused subject areas in EXIF metadata. This hasn't changed since early models (at least iPhone 5).
+### Examples
 
-The makernotes section is rather short; older models do not even have an "Apple" section. Apart from the focus area, there is no relevant information to be displayed:
+<a href="images/Apple 2.jpg" target="_blank">
+  <img src="images/Apple 2.jpg" alt="Apple 2" style="width: 1000px;">
+</a>
 
-<img src="images/Apple 2.jpg" alt="Apple 2" style="width: 1000px;"/>
+**iPhone 5.** Focus achieved! :-)
+<br><br>
 
-For modern Apple devices there are some interesting tags to extend the Shooting information section. However, the number of AF-relevant tags is limited. ExifTool can decode tags like `AFPerformance`, `AFMeasuredDepth` or `AFConfidence`, but their meaning is not documented and therefore the associated values are meaningless.
+<a href="images/Apple 1.jpg" target="_blank">
+  <img src="images/Apple 1.jpg" alt="Apple 1" style="width: 1000px;">
+</a>
 
-<img src="images/Apple 1.jpg" alt="Apple 1" style="width: 1000px;"/>
+**iPhone 15 Pro Max.** Night scene. The red frame shows the subject area recorded in the EXIF `SubjectArea` tag.
+<br><br>
 
-Face detection for an image exported from Apple Photos:
+<a href="images/Apple 3a.jpg" target="_blank">
+  <img src="images/Apple 3a.jpg" alt="Apple 3a" style="width: 1000px;">
+</a>
 
-<img src="images/Apple 3.jpg" alt="Apple 3" style="width: 1000px;"/>
+**iPhone 13 Pro.** Portrait photograph. The red marker indicates the camera-recorded subject area, positioned over the woman's face.
+<br><br>
 
-<br>
+<a href="images/Apple 3b.jpg" target="_blank">
+  <img src="images/Apple 3b.jpg" alt="Apple 3b" style="width: 1000px;">
+</a>
+
+**iPhone 13 Pro.** Original HEIC version of the same capture. The red marker shows the camera-recorded subject area; the yellow frames show face regions identified by Apple Photos.
+<br><br>
+
 
 # 4 Special Topics
 
@@ -1764,7 +1822,7 @@ Although the plugin supports multi-image operation by selecting multiple images 
 
 Unfortunately, Lightroom itself does not provide a way to assign keyboard shortcuts to these commands.
 
-    Plugins such as [Any Shortcut](https://johnrellis.com/lightroom/anyshortcut.htm) and [Keyboard Tamer](https://www.photographers-toolbox.com/products/keyboardtamer.php) can assign shortcuts only to commands that belong to Lightroom's built-in menus. Commands that Lightroom creates dynamically — such as entries under _Plug-in Extras_, _Edit in_, _Export with Preset_ — cannot be assigned shortcuts. Focus Point Viewer falls into this category.
+Plugins such as [Any Shortcut](https://johnrellis.com/lightroom/anyshortcut.htm) can assign shortcuts only to commands that belong to Lightroom's built-in menus. Commands that Lightroom creates dynamically — such as entries under _Plug-in Extras_, _Edit in_, _Export with Preset_ — cannot be assigned shortcuts. Focus Point Viewer falls into this category.
 
 However, at the system level, there are ways to automate the startup of the plugin.
 
@@ -1775,7 +1833,7 @@ On Windows, you can use the free [AutoHotkey](https://www.autohotkey.com/) utili
 The plugin comes with a ready-to-run, compiled AutoHotkey script that defines the following shortcuts:<br>
 \-  `NumPad *` as a shortcut for `Show Focus Point`<br>
 \-  `NumPad /` as a shortcut for `Show Metadata`<br>
-\-`^NumPad -` as a shortcut for `Straighten Images`
+\-`Ctrl`+`NumPad -` as a shortcut for `Straighten Images`
 
 The AutoHotkey script mimics a user selecting menu items in order to run a plugin function. This is why it depends on the Lightroom version — LR5/6 have different window titles to LrC — and, of course, the user interface language. For example, the menu item _File -> Plug-in Extras_ has a different name in the German or French versions.
 
@@ -1787,6 +1845,7 @@ The plugin package currently contains the following scripts to support different
 | FocusPointsHotkey_de | LrC (German)  |
 | FocusPointsHotkey_fr | LrC (French)  |
 | FocusPointsHotkey_LR | LR5/6         |
+| FocusPointsHotkey_LR_de.ahk | LR5/6 (German) |
 
 These scripts can be found in the `ahk` subfolder of the focuspoints.lrplugin folder.  
 There is a precompiled executable (`.exe`) for each script, as well as the corresponding `.ahk` source file. You can use the source files as a starting point to create your own custom shortcuts if you do not like the predefined keys. 
@@ -1808,9 +1867,11 @@ You can use [FocusPointsHotkey.ahk](../focuspoints.lrplugin/ahk/FocusPointsHotke
 
 2. Open the script file [FocusPointsHotkey.ahk](../focuspoints.lrplugin/ahk/FocusPointsHotkey.ahk) in a text editor. 
 
+
 3. To define different shortcut keys:
-   * Replace `NumpadMult`, `NumpadDiv`, `^NumPad -` with the keys you want to use.
-   * See [Hotkeys](https://www.autohotkey.com/docs/v2/Hotkeys.htm) and [List of Keys](https://www.autohotkey.com/docs/v2/KeyList.htm) for hotkey syntax.<br>
+
+   - Replace `NumpadMult`, `NumpadDiv`, and `^NumpadSub` in the corresponding hotkey definitions with the key combinations you want to use.
+   - See the [AutoHotkey documentation on Hotkeys](https://www.autohotkey.com/docs/v2/Hotkeys.htm) and the [List of Keys](https://www.autohotkey.com/docs/v2/KeyList.htm) for the syntax.
 
     **Example:**<br>
     If you want to assign the plugin functions to `Win-F`, `Win-M`, `Win-S` you have to replace `NumpadMult` by `#f`, `NumpadDiv` by `#m` and `^NumPad -` by `#s`. If you prefer a `Ctrl-Shift` combination instead of `Win` the hotkey names are `^+f`, `^+m`, `^+s`.<br>Save your changes to the file. 
@@ -1838,34 +1899,38 @@ On macOS, you can use the system-wide feature in
 
 `System Settings → Keyboard → Keyboard Shortcuts → App Shortcuts` 
 
-to assign your own shortcut to almost any menu item in any app. Here’s how you can do it for a Lightroom plugin to be added:
+to assign your own shortcut to almost any menu item in any app. 
 
-Example for:<br>
-\- `F12` as a shortcut for `Show Focus Point`<br>
-\- `F11` as a shortcut for `Show Metadata`
+
+On macOS, you can use the built-in **App Shortcuts** feature to assign keyboard shortcuts to Lightroom Classic menu commands. The following example assigns:
+
+- `F12` to `Show Focus Point`
+- `F11` to `Show Metadata`
 
 Note: `NumPad *` and `NumPad /` may not work because macOS sometimes treats NumPad symbols (* / + -) the same as the normal keyboard symbols, so for this example we will use function keys. 
 
 **Steps:**
 
-1. Go to `Settings → Keyboard → Keyboard Shortcuts → App Shortcuts`.
+1. Go to `System Settings → Keyboard → Keyboard Shortcuts → App Shortcuts`.
 2. Click `+`.
    - Application: `Adobe Lightroom Classic`
-   - Menu Title: "&nbsp;&nbsp;&nbsp;Show Focus Point" (with **3 spaces** before the actual text!)
+   - Menu Title: "&nbsp;&nbsp;&nbsp;Show Focus Point" (include the three leading spaces)
    - Keyboard Shortcut: Press `F12` (or your desired shortcut)<br>
 3. Repeat 2. for `Show Metadata` and `F11`.
 4. Restart Lightroom Classic if the shortcuts don’t show immediately.
 
-Note:<br> 
-Of course, you can use any other keys you like. Just note, that if you assign the same shortcut to two different items, macOS picks one unpredictably.
+**Note:** Depending on your keyboard settings, you may need to hold `Fn` when pressing `F11` or `F12` to use them as standard function keys.
+
+**Note:** You can use other keys or key combinations. Avoid assigning the same shortcut to multiple menu commands or applications. If a shortcut is already in use, the new assignment may not work.
 
 <br>
 
 ## How to reduce long wait times when opening the plugin window on Windows
 
-Until V3.3, the time taken for the plugin window to appear in Windows has mainly been determined by the time taken to **obtain a preview of the current photo**. If a preview is available in Lightroom, this can be obtained instantly. Otherwise, it can take several seconds for the plugin window to appear.
 
-The time required for preview generation depends on image size and system performance. For RAW files this can range from less than one second to several seconds. The plugin window size also impacts the rendering time: the more space it occupies on the screen, the longer it takes to create the image to be displayed.
+When using `Preview Image` on Windows, the time required for the plugin window to open depends largely on whether Lightroom already has a usable preview of the current photo. If a preview is available, the plugin can usually retrieve it very quickly. Otherwise, Lightroom may need several seconds to generate one.
+
+The time required for preview generation depends on the image size and system performance. For RAW files, this can range from less than a second to several seconds. The size of the plugin window also affects the time required to create the image displayed in Photo View: the larger the window, the larger the image that needs to be generated.
 
 The following chart compares the typical plug-in start-up time for different camera models when using different methods to create the image displayed in [Photo View](#photo-view). Direct View is the display mode used on macOS.
 
@@ -1874,9 +1939,9 @@ The following chart compares the typical plug-in start-up time for different cam
 If the plugin window takes more than a second to open, the main reason for the delay is usually the time taken for Lightroom to make a usable preview available. However, if the plugin window takes considerably longer than one to two seconds to open, it is usually quicker not to wait for the preview to become available, but to instead generate the image file using Lightroom's Export function.
 
 <span id="performance-control"></span>
-V3.4 introduces the **'Performance Control'** feature, which enables you to customize the process used to create the image displayed in Photo View.
+Introduced in V3.4, the **Performance Control** feature lets you customize how the image displayed in Photo View is generated.
 
-Once the configured waiting time for a preview has elapsed, the image will be created for display using Lightroom's Export function rather than waiting for the preview to become available. Depending on the camera model, it can take much longer for Lightroom to generate a preview than it takes to create an image via Export. For example, consider Z8/Z9 in the chart. Switching to Export Image after a short timeout can significantly reduce the time required for the plugin window to appear in these cases.
+Once the configured preview timeout has elapsed, the plugin stops waiting for Lightroom to generate a preview and creates the display image using Lightroom's Export function instead. Depending on the camera model, this can be considerably faster than waiting for Lightroom to regenerate a preview. As the chart illustrates for the Nikon Z8 and Z9, switching to Export Image after a short timeout can significantly reduce the time required to open the plugin window.
 
 The plugin settings allow you to configure when the plugin should stop waiting for a preview and switch to Lightroom Export.
 
@@ -1903,26 +1968,27 @@ Let's look at an example of a photo taken with the Nikon Z9:
 
 <img src="images/Performance%20Control%204.jpg" alt="Performance Control 4" style="width: 1000px;"/>
 
-1. Section highlighted in blue (correlates with the blue bars in the chart)  
-   A preview of the image is already available because Lightroom created it when the image was imported. The preview can be obtained instantly — the time taken to open the dialogue is less than one second.
+1. The blue-highlighted log entries correspond to the blue bars in the chart.  
+   A preview of the image is already available because Lightroom created it when the image was imported. The preview can be obtained instantly — the time taken to open the dialog is less than one second.
 
-2. Section highlighted in red (the red bars in the chart)  
+2. The red-highlighted log entries correspond to the red bars in the chart.  
   Straightening the image causes a refresh of the plugin window. Straightening, cropping or transforming an image invalidates Lightroom's existing preview, forcing it to regenerate. With the 'Use temporary export' setting disabled, the plugin waits for the preview to become available. This takes 6.8 seconds. The plugin window does not open until 7.63 seconds have elapsed.
 
-3. Section highlighted in orange (the orange bars in the chart).
+3. The orange-highlighted log entries correspond to the orange bars in the chart.
 It's the same image, and there is no preview available. This time, the 'Use temporary export' setting has been enabled with a timeout of 0.5 seconds. After 0.6 seconds, the plugin stops acquiring the preview and uses Export instead. The plugin window opens after 3.5 seconds, which is less than half the time.
 
 **How can you use this information to determine the optimal settings for your setup?**
 
-Check for your images, how long it takes typically to **obtain a preview that is already available**. Add a small buffer to this number and enter it as the **timeout value**.
+For a selection of representative photos, measure how long it typically takes to retrieve a preview that is already available in Lightroom. Add a small buffer to this time and use the result as the preview timeout.
 
-If you have a very powerful CPU/GPU but are exporting to a slow hard drive (i.e. non-SSD), it may be useful to experiment with higher timeout values.
+If you have a powerful CPU/GPU but export images to a slow hard drive rather than an SSD, experimenting with a higher timeout may improve overall performance.
 
 <br>
 
 ## How to create a debug log file
 
-When you report an issue with Focus Point Viewer, you may be asked to provide a `Debug` log file. The logging feature is described in detail in the [Logging section](#logging). 
+
+When reporting an issue with Focus Point Viewer, you may be asked to provide a log file generated with the `Debug` logging level. The [Logging section](#logging) explains the available logging levels and how to configure them.
 
 Here are the steps to generate a debug log file and send it to the developer:
 
