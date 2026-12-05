@@ -1563,53 +1563,143 @@ Supported features:
 |    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point — focus area defined by the dimensions reported by the camera            |
 |   <img src="images/af_selected.png" alt="selected" style="width: 29px;"/>    |   <img src="images/af_selected_win.png" alt="selected" style="width: 29px;"/>   |   white    | User-selected AF point                                                                   |
 |   <img src="images/af_inactive.png" alt="inactive" style="width: 20px;"/>    |   <img src="images/af_inactive_win.png" alt="inactive" style="width: 20px;"/>   |   gray     | Inactive AF point — part of the DSLR AF point array, but not used to focus the image     |
-|       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or subject detected by the camera                                                   |
+|       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face detected by the camera                                                   |
 
 <sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
 
-Pentax is not only on par with other camera manufacturers and models in terms of supported features, it is even ahead of the "Big Three", Canon, Nikon and Sony.
-
-While working on Pentax support, a lot of effort was put into finding and decoding relevant metadata tags for newer models (like the K-3 III) and fixing tags that were already supported by ExifTool but not properly decoded for models like the K-Sx, K-70 and KP.
-
-With the Pentax additions to ExifTool versions 13.30 to 13.34, Pentax metadata now supports visualization of:
+Pentax metadata supports visualization of:
+* Focus points used by the camera to focus the image
 * User-selected focus points/areas
-* Focus point(s) used by the camera
 * Detected faces
 * Inactive AF points (to visualize the complete AF layout)
 
 The exact level of support depends on the camera model, as not all models support all features (e.g. face detection is not available on K-5 and even older models)
 
+Pentax cameras introduced after the K-01 in 2012 feature two different sets of AF modes. One that is used when shooting with the viewfinder, and a second one for shooting with Live View.
+
+When shooting with the viewfinder, the phase-detect autofocus (PDAF) points of the DSLR AF point array will be highlighted as active, selected or inactive, according to their status.
+
+Live View modes work based on a contrast detect autofocus (CAF) that uses focus points in rectangular grid. For instance, for the K-3 and K-3 II there are 45 focus points in a 9x5 grid, for the K-1 and K-1 II 35 focus points in a 7x5 grid.     
+
+**Straighten Images** is supported for the K-7 (from 2009) and subsequent models, which record `RollAngle` information in their metadata. However, the results are typically not as precise as those provided by other camera manufacturers.
+
+- The value’s numeric precision is 0.5°, so you will see roll angle values of 0, 0.5, 1.0, 1.5, and so on.
+- The recorded roll angle value does not always seem to correspond reasonably to the actual tilt angle. Consequently, images aligned based on the RollAngle tag do not always appear straight.
+- With older Pentax models in particular, a Roll Angle of -45/+45° is sometimes recorded, despite this value bearing no relation to the captured image.
+
+Nevertheless, the plugin will support the straightening of photos taken with Pentax cameras. Whether this feature is useful for straightening images is up to the individual user to decide.
+
+
 ### Examples
 
-<img src="images/Pentax 1.jpg" alt="Pentax 1"/><br>
-K-3 III image taken with viewfinder, selected focusing area "Auto Area" (all 101 AF points) and "Subject Recognition" on.<br><br>
+<a href="images/Pentax 7a.jpg" target="_blank">
+  <img src="images/Pentax 7a.jpg" alt="Pentax 7a" style="width: 1000px;">
+</a>
 
-<img src="images/Pentax 4.jpg" alt="Pentax 4" style="width: 1000px;"/><br>
-K-3 III image taken with viewfinder, "Zone Select" focus area (21 AF points) selected, AF-C and "Continuous" drive mode. Action settings and AF-C control settings (AF hold, focus sensitivity, point tracking) for the shot are listed in "Focus Information".<br><br>
+**KP.** Photo taken with viewfinder using "Expanded Area (S)" (9 AF points). The AF point in focus is displayed in red, the selected AF points are displayed in white, and the remaining (inactive) AF points are displayed in gray.
 
-<img src="images/Pentax 6.jpg" alt="Pentax 6" style="width: 1000px;"/><br>
-K-3 III image taken with viewfinder using "Expanded Area M" (5 selected AF points plus 60 peripheral AF points). The selected AF points are displayed in white, and the peripheral points are displayed in gray.<br><br>
+The same photo displayed with inactive AF points hidden:
 
-<img src="images/Pentax 5.jpg" alt="Pentax 5" style="width: 1000px;"/><br>
-K-3 III image taken with Live View using "Auto Area"<br><br>
+<a href="images/Pentax 7b.jpg" target="_blank">
+  <img src="images/Pentax 7b.jpg" alt="Pentax 7b" style="width: 1000px;">
+</a>
 
-<img src="images/Pentax 2.jpg" alt="Pentax 2" style="width: 1000px;"/><br>
-K-3 III image taken with Live View using "Face Detection". The K-3 III records two sets of face detection information. Since there is no way to decide which set has "better" information, both sets are displayed.<br><br>
+To achieve this, set `Appearance of inactive focus point markers (DSLR)` to `Invisible` in the [Marker Appearance](#marker-appearance) settings.
+<br><br>
 
-<img src="images/Pentax 3.jpg" alt="Pentax 3" style="width: 1000px;"/><br>
-K-3 III image taken with Live View using "Face Detection". The K-3 III can detect up to 10 faces. Double images occur because two independent sets of face detection information are recorded. In this image, some faces are part of only one set. If more than 4 faces are detected in an image, the plugin will not display the eye information to avoid optical clutter.<br><br>
+<a href="images/Pentax 2.jpg" target="_blank">
+  <img src="images/Pentax 2.jpg" alt="Pentax 2" style="width: 1000px;">
+</a>
 
-<img src="images/Pentax 7.jpg" alt="Pentax 7" style="width: 1000px;"/><br>
-KP image taken with viewfinder using "Expanded Area (S)" (9 AF points). The AF point in focus is displayed in red, the selected AF points are displayed in white, and the remaining (inactive) AF points are displayed in gray.<br><br>
+**K-3 Mark III.** Photo taken with viewfinder, "Zone Select" focus area (21 AF points) selected, AF-C and "Continuous" drive mode. Action settings and AF-C control settings (AF hold, focus sensitivity, point tracking) for the shot are listed in "Focus Information".
+<br><br>
 
-<img src="images/Pentax 8.jpg" alt="Pentax 8" style="width: 1000px;"/><br>
-K-3 image taken with viewfinder using "Expanded Area (S)" (9 AF points). The AF point in focus is displayed in red, the selected AF points are displayed in white.<br><br>
+<a href="images/Pentax 3a.jpg" target="_blank">
+  <img src="images/Pentax 3a.jpg" alt="Pentax 3a" style="width: 1000px;">
+</a>
 
-<img src="images/Pentax 9.jpg" alt="Pentax 9" style="width: 750px;"/><br>
-K-01 image taken with viewfinder using "Multiple AF Points".<br><br>
+**K-3 Mark III.** Photo taken with viewfinder using "Expanded Area M" (5 selected AF points plus 60 peripheral AF points). The selected AF points are displayed in white, and the peripheral points are displayed in gray. 
 
-<img src="images/Pentax 10.jpg" alt="Pentax 10" style="width: 750px;"/><br>
-Support for Pentax DSLRs dates back to the *ist D models introduced in 2003. However, due to the established focus-and-pan method on older DSLRs with only a few AF points, the use of the plugin for these cameras will be limited.<br><br>
+Same photo with inactive AF points hidden, leaving only the active AF point visible:
+
+<a href="images/Pentax 3b.jpg" target="_blank">
+  <img src="images/Pentax 3b.jpg" alt="Pentax 3b" style="width: 1000px;">
+</a>
+<br><br>
+
+In Live View mode which was introduced with the K-01 in 2012, the focus points are organized in a rectangular grid. Unlike for the phase-detect autofocus points in Viewfinder mode, only the active and the selected focus points will be displayed; inactive points will not be displayed in this mode: 
+
+<a href="images/Pentax 9.jpg" target="_blank">
+  <img src="images/Pentax 9.jpg" alt="Pentax 9" style="width: 600px;">
+</a>
+
+**K-01.** Image taken with viewfinder using the `Multiple AF Points` AF mode with 4 points out 10x10=100 available areas. Not used (inactive) areas are not displayed.
+<br><br>
+
+<a href="images/Pentax 12.jpg" target="_blank">
+  <img src="images/Pentax 12.jpg" alt="Pentax 12" style="width: 1000px;">
+</a>
+
+**K-1.** Photo taken in Live View using the `Multiple AF Points` AF mode with 9 points out 7x5=35 available areas. Not used (inactive) areas are not displayed.
+<br><br>
+
+<a href="images/Pentax 4.jpg" target="_blank">
+  <img src="images/Pentax 4.jpg" alt="Pentax 4" style="width: 1000px;">
+</a>
+
+**K-3 Mark III**. Photo taken with Live View using the `Auto Area` AF mode. The K-3 III uses a 5x5 grid.
+<br><br>
+
+Pentax cameras feature Live-View based **Face Detection** since the K-01 (2012).
+
+<a href="images/Pentax 13.jpg" target="_blank">
+  <img src="images/Pentax 13.jpg" alt="Pentax 13" style="width: 600px;">
+</a>
+
+**K-1**. Live View shot with detected face.
+<br><br>
+
+<a href="images/Pentax 5.jpg" target="_blank">
+  <img src="images/Pentax 5.jpg" alt="Pentax 5" style="width: 1000px;">
+</a>
+
+**K-3 Mark III.** Photo taken with Live View using `Face Detection`. Two faces with two pair of eyes have been detected by the camera and recorded in metadata, one face is in focus. 
+
+**Note:** The **K-3 Mark III** records two sets of face detection information. Since there is no way to decide which set has "better" information, both sets are displayed.
+<br><br>
+
+<a href="images/Pentax 6.jpg" target="_blank">
+  <img src="images/Pentax 6.jpg" alt="Pentax 6" style="width: 1000px;">
+</a>
+
+**K-3 Mark III.** Photo image taken with Live View using "Face Detection". The K-3 III can detect up to 10 faces. Double images occur because two independent sets of face detection information are recorded. In this image, some faces are part of only one set. If more than 4 faces are detected in an image, the plugin will not display the eye information to avoid optical clutter.
+<br><br>
+The K-3 III can detect faces and eyes also through the optical viewfinder, using its RGB IR metering sensor and real-time scene analysis: 
+
+<a href="images/Pentax 1.jpg" target="_blank">
+  <img src="images/Pentax 1.jpg" alt="Pentax 1" style="width: 1000px;">
+</a>
+
+**K-3 Mark III.** Photo taken with viewfinder, selected focusing area "Auto Area" (all 101 AF points) and "Subject Recognition" on.
+<br><br>
+Support for Pentax DSLRs dates back to the *ist D models introduced in 2003. However, due to the established Focus-and-Recompose method on older DSLRs with only a few AF points, the use of the plugin for these cameras is rather limited.
+
+<a href="images/Pentax 10.jpg" target="_blank">
+  <img src="images/Pentax 10.jpg" alt="Pentax 10" style="width: 600px;">
+</a>
+
+***ist D.** The focus point recorded by the camera does not coincide with the area that appears sharpest in the final image. The marker shows the recorded focus-area position, not necessarily where the subject was positioned when focus was acquired. In such situations, the focus point display can be misleading.
+
+**Note:** For better visibility the appearance of inactive AF points has been changed in [Marker Appearance settings](#marker-appearance) from its default gray color to black.
+<br><br>
+
+<a href="images/Pentax 11.jpg" target="_blank">
+  <img src="images/Pentax 11.jpg" alt="Pentax 11" style="width: 1000px;">
+</a>
+
+**K-3 Mark III.** The selected focus point in the center of the image suggests that this photo has been taken with Back-Button Focus and then recomposing. There are no known Pentax metadata tags that could confirm this, but the pattern is very similar to how Canon and OM System handle such a situation.
+<br><br>
+
 
 ## 3.11 Ricoh
 
