@@ -90,7 +90,7 @@ Consequently, photographs returned from external editors may no longer contain t
 
 **Examples of situations in which focus point information is unavailable:**
 - Photo edited in Photoshop and returned as a PSD or TIFF file
-- Photo transferred to a third-party editor as a TIFF or JPEG file (Photo → Edit In) and returned as a TIFF file, e.g., Topaz, Nik, or Photomatix.
+- Photo sent to a third-party editor using Lightroom's `Photo → Edit In` command and returned to Lightroom as a TIFF file, e.g., Topaz, Nik, or Photomatix.
 - DNG files created by Lightroom's Photo Merge (HDR or Panorama)
 - Photos exported to disk and subsequently re-imported into Lightroom
 - A Smart Preview when the original image file is unavailable 
@@ -171,7 +171,7 @@ If you don't already have a dedicated folder for your plugins, you can use Light
 6. Open Lightroom Classic and select `File → Plug-in Manager`.<br>
 **New installation:**<br>
 _Windows_: Click the `Add` button and select the plugin.<br>
-_MAC_: If you copied the plugin to Lightroom Classic's default plug-in location, it should already be listed. Simply activate it. Otherwise, click `Add` and select the plugin.<br>
+_macOS_: If you copied the plugin to Lightroom Classic's default plug-in location, it should already be listed. Simply activate it. Otherwise, click `Add` and select the plugin.<br>
 **Updating an existing installation:**<br>
 If Lightroom Classic was left running while the plugin files were replaced, select Focus Points in Plug-in Manager and click `Reload Plug-in`.
 
@@ -200,7 +200,7 @@ The Focus Point Viewer window is divided into three main areas:
 
 <img src="images/User%20Interface.jpg" alt="User Interface" style="width: 1000px;"/>
 
-The window cannot be resized by dragging its edges. However, you can customize its size using the [Size of plugin window](#size-of-plugin-window) setting or using `<` and `>` keyboard shortcuts. 
+The window cannot be resized by dragging its edges. However, you can change its size with the [Size of plugin window](#size-of-plugin-window) setting or the `<` and `>` keyboard shortcuts. 
 
 For more detailed information, see the following sections (numbering according to labeling of elements):
 
@@ -222,7 +222,7 @@ The plugin uses markers to visualize autofocus (AF) points, detected faces and s
 
 The table below summarizes the different types of information the plugin can display and the corresponding marker colors and appearance. On Windows, markers are displayed as solid frames; on macOS, they are displayed using corner markers*.
 
-|                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
+|                                       macOS                                    |                                         Windows                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
 |    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point represented by a focus area with dimensions reported by the camera            |
 | <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point represented by a position defined by pixel coordinates reported by the camera |
@@ -252,17 +252,12 @@ Image Information and Shooting Information are largely based on data from the Li
 
 Focus Information is only available if the original image file contains the metadata required by the plugin. See [Scope and Limitations](#1-scope-and-limitations) for more details.
 
-Two buttons at the bottom of the window allow you to move forward and backward through the selected photos. These buttons are inactive if the plugin was launched with only one photo selected in Lightroom.
-
-A link to this User Manual provides quick access to the operating instructions.
-
-You can close the window by clicking `Exit` or pressing `Enter`, `Esc`, or `Space`.
 
 #### Focus Distance, Depth of Field, Hyperfocal Distance
 
 Most camera makers include subject or focus distance information in their MakerNotes. Sony, Fujifilm, and Pentax do not, so this section is not relevant for photos taken with their cameras.
 
-ExifTool uses the focus distance information to calculate the depth of field (DoF). This can help you assess whether the lens was stopped down sufficiently to capture the desired portion of the subject acceptably sharply—that is, whether it is within the zone of focus.
+ExifTool uses the focus distance information to calculate the depth of field (DoF). This can help you assess whether the lens was stopped down sufficiently to keep the desired portion of the subject within the zone of acceptable sharpness.
 
 ExifTool also calculates the hyperfocal distance. This can help you determine whether the autofocus was set to the appropriate distance for photos that should be sharp from front to back, such as landscapes.
 
@@ -284,8 +279,8 @@ The first line in the `Focus Information` section displays a **Focus Result Mess
 
 | Focus Result Message | Type | Meaning |
 |---|:-:|---|
-| [Focus achieved](Understanding-Focus-Results.md#focus-achieved) | Success | The camera recorded one or more AF points as being in focus. |
-| [Focus points outside cropped image area](Understanding-Focus-Results.md#focus-points-outside-cropped-image-area) | Warning | One or more active focus points are partially or completely outside the visible cropped image area. |
+| [Focus achieved](Understanding-Focus-Results.md#focus-achieved) | Success | The camera recorded one or more active AF points. |
+| [Focus points outside cropped image area](Understanding-Focus-Results.md#focus-points-outside-cropped-image-area) | Warning | One or more active AF points are partially or completely outside the visible cropped image area. |
 | [Focus points may be misaligned due to Transform](Understanding-Focus-Results.md#focus-points-may-be-misaligned-due-to-transform-settings) | Warning | Transform or Upright operations may have changed the image geometry, causing focus points and subject-detection frames to be displayed in incorrect positions. |
 | [Subject detected, but no AF point recorded as in focus](Understanding-Focus-Results.md#subject-detected-but-focus-not-achieved) | Warning | The camera recorded subject or face detection information, but did not record any AF point as being in focus. |
 | [Focus points selected, but none recorded as in focus](Understanding-Focus-Results.md#focus-points-selected-but-focus-not-achieved) | Warning | One or more AF points were selected, but the camera did not record any AF point as being in focus. |
@@ -308,7 +303,6 @@ You can also open the explanation for the current photo directly from the plugin
 
 ### Plugin Status
 
-
 If warnings or errors occur while processing the autofocus metadata, a status message is displayed at the bottom of the Info View. Click the `Check log` button to open the log file for more details. The log contains information about the metadata processing, including which tags were found or missing.
 
 See [Logging](#logging) for information on how to configure logging.
@@ -317,8 +311,8 @@ For the example above, where the Focus Result Message is "Focus info missing fro
 
 <img src="images/BasicOperation3.jpg" alt="BasicOperation3" style="width: 1000px;"/>
 
-There are two warnings and one error:
-The tag `CameraSettingsVersion` has not been found which means that this file does not contain a MakerNotes section with AF information (which is required for the plugin to work). The image file was not created in-camera but by an application. In this case, it is a JPG file exported from (and created! by) Lightroom.
+There are two warnings and one error:  
+The `CameraSettingsVersion` tag was not found, indicating that the file does not contain a MakerNotes section with the AF information required by the plugin. The image was not created by a camera but by an application. In this example, it is a JPEG file exported from Lightroom.
 
 
 ### Navigation Controls
@@ -335,15 +329,15 @@ When multiple photos are selected in Lightroom before opening the plugin, naviga
 
 The plugin provides controls for flagging, rating, and assigning color labels to photos directly from its interface. These controls are particularly useful when selecting photos based on focus accuracy.
 
-<img src="images/Settings%20-%20TaggingControlsWIN.jpg" alt="Settings - TaggingControlsWIN" style="width: 850px;"/> Windows
+<img src="images/Settings%20-%20TaggingControlsWindows.jpg" alt="Settings - TaggingControlsWindows" style="width: 850px;"/> Windows
 
-<img src="images/Settings%20-%20TaggingControlsMAC.jpg" alt="Settings - TaggingControlsMAC.jpg" style="width: 850px;"/> macOS
+<img src="images/Settings%20-%20TaggingControlsmacOS.jpg" alt="Settings - TaggingControlsmacOS.jpg" style="width: 850px;"/> macOS
 
 The controls work in the same way as their Lightroom counterparts and support the same [keyboard shortcuts](#keyboard-shortcuts). Using a shortcut with `Shift` also advances the plugin to the next photo.
 
-**Notes / Restrictions:**
+**Notes and Restrictions:**
 
-- Although the plugin allows you to change a photo's flag status, rating, and color label, these changes are **not** reflected in the plugin's user interface. Lightroom acknowledges each change immediately with a standard message, and the updated status is reflected in the filmstrip for the selected photo. **It is recommended that you adjust the sizes of the plugin window and Lightroom's filmstrip so that both are visible at the same time when using these controls.**
+- Although the plugin allows you to change a photo's flag status, rating, and color label, the tagging controls themselves are not updated to reflect these changes. Lightroom acknowledges each change immediately with a standard message, and the updated status is reflected in the filmstrip for the selected photo. **It is recommended that you adjust the sizes of the plugin window and Lightroom's filmstrip so that both are visible at the same time when using these controls.**
 
 - Using the `Shift` + `0`–`9` keyboard shortcuts requires the plugin to know which international keyboard layout is currently in use. This is necessary because the plugin cannot recognize key codes; it can only work with text input. See [Keyboard Shortcuts](#keyboard-shortcuts).
 
@@ -415,7 +409,10 @@ After you click `Straighten`, a warning appears asking you to confirm whether yo
 
 <img src="images/Straighten Control 6.jpg" alt="Straighten Control 6" style="width: 1000px;"/>
 
-Applying the Roll Angle compensation produces a much better result than Lightroom's Upright tool. The History panel shows the individual steps taken during straightening and allows you to undo the changes by selecting `Reset`.
+Applying the Roll Angle compensation produces a much better result than Lightroom's Upright tool.  
+
+
+The History panel shows the individual steps taken during straightening and allows you to undo the changes by selecting `Reset`.
 
 <img src="images/Straighten Control 7.jpg" alt="Straighten Control 7"/><br><br>
 
@@ -453,15 +450,15 @@ Keyboard shortcuts allow you to navigate between photos and perform the actions 
 | Assign blue color label                     | `9`                |
 | Assign color label and go to next photo     | `Shift`+`6`-`9`    |
 | **Straighten**                              | &nbsp;             |
-| Straighten image                            | `S`                |
+| Straighten current photo                    | `S`                |
 | Reset crop (undo straightening)             | `R`                |
 | **Screen Modes (V4 only)**                  | &nbsp;             |
 | Direct View                                 | `D`                |
 | Preview Image                               | `V`                |
 | Export Image                                | `E`                | 
 | **Miscellaneous**                           | &nbsp;             |
-| Decrease window size                        | `<`                |
-| Increase window size                        | `>`                |
+| Decrease plugin window size                 | `<`                |
+| Increase plugin window size                 | `>`                |
 | Open User Manual                            | `M`                |
 | Open Frequently Asked Questions (FAQ)       | `H`                |
 | Understanding Focus Results                 | `?`, `F`           |
@@ -492,7 +489,9 @@ You can customize the appearance and size of the input field in the [plugin sett
 If you have a question or encounter an issue while working with Focus Point Viewer, you can access the [Frequently Asked Questions (FAQs)](V4-FAQ.md) to find an answer with a single click.
 
 ### Buy me a coffee
-Several of you have asked how you can show your appreciation for the work I have done to significantly improve the plugin over the past year and months. If you care about this issue, you can now show your [support via Ko-fi](https://ko-fi.com/focuspoints)*. Simply click the link next to the coffee cup.
+Several of you have asked how you can show your appreciation for the work I have done to significantly improve the plugin over the past year. 
+
+If you would like to show your appreciation, you can now support the project via [Ko-fi](https://ko-fi.com/focuspoints)*. Simply click the link next to the coffee cup.
 
 *Ko-fi is a well-established service that enables users to support creators through voluntary donations.
 Payments are processed securely via PayPal or credit/debit card, and no account or subscription is required.
@@ -528,7 +527,7 @@ Let's look at an example using a photo of a White-tailed Eagle:
 
 <img src="images/metadata1.jpg" alt="Metadata 1" style="width: 1000px;"/>
 
-I still remember that the eagle was quite close when I took this shot and wasn't flying very high. But I wanted to find out exactly how high it was:
+I still remember that the eagle was quite close when I took this shot and wasn't flying very high. But I wanted to find out how far above me it was:
 
 My OM-1 camera records the roll and pitch angles, which describe the camera's tilt in the horizontal and vertical planes. In this case, we're interested in the pitch angle.
 
@@ -553,7 +552,7 @@ To straighten a selection of photos in batch mode, choose:
 
 The function reads the camera's roll angle from the metadata of each selected photo and applies the corresponding crop rotation to compensate for the camera's tilt.
 
-While manually straightening individual photos is straightforward, and Lightroom also offers automatic straightening through its `Transform` tool, Straighten Images is particularly useful for correcting a series of photos taken in burst mode, such as wildlife, sports, or action shots. It is especially helpful when a scene lacks clear horizontal or vertical reference lines that you—or Lightroom's `Upright` tool—could use to straighten the image.
+While manually straightening individual photos is straightforward, and Lightroom also offers automatic straightening through the `Upright` options in its `Transform` panel, Straighten Images is particularly useful for correcting a series of photos taken in burst mode, such as wildlife, sports, or action shots. It is especially helpful when a scene lacks clear horizontal or vertical reference lines that you—or Lightroom's `Upright` tool—could use to straighten the image.
 
 Since the function relies on the `RollAngle` metadata tag, it is supported only by [certain cameras that record this information](Compatibility.md#cameras-that-support-straighten-images).
 
@@ -605,7 +604,7 @@ For a detailed explanation of these settings, see [Straightening Options](#strai
 
 ### Keyboard Shortcut
 
-The FocusPointsHotkey scripts and precompiled executables also support the `Ctrl + Numpad -` keyboard shortcut to run Straighten Images.
+The FocusPointsHotkey scripts and their precompiled executables also support the `Ctrl + Numpad -` shortcut for running Straighten Images.
 
 ### General Remarks
 
@@ -618,7 +617,7 @@ Straightening photos of man-made structures can be less straightforward. In thes
 
 By contrast, Straighten Images is particularly useful for nature, wildlife, sports, and action photography. In these genres, photos often lack clear horizontal or vertical reference lines that could be used for manual straightening. The feature is also useful for burst sequences, such as photographing birds in flight, when tracking a moving subject can easily cause the camera to tilt.
 
-The plugin can often produce more reliable horizontal leveling than Lightroom's `Upright Level` tool because it uses the camera's recorded roll angle rather than trying to identify straight lines in the photo. This can be an advantage when the scene contains lines or structures that are not actually level. Lightroom's `Upright Level` tool may mistake such elements for a reference and produce an incorrect result.
+The plugin can often produce more reliable results when correcting horizontal tilt than Lightroom's `Upright Level` tool because it uses the camera's recorded roll angle rather than trying to identify straight lines in the photo. This can be an advantage when the scene contains lines or structures that are not actually level. Lightroom's `Upright Level` tool may mistake such elements for a reference and produce an incorrect result.
 
 **Comparison using Lightroom's `Upright Level`:**
 
@@ -645,7 +644,7 @@ The settings page is organized into sections. If you are unsure what a particula
 
 Windows' display scaling settings affect the size of the plugin window. The plugin therefore needs to take the system's display scale factor into account when calculating the dimensions of its dialogs, ensuring that they fit on the screen.
 
-With `Auto`, the plugin detects the system scale factor automatically and adjusts its window dimensions accordingly.
+With `Auto`, the plugin automatically detects the system's scale factor and adjusts its window dimensions accordingly.
 
 Alternatively, you can select a fixed scale factor (100%, 125%, 150%, etc.) matching the value configured in Windows under Settings → System → Display → Scale. This avoids querying the Windows registry through the external REG.EXE command each time the plugin is opened.
 
@@ -838,7 +837,6 @@ The availability of an update is also indicated:
 
 <img src="images/UpdateAvailable2.jpg" alt="Update Available" style="width: 1000px;"/>
 
-
 <br>
 
 # 3. Display of Focus Points
@@ -863,7 +861,7 @@ The Focus Points plugin fully relies on what [ExifTool](https://exiftool.org/) i
 
 Supported features:
 
-|                                       MAC                                   |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
+|                                       macOS                                   |                                         Windows                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
 |:---------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------------------:|------------------------------------------------------------------------------------------|
 |    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>    |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |        red             | Active AF point represented by a focus area with dimensions reported by the camera            |
 |   <img src="images/af_selected.png" alt="selected" style="width: 29px;"/>   |   <img src="images/af_selected_win.png" alt="selected" style="width: 29px;"/>   |       white            | User-selected AF point<sup>2</sup>                                                                |
@@ -969,7 +967,7 @@ As with a shot where focusing is performed by pressing the shutter button halfwa
 
 Supported features:
 
-|                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
+|                                       macOS                                    |                                         Windows                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
 |    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point represented by a focus area with dimensions reported by the camera            |
 |   <img src="images/af_inactive.png" alt="inactive" style="width: 20px;"/>    |   <img src="images/af_inactive_win.png" alt="inactive" style="width: 20px;"/>   |   gray     | Inactive AF point — part of the DSLR AF point array, but not used to focus the image     |
@@ -1068,7 +1066,7 @@ Unlike DSLRs, Nikon Z cameras cover a much larger portion of the image frame wit
 Supported features:
 
 
-|                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
+|                                       macOS                                    |                                         Windows                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
 |    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point represented by a focus area with dimensions reported by the camera            |
 | <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point represented by a position defined by pixel coordinates reported by the camera<sup>2</sup> |
@@ -1133,7 +1131,7 @@ Examples from Sony RX-series cameras (similar to Sony α models):
 
 Supported features:
 
-|                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
+|                                       macOS                                    |                                         Windows                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
 | <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point represented by a position defined by pixel coordinates reported by the camera<sup>2</sup> |
 |       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or subject detected by the camera                                                   |
@@ -1209,7 +1207,7 @@ With Fujifilm cameras, the focus-area position recorded when the shutter is rele
 
 Supported features:
 
-|                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
+|                                       macOS                                    |                                         Windows                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
 |    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point represented by a focus area with dimensions reported by the camera            |
 | <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point represented by a position defined by pixel coordinates reported by the camera |
@@ -1259,7 +1257,7 @@ Instead of `AFPointSelected`, they use the `AFAreas` tag to describe the focus a
 
 Supported features:
 
-|                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
+|                                       macOS                                    |                                         Windows                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
 |    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point represented by a focus area with dimensions reported by the camera            || <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point represented by a position defined by pixel coordinates reported by the camera |
 |   <img src="images/af_selected.png" alt="selected" style="width: 29px;"/>    |   <img src="images/af_selected_win.png" alt="selected" style="width: 29px;"/>   |   white    | User-selected AF point<sup>2</sup>                                                                   |
@@ -1382,7 +1380,7 @@ The center of the focus area coincides with the position recorded in the `AFPoin
 
 Supported features:
 
-|                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
+|                                       macOS                                    |                                         Windows                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
 |    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point represented by a focus area with dimensions reported by the camera            |
 | <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point represented by a position defined by pixel coordinates reported by the camera |
@@ -1413,7 +1411,7 @@ Recent Lumix models also support the `AFAreaSize` tag, which provides the dimens
 
 Supported features:
 
-|                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
+|                                       macOS                                    |                                         Windows                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
 | <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point represented by a position defined by pixel coordinates reported by the camera |
 |       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or subject detected by the camera                                                   |
@@ -1478,7 +1476,7 @@ The information available depends on the camera model.
 
 Supported features:
 
-|                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
+|                                       macOS                                    |                                         Windows                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
 |    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point represented by a focus area with dimensions reported by the camera<sup>2</sup>            |
 
@@ -1560,7 +1558,7 @@ Straighten Images is not currently supported for Hasselblad cameras because Focu
 
 Supported features:
 
-|                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
+|                                       macOS                                    |                                         Windows                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
 |    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point represented by a focus area with dimensions reported by the camera            |
 |   <img src="images/af_selected.png" alt="selected" style="width: 29px;"/>    |   <img src="images/af_selected_win.png" alt="selected" style="width: 29px;"/>   |   white    | User-selected AF point                                                                   |
@@ -1719,7 +1717,7 @@ On older DSLRs with only a few AF points, the displayed focus-point position can
 
 Supported features:
 
-|                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
+|                                       macOS                                    |                                         Windows                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
 |    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point represented by a focus area with dimensions reported by the camera            |
 |       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or eye detected by the camera                                                   |
@@ -1763,7 +1761,7 @@ Starting with the GR III, Ricoh's GR cameras use the same AF-related metadata st
 
 Supported features:
 
-|                                       MAC                                    |                                         WIN                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
+|                                       macOS                                    |                                         Windows                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
 |    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point represented by a focus area with dimensions reported by the camera            |
 |       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or eye region identified by Apple Photos after capture<sup>2</sup>                                                   |
