@@ -33,6 +33,8 @@
 * [How to reduce long wait times when opening the plugin window on Windows](#how-to-reduce-long-wait-times-when-opening-the-plugin-window-on-windows)
 * [How to create a debug log file](#how-to-create-a-debug-log-file)
 
+### [Glossary](#5-glossary)
+
 <br>
 
 # 1. Scope and Limitations
@@ -164,9 +166,7 @@ If you don't already have a dedicated folder for your plugins, you can use Light
  Renaming the folder rather than deleting it allows you to revert to the previous version if the update causes problems.<br>
 **Important:** Copying the downloaded files over those in the existing folder is not recommended!
 
-
 5. Move the downloaded plugin folder `focuspoints.lrplugin` to the folder where you keep your Lightroom plugins.<br> 
-
 
 6. Open Lightroom Classic and select `File → Plug-in Manager`.<br>
 **New installation:**<br>
@@ -197,8 +197,9 @@ The Focus Point Viewer window is divided into three main areas:
 - **Info View (2+3)** on the right displays image, shooting and focus information that can help you evaluate the photo and its focus results.
 - **Control Bar (4+5+6)** at the bottom provides controls for navigating between photos, tagging them, and straightening them.
 
-
-<img src="images/User%20Interface.jpg" alt="User Interface" style="width: 1000px;"/>
+<a href="images/User Interface.jpg" target="_blank">
+  <img src="images/User Interface.jpg" alt="User Interface" style="width: 1000px;"/>
+</a>
 
 The window cannot be resized by dragging its edges. However, you can change its size with the [Size of plugin window](#size-of-plugin-window) setting or the `<` and `>` keyboard shortcuts. 
 
@@ -218,7 +219,9 @@ For more detailed information, see the following sections (numbering according t
 
 The plugin uses markers to visualize autofocus (AF) points, detected faces and subjects, and the camera's crop area. The markers are displayed over the photo and differ in color and appearance depending on the type of information they represent.
 
-<img src="images/BasicOperation1.jpg" alt="BasicOperation1" style="width: 1000px;"/>
+<a href="images/Basic Operation 1.jpg" target="_blank">
+  <img src="images/Basic Operation 1.jpg" alt="Basic Operation 1" style="width: 1000px;"/>
+</a>
 
 The table below summarizes the different types of information the plugin can display and the corresponding marker colors and appearance. On Windows, markers are displayed as solid frames; on macOS, they are displayed using corner markers*.
 
@@ -267,7 +270,9 @@ Typically, focus distance values are less accurate at short focal lengths. They 
 
 **Technical note:** ExifTool creates the pseudo tags `DepthOfField` and `HyperfocalDistance`, which can be seen in the ExifTool output. For its DoF calculation, it uses the standard circle of confusion (CoC) value for the respective sensor. This value is based on conventional viewing conditions and represents a threshold for what is considered acceptably sharp. However, perceived sharpness also depends on how an image is viewed. Viewing an image at a larger size, from a closer distance, or at high magnification on a high-resolution display can reveal details and blur that would otherwise go unnoticed. Under these conditions, a smaller CoC would be required, resulting in a narrower depth of field.
 
-<img src="images/BasicOperation5.jpg" alt="Basic Operation 5" style="width: 850px;"/>
+<a href="images/Basic Operation 5.jpg" target="_blank">
+  <img src="images/Basic Operation 5.jpg" alt="Basic Operation 5" style="width: 750px;"/>
+</a>
 
 Example: The DoF in this photo is only about 2 cm. At the selected aperture of f/1.8, the eyes will therefore be outside the zone of sharpness if focus is set on the front whiskers.
 
@@ -298,8 +303,9 @@ Each message in the table links to a detailed explanation of what it means and, 
 
 You can also open the explanation for the current photo directly from the plugin window by clicking the link icon 🔗 next to the Focus Result Message:
 
-<img src="images/BasicOperation6.jpg" alt="BasicOperation6" style="width: 850px;"/>
-
+<a href="images/Basic Operation 6.jpg" target="_blank">
+  <img src="images/Basic Operation 6.jpg" alt="Basic Operation 6" style="width: 1000px;"/>
+</a>
 
 ### Plugin Status
 
@@ -309,7 +315,9 @@ See [Logging](#logging) for information on how to configure logging.
 
 For the example above, where the Focus Result Message is "Focus info missing from file," the log file contains the following entries:
 
-<img src="images/BasicOperation3.jpg" alt="BasicOperation3" style="width: 1000px;"/>
+<a href="images/Basic Operation 3.jpg" target="_blank">
+  <img src="images/Basic Operation 3.jpg" alt="Basic Operation 3" style="width: 1000px;"/>
+</a>
 
 There are two warnings and one error:  
 The `CameraSettingsVersion` tag was not found, indicating that the file does not contain a `MakerNotes` section with the AF information required by the plugin. The image was not created by a camera but by an application. In this example, it is a JPEG file exported from Lightroom.
@@ -373,11 +381,15 @@ You can straighten the photo currently displayed in the Focus Point Viewer and i
 
 When you open a photo in the Focus Point Viewer, red text in the `Straighten` control indicates that the Roll Angle and Crop Angle are not balanced. The camera's tilt has therefore not been fully compensated. You can click `Straighten` to correct the tilt:
 
-<img src="images/Straighten Control 1.jpg" alt="Straighten Control 1" style="width: 1000px;"/>
+<a href="images/Straighten Control 1.jpg" target="_blank">
+  <img src="images/Straighten Control 1.jpg" alt="Straighten Control 1" style="width: 1000px;"/>
+</a>
 
 The result is displayed in a refreshed window. The text is now green, indicating that the Roll Angle and Crop Angle are balanced. The photo is now level:
 
-<img src="images/Straighten Control 2.jpg" alt="Straighten Control 2" style="width: 1000px;"/>
+<a href="images/Straighten Control 2.jpg" target="_blank">
+  <img src="images/Straighten Control 2.jpg" alt="Straighten Control 2" style="width: 1000px;"/>
+</a>
 
 If the result is not satisfactory, click `Reset` to restore the crop settings that were in effect before straightening.
 
@@ -393,7 +405,9 @@ While this works quite well for photos with clear horizontal reference lines, it
 
 In this example, `Upright Level` was applied to a photo of a bird on a pole:
 
-<img src="images/Straighten Control 4.jpg" alt="Straighten Control 4" style="width: 1000px;"/>
+<a href="images/Straighten Control 4.jpg" target="_blank">
+  <img src="images/Straighten Control 4.jpg" alt="Straighten Control 4" style="width: 1000px;"/>
+</a>
 
 The text `Transform` next to the `Crop` angle indicates that Transform settings have been applied to this photo. These settings can result from one of the six Upright tools or from any of the individual Transform controls shown below:
 
@@ -403,14 +417,17 @@ The result of `Upright Level` is clearly not satisfactory. The tool used the fen
 
 Can the Focus Point Viewer's Straighten control do a better job?
 
-<img src="images/Straighten Control 5.jpg" alt="Straighten Control 5" style="width: 1000px;"/>
+<a href="images/Straighten Control 5.jpg" target="_blank">
+  <img src="images/Straighten Control 5.jpg" alt="Straighten Control 5" style="width: 1000px;"/>
+</a>
 
 After you click `Straighten`, a warning appears asking you to confirm whether you want to overwrite the existing Transform settings. These settings are not permanently deleted; you can restore them using the `Reset` button if necessary.
 
-<img src="images/Straighten Control 6.jpg" alt="Straighten Control 6" style="width: 1000px;"/>
+<a href="images/Straighten Control 6.jpg" target="_blank">
+  <img src="images/Straighten Control 6.jpg" alt="Straighten Control 6" style="width: 1000px;"/>
+</a>
 
 Applying the Roll Angle compensation produces a much better result than Lightroom's Upright tool.  
-
 
 The History panel shows the individual steps taken during straightening and allows you to undo the changes by selecting `Reset`.
 
@@ -420,7 +437,9 @@ The History panel shows the individual steps taken during straightening and allo
 
 If a photo cannot be straightened because Roll Angle information is unavailable, the text is displayed in black and the control is disabled. Hovering over the text displays a tooltip explaining the reason, such as an unsupported camera model or missing Roll Angle information.
 
-<img src="images/Straighten Control 8.jpg" alt="Straighten Control 8" style="width: 1000px;"/>
+<a href="images/Straighten Control 8.jpg" target="_blank">
+  <img src="images/Straighten Control 8.jpg" alt="Straighten Control 8" style="width: 1000px;"/>
+</a>
 <br><br>
 
 
@@ -525,7 +544,9 @@ Clicking the `Open as text` button opens the full metadata output in your defaul
 
 Let's look at an example using a photo of a White-tailed Eagle:
 
-<img src="images/metadata1.jpg" alt="Metadata 1" style="width: 1000px;"/>
+<a href="images/Metadata 1.jpg" target="_blank">
+  <img src="images/Metadata 1.jpg" alt="Metadata 1" style="width: 1000px;"/>
+</a>
 
 I still remember that the eagle was quite close when I took this shot and wasn't flying very high. But I wanted to find out how far above me it was:
 
@@ -533,11 +554,11 @@ My OM-1 camera records the roll and pitch angles, which describe the camera's ti
 
 We could scroll through the entire metadata list and look for the relevant tag:
 
-<img src="images/metadata2.jpg" alt="Metadata 2" style="width: 800px;"/>
+<img src="images/Metadata 2.jpg" alt="Metadata 2"/>
 
 Or we could filter the list to show only tags containing the word `angle`:
 
-<img src="images/metadata3.jpg" alt="Metadata 3" style="width: 800px;"/>
+<img src="images/Metadata 3.jpg" alt="Metadata 3"/>
 
 The pitch angle is 4.1°. Assuming a distance of approximately 50 m, the height difference is about 50 m × sin(4.1°) ≈ 3.60 m. Quite close for such a majestic bird!
 
@@ -567,8 +588,9 @@ The screenshot below shows the result in Lightroom's `Crop & Straighten` tool. T
 
 Using Straighten Images produces the same result as manually entering the roll angle compensation in Lightroom. You can then modify the crop angle or revert the correction as desired.
 
-<img src="images/Straighten%201.jpg" alt="User Interface" style="width: 1000px;"/>
-
+<a href="images/Straighten Images 1.jpg" target="_blank">
+  <img src="images/Straighten Images 1.jpg" alt="Straighten Images 1" style="width: 1000px;"/>
+</a>
 
 ### Operation
 
@@ -578,26 +600,35 @@ The plugin processes the selected photos one by one. For each photo, it retrieve
 
 Lightroom's standard progress bar in the top-left corner shows the progress of the operation. You can interrupt the process by clicking the `x` icon next to the progress bar.
 
-<img src="images/Straighten%202.jpg" alt="User Interface" style="width: 1000px;"/>
+<a href="images/Straighten Images 2.jpg" target="_blank">
+  <img src="images/Straighten Images 2.jpg" alt="Straighten Images 2" style="width: 1000px;"/>
+</a>
+
 
 By default, a brief pop-up notification confirms successful completion of the process.
 
-<img src="images/Straighten%203.jpg" alt="User Interface" style="width: 1000px;"/>
+<a href="images/Straighten Images 3.jpg" target="_blank">
+  <img src="images/Straighten Images 3.jpg" alt="Straighten Images 3" style="width: 1000px;"/>
+</a>
 
 If any photos cannot be processed, or if warnings or errors occur, a dialog displays a summary of the results. Photos may be skipped when existing crop or Transform settings are protected from overwriting, or when the required correction falls outside the configured angle limits. You can configure the conditions under which this dialog appears.
 
-<img src="images/Straighten%204.jpg" alt="User Interface" style="width: 1000px;"/>
+<a href="images/Straighten Images 4.jpg" target="_blank">
+  <img src="images/Straighten Images 4.jpg" alt="Straighten Images 4" style="width: 1000px;"/>
+</a>
 
 For more detailed information, click `See details` to open the log file:
 
-<img src="images/Straighten%205.jpg" alt="User Interface" style="width: 1000px;"/>
+<a href="images/Straighten Images 5.jpg" target="_blank">
+  <img src="images/Straighten Images 5.jpg" alt="Straighten Images 5" style="width: 1000px;"/>
+</a>
 
 
 ### Customization
 
 The following options let you control how Straighten Images handles existing crop and Transform settings and define the range of roll angles for which corrections are applied.
 
-<img src="images/Straighten%206.jpg" alt="User Interface"/>
+<img src="images/Straighten Images 6.jpg" alt="Straighten Images 6"/>
 
 For a detailed explanation of these settings, see [Straightening Options](#straightening-options)
 
@@ -619,13 +650,17 @@ By contrast, Straighten Images is particularly useful for nature, wildlife, spor
 
 The plugin can often produce more reliable results when correcting horizontal tilt than Lightroom's `Upright Level` tool because it uses the camera's recorded roll angle rather than trying to identify straight lines in the photo. This can be an advantage when the scene contains lines or structures that are not actually level. Lightroom's `Upright Level` tool may mistake such elements for a reference and produce an incorrect result.
 
-**Comparison using Lightroom's `Upright Level`:**
+Comparison using Lightroom's `Upright Level`:
 
-<img src="images/Straighten Control 4.jpg" alt="Straighten Control 4" style="width: 1000px;"/>
+<a href="images/Straighten Control 4.jpg" target="_blank">
+  <img src="images/Straighten Control 4.jpg" alt="Straighten Control 4" style="width: 1000px;"/>
+</a>
 
-**Using Focus Point Viewer's Straighten Images function:**
+Using Focus Point Viewer's Straighten Images function:
 
-<img src="images/Straighten Control 6.jpg" alt="Straighten Control 6" style="width: 1000px;"/>
+<a href="images/Straighten Control 6.jpg" target="_blank">
+  <img src="images/Straighten Control 6.jpg" alt="Straighten Control 6" style="width: 1000px;"/>
+</a>
 
 ## 2.5 Configuration and Settings
 
@@ -657,7 +692,7 @@ This section contains settings that let you customize the appearance and functio
 **_Size of plugin window_**. Default setting: `L`<br>
 This setting lets you choose the size of the plugin window:
 
-<img src="images/Settings%20-%20Window%20Size.jpg" alt="Settings - Window Size"/>
+<img src="images/Settings - Window Size.jpg" alt="Settings - Window Size"/>
 
 There are eleven sizes to choose from, starting with `XS` (40%) and going up to `4XL` (90%). The percentage determines the size of the displayed photo relative to the dimensions of the Lightroom application window.
 
@@ -670,13 +705,13 @@ In the Metadata Viewer, this setting determines the height of the dialog. Its wi
 **_Appearance of text input field for keyboard shortcuts_**. Default setting: `Regular`<br>
 The text input field used to capture keyboard shortcuts is visible by default, making it easier to see whether it has [keyboard focus](#important-technical-note-on-keyboard-shortcuts).
 
-<img src="images/Settings%20-%20TextInputSetting%201.jpg" alt="Settings - TextInputSetting"/>
+<img src="images/Settings - TextInputSetting 1.jpg" alt="Settings - TextInputSetting 1"/>
 
 You can customize its appearance using the following options:
 - `Invisible`: Hides the input field.
 - `Small`: Displays a narrow input field without an `Input` text label.
 - `Regular`: <br>
-    <img src="images/Settings%20-%20TextInputSetting%202.jpg" alt="Settings - TextInputSetting"/>  
+    <img src="images/Settings - TextInputSetting 2.jpg" alt="Settings - TextInputSetting 2"/>  
   Displays a larger input field that can accommodate at least 10 characters, along with a text label and a link to the [keyboard shortcuts section](#keyboard-shortcuts) of the manual.<br>
 
 <span id="truncate-or-wrap-long-strings"></span>
@@ -699,7 +734,7 @@ The keyboard shortcuts for flagging, rating, and assigning color labels are the 
 Because the plugin can process only text input and cannot recognize key codes, it needs to know which keyboard layout is in use to interpret the `Shift` + `0`–`9` shortcuts correctly.<br>
 The predefined options cover a wide range of keyboard layouts. Additional layouts can be added on request. Note that, in this context, _keyboard layout_ refers only to the characters produced by the `0`–`9` keys in the top row of the keyboard, not to the entire keyboard layout.
 
-<img src="images/Settings%20-%20KeyboardLayoutSettings.jpg" alt="Settings - KeyboardLayoutSettings"/>
+<img src="images/Settings - KeyboardLayoutSettings.jpg" alt="Settings - KeyboardLayoutSettings"/>
 <br>
 
 **_Preview Image_**<br>
@@ -711,7 +746,7 @@ See [How to reduce long wait times when opening the plugin window on Windows](#h
 
 This section contains settings that let you customize the appearance of the focus points, face-detection, and subject-detection markers.
 
-<img src="images/Settings%20-%20Marker%20Appearance.jpg" alt="Settings - Marker Appearance"/>
+<img src="images/Settings - Marker Appearance.jpg" alt="Settings - Marker Appearance"/>
 
 **_Size of focus-pixel markers_**. Default setting: `Medium`  
 Depending on the camera maker and model, focus points may be reported with dimensions (width and height) or as a focus-pixel, which provides only a position (x, y).
@@ -778,24 +813,24 @@ Log messages are assigned a severity level. When you select a logging level, mes
 
 With `Auto`, the `Check log` button is displayed only if errors or warnings occurred:
 
-<img src="images/Logging%20-%20Errors%20encountered.jpg" alt="User Interface"/> <img src="images/Logging%20-%20Warnings%20encountered.jpg" alt="User Interface"/>
+<img src="images/Logging - Errors encountered.jpg" alt="Logging - Errors encountered"/> <img src="images/Logging - Warnings encountered.jpg" alt="Logging - Warnings encountered"/>
 
 For all other logging levels, the `Check log` button is always displayed:
 
-<img src="images/Logging%20-%20Information%20collected.jpg" alt="User Interface"/>
+<img src="images/Logging - Information collected.jpg" alt="Logging - Information collected"/>
 
 The log file is named `FocusPoints.log` and is stored in Lightroom's `LrClassicLogs` folder. Clicking the `Check log` button opens the file in the default application associated with `.log` files, such as a text editor.
 
 Alternatively, you can locate the log file in the plugin settings. Click `Show file` to open an Explorer or Finder window with the file selected:
 
-<img src="images/Logging%20-%20Plugin%20log.jpg" alt="User Interface"/>
+<img src="images/Logging - Plugin log.jpg" alt="Logging - Plugin log"/>
 
 
 ### Straightening Options
 
 These settings control how [Straighten Images](#24-straighten-images) operates:
 
-<img src="images/Settings%20-%20Straightening%20Options.jpg" alt="User Interface"/>
+<img src="images/Settings - Straightening Options.jpg" alt="Settings - Straightening Options"/>
 
 **_Overwrite existing crop angle setting_**. Default setting: `Off`<br>
 Enable this option to apply roll angle compensation even if the photo already has a crop angle set in Lightroom's `Crop & Straighten` tool. The existing crop angle is replaced by the straightening angle, rather than having the two angles added together.<br>
@@ -829,14 +864,24 @@ The plugin checks for updates while it is running by retrieving information abou
 
 Instead, the settings page displays the result of an update check performed while the plugin was running. If an update is available, you can click the `Open URL` button to view the corresponding release notice on GitHub. Follow the [installation instructions](#21-installation) to install the update.
 
-The availability of an update is also indicated:
+The best place to see if there is an update is in the `Plugin Status` section of the Info View, as long as the `Check for updates` is checked:
 
-- in the `Plugin Status` section of the Info View, provided the `Display message` checkbox is selected
-- in the log file
+<a href="images/Update Available 1.jpg" target="_blank">
+  <img src="images/Update Available 1.jpg" alt="Update Available 1" style="width: 1000px;"/>
+</a>
 
-<img src="images/UpdateAvailable1.jpg" alt="Update Available" style="width: 1000px;"/>
+Clicking `Open URL` button will open the corresponding release page on GitHub. You can inspect the release contents and decide if you want to proceed with the update:
 
-<img src="images/UpdateAvailable2.jpg" alt="Update Available" style="width: 1000px;"/>
+<a href="images/Update Available 2.jpg" target="_blank">
+  <img src="images/Update Available 2.jpg" alt="Update Available 2" style="width: 750px;"/>
+</a>
+<br>
+
+**Note:** The availability of an update with detailed version information is also indicated in the logfile:
+
+<a href="images/Update Available 3.jpg" target="_blank">
+  <img src="images/Update Available 3.jpg" alt="Update Available 3" style="width: 1000px;"/>
+</a>
 
 <br>
 
@@ -938,56 +983,56 @@ Canon mirrorless models feature a hybrid autofocus system. The focus information
   <img src="images/Canon 4.jpg" alt="Canon 4" style="width: 1000px;"/>
 </a>
 
-**R3**. AI Servo AF with subject detection `Animals` and eye detection `Auto`. The R3 does not record a camera roll angle, so straightening images is not supported.
+**R3.** AI Servo AF with subject detection `Animals` and eye detection `Auto`. The R3 does not record a camera roll angle, so straightening images is not supported.
 <br><br> 
 
 <a href="images/Canon 5.jpg" target="_blank">
   <img src="images/Canon 5.jpg" alt="Canon 5" style="width: 1000px;"/>
 </a>
 
-**R5 Mark II**. AI Servo AF with subject detection `People`. AF Tracking has detected a `Person` with `Head`, `Face` and `Eye`. The left eye has been used to focus the image. 
+**R5 Mark II.** AI Servo AF with subject detection `People`. AF Tracking has detected a `Person` with `Head`, `Face` and `Eye`. The left eye has been used to focus the image. 
 <br><br> 
 
 <a href="images/Canon 6.jpg" target="_blank">
   <img src="images/Canon 6.jpg" alt="Canon 6" style="width: 1000px;"/>
 </a>
 
-**R1**. Subject detection is set to `People`, with `Basketball` selected under `Sport Events`. AF Tracking has detected a `Person` with `Body` and `Face`. `Face` has been used to focus the image.
+**R1.** Subject detection is set to `People`, with `Basketball` selected under `Sport Events`. AF Tracking has detected a `Person` with `Body` and `Face`. `Face` has been used to focus the image.
 <br><br> 
 
 <a href="images/Canon 12.jpg" target="_blank">
   <img src="images/Canon 12.jpg" alt="Canon 12" style="width: 1000px;"/>
 </a>
 
-**R5 Mark II**. Subject detection `People`. AF Tracking has used the `Left` `Eye` of the detected `Person` to focus the image. Straightening has been applied to this photo to let the pillars appear perfectly vertical. 
+**R5 Mark II.** Subject detection `People`. AF Tracking has used the `Left` `Eye` of the detected `Person` to focus the image. Straightening has been applied to this photo to let the pillars appear perfectly vertical. 
 <br><br> 
 
 <a href="images/Canon 7.jpg" target="_blank">
   <img src="images/Canon 7.jpg" alt="Canon 7" style="width: 1000px;"/>
 </a>
 
-**R5 Mark II**. Subject detection `Auto`. AF Tracking has detected a `Person` with `Body`, `Head`, and `Face`. `Face` has been used to focus the image.
+**R5 Mark II.** Subject detection `Auto`. AF Tracking has detected a `Person` with `Body`, `Head`, and `Face`. `Face` has been used to focus the image.
 <br><br>
 
 <a href="images/Canon 8.jpg" target="_blank">
   <img src="images/Canon 8.jpg" alt="Canon 2" style="width: 600px;"/>
 </a>
 
-**R8 Mark II**. Subject detection `Auto`. AF Tracking has detected an `Animals (cat)` with `Eye`. `Eye` has been used to focus the image.
+**R8 Mark II.** Subject detection `Auto`. AF Tracking has detected an `Animals (cat)` with `Eye`. `Eye` has been used to focus the image.
 <br><br> 
 
 <a href="images/Canon 9.jpg" target="_blank">
-  <img src="images/Canon 9.jpg" alt="Canon 9" style="width: 600px;"/>
+  <img src="images/Canon 9.jpg" alt="Canon 9" style="width: 1000px;"/>
 </a>
 
-**R1**. When you're taking photos of flat subjects, the focus point display on the Canon R-series can sometimes look a bit weird.
+**R1.** When you're taking photos of flat subjects, the focus point display on the Canon R-series can sometimes look a bit weird.
 <br><br> 
 
 <a href="images/Canon 10.jpg" target="_blank">
-  <img src="images/Canon 10.jpg" alt="Canon 10" style="width: 600px;"/>
+  <img src="images/Canon 10.jpg" alt="Canon 10" style="width: 1000px;"/>
 </a>
 
-**R5**. Photo taken with [Back-Button Focus](Understanding-Focus-Results.md#back-button-focus-bbf) (BBF).  
+**R5.** Photo taken with [Back-Button Focus](Understanding-Focus-Results.md#back-button-focus-bbf) (BBF).  
 
 As with a shot where focusing is performed by pressing the shutter button halfway, Canon records the position of the selected focus point at the time of capture when using BBF. However, the focus point is stored in the `AFPointsSelected` metadata tag rather than in `AFPointsInFocus`. That's why it is displayed as a user-selected AF point. The Focus Result Message indicates that the camera did not report successful focus acquisition at the time of capture.
 <br><br>
@@ -1176,7 +1221,7 @@ In contrast to Canon and Nikon, ExifTool decodes relatively little information a
   <img src="images/Sony 4.jpg" alt="Sony 4" style="width: 600px;"/>
 </a>
 
-**α6600**. The detected face is marked by a yellow frame. The focus is on the eye.
+**α6600.** The detected face is marked by a yellow frame. The focus is on the eye.
 <br><br>
 
 <a href="images/Sony 5.jpg" target="_blank">
@@ -1229,15 +1274,15 @@ Supported features:
 <sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
 <sup>2</sup> In manual focus mode, the marker may correspond to an MF Assist indicator.
 
-Fujifilm metadata contains detailed information about both face and subject recognition. Depending on the detected subject, the metadata can identify elements such as a person's head, face, and eyes; an animal's or bird's body, head, and eyes; or specific parts of vehicles, aircraft, and trains. The positions and types of these detected elements are recorded in the same metadata structure.
+Fujifilm metadata contains detailed information about both face and subject recognition. Depending on the detected subject, the metadata can identify a person's head, face, and eyes; an animal's or bird's body, head, and eyes; or specific parts of vehicles, aircraft, and trains. The positions and types of these detected elements are recorded in the same metadata structure.
 
-Fujifilm stores the position of the active focus point in the `FocusPixel` tag as a pair of pixel coordinates (x, y). The tag does not include the dimensions of the focus area, so these points are treated as focus-pixels.
+Fujifilm stores the position of the active focus point in the `FocusPixel` tag as a pair of pixel coordinates (x, y). The tag does not include the dimensions of the focus area, so these positions are treated as focus-pixels.
 
 For better visualization, you can customize the marker size and color using the settings under [Marker Appearance](#marker-appearance).
 
 The Fujifilm X-T5 and certain later models record `RollAngle` information, allowing photos taken with these cameras to be straightened using the plugin.
 
-However, the recorded value has limited precision. Small camera tilts within approximately −1° to +1° may be reported as 0°. Consequently, a photo may still be slightly tilted even when the recorded `RollAngle` is 0°.
+However, the recorded value has limited precision. Camera tilts of approximately −1° to +1° may be reported as 0°. Consequently, a photo may still be slightly tilted even when the recorded `RollAngle` is 0°.
 
 
 ### Examples
@@ -1246,23 +1291,23 @@ However, the recorded value has limited precision. Small camera tilts within app
   <img src="images/Fujifilm 5.jpg" alt="Fujifilm 5" style="width: 1000px;"/>
 </a>
 
-**X-T5.**. Fujifilm provides comprehensive information on camera and AF settings in the photo's metadata. A face was detected, but no eyes. This is also reflected in `SubjectElementTypes`, which lists only `Head`. 
+**X-T5.** Fujifilm provides comprehensive information on camera and AF settings in the photo's metadata. A face was detected, but no eyes. This is also reflected in `SubjectElementTypes`, which lists only `Head`.
 
-The `Straighten` control is disabled because the recorded `RollAngle` is 0. In fact, the photo is not really perfectly straight but the precision of the recorded value is limited within the range of -1° to +1°.
+The `Straighten` control is disabled because the recorded `RollAngle` is 0°. The photo is not perfectly straight, but the limited precision of the recorded value means that small camera tilts may not be reflected in the metadata.
 <br><br>
 
 <a href="images/Fujifilm 1.jpg" target="_blank">
   <img src="images/Fujifilm 1.jpg" alt="Fujifilm 1" style="width: 1000px;"/>
 </a>
 
-**GFX100 II.** Two heads, two faces, and two pairs of eyes were detected, as indicated by the yellow markers. The active focus point is slightly offset from the detected eye. This illustrates that subject detection and autofocus positioning are separate processes: detecting an eye does not necessarily mean that the active focus point will be positioned exactly on it.
+**GFX100 II.** Two heads, two faces, and two pairs of eyes were detected, as indicated by the yellow markers. The active focus point is slightly offset from the detected eye. This illustrates that subject detection and autofocus positioning are separate processes: detecting an eye does not necessarily mean that the active focus point will be positioned on it.
 <br><br> 
 
 <a href="images/Fujifilm 2.jpg" target="_blank">
   <img src="images/Fujifilm 2.jpg" alt="Fujifilm 2" style="width: 1000px;"/>
 </a>
 
-**X-H2S.** Subject detection identified the bird's head and right eye. Straighten Images is not supported because this camera does not provide usable RollAngle information.
+**X-H2S.** Subject detection identified the bird's head and right eye. Straighten Images is not supported because this camera does not provide usable `RollAngle` information.
 <br><br>
 
 <a href="images/Fujifilm 3.jpg" target="_blank">
@@ -1283,13 +1328,13 @@ The `Straighten` control is disabled because the recorded `RollAngle` is 0. In f
   <img src="images/Fujifilm 6.jpg" alt="Fujifilm 6" style="width: 1000px;"/>
 </a>
 
-**X100VI.** The photo was taken in MF mode, but the camera still recorded the selected focus area. The red marker therefore indicates the selected area, not necessarily where the photographer actually focused. 
+**X100VI.** The photo was taken in MF mode, but the camera still recorded the selected focus area. The red marker therefore indicates the selected area, not necessarily the location where the photographer actually focused.
 
 Fujifilm mirrorless cameras in the X and GFX series can also record a focus-area position in Manual Focus (MF) mode. This position corresponds to the focus area selected when the photo was taken, but does not necessarily indicate where the photographer actually focused.
 
 The selected focus area can serve different purposes in MF mode. For example, it can be used with **Instant AF** to perform an autofocus operation at that location. Alternatively, the photographer may use **Focus Check** to magnify the selected area for precise manual focusing.
 
-However, the available metadata does not reveal which of these functions, if any, was used. The selected focus area may also simply have been left at an arbitrary position, like in this shot:
+However, the available metadata does not reveal which of these functions, if any, was used. The selected focus area may also simply have been left at an arbitrary position, as in the following example:
 
 <a href="images/Fujifilm 9.jpg" target="_blank">
   <img src="images/Fujifilm 9.jpg" alt="Fujifilm 9" style="width: 1000px;"/>
@@ -1311,7 +1356,7 @@ With Fujifilm cameras, the focus-area position recorded when the shutter is rele
   <img src="images/Fujifilm 8.jpg" alt="Fujifilm 8" style="width: 1000px;"/>
 </a>
 
-**X-E5.** This appears to be a Focus-and-Recompose shot. The focus point recorded by the camera does not coincide with the area that appears sharpest in the final image. The marker shows the recorded focus-area position, not necessarily where the subject was positioned when focus was acquired. In such situations, the focus point display can be misleading.
+**X-E5.** This appears to be a Focus-and-Recompose shot. The focus point recorded by the camera does not coincide with the area that appears sharpest in the final image. The marker shows the recorded focus-area position, which may differ from the subject's position when focus was acquired. In such situations, the focus point display can be misleading.
 <br><br>
 
 <a href="images/Fujifilm 10.jpg" target="_blank">
@@ -1334,30 +1379,30 @@ Supported features:
 
 <sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
 
-Since 2008, Olympus has used a common format for recording autofocus information in its cameras.
 
-The format first appeared in later E-System DSLR models, such as the E-420, E-520, E-620, and E-5, and was subsequently adopted in all Olympus mirrorless models, beginning with the E-M5 in 2012.
 
-The `AFPointSelected` tag stores the focus-point position as coordinates expressed as percentages of the image dimensions. Focus Points converts these coordinates to pixel positions for display. The marker size and color can be customized in the plugin settings.
+Since 2008, Olympus has used a common format for recording autofocus information across its camera lines. The format first appeared in later E-System DSLR models, such as the E-420, E-520, E-620, and E-5, and was subsequently adopted in all Olympus mirrorless models, beginning with the E-M5 in 2012.
 
-Earlier E-System models use the `AFAreas` tag instead. It provides fixed-size focus areas, which are displayed without a center dot.
+The `AFPointSelected` tag stores the focus-point position as coordinates expressed as percentages of the image width and height. Focus Points converts these coordinates to pixel positions for display. The marker size and color can be customized in the plugin settings.
+
+Earlier E-System models use the `AFAreas` tag instead. This tag provides fixed-size focus areas, which are displayed without a center dot.
 
 Straighten Images is supported for the Olympus E-M1 Mark III, E-M5 Mark III, and E-M10 Mark III, which record `RollAngle` information in their metadata.
 
 ### Examples
 
 <a href="images/Olympus 1.jpg" target="_blank">
-  <img src="images/Olympus 1.jpg" alt="Olympus 1" style="width: 750px;"/>
+  <img src="images/Olympus 1.jpg" alt="Olympus 1" style="width: 600px;"/>
 </a>
 
-**E-M1 Mark III.** A typical display for Olympus cameras using the `AFPointSelected` metadata format. The camera records a single focus position. The `Straighten` control is disabled because the recorded `RollAngle` is 0°.
+**E-M1 Mark III.** A typical display for Olympus cameras that use the `AFPointSelected` metadata format. The camera records a single focus position. The `Straighten` control is disabled because the recorded `RollAngle` is 0°.
 <br><br>
 
 <a href="images/Olympus 2.jpg" target="_blank">
   <img src="images/Olympus 2.jpg" alt="Olympus 2" style="width: 600px;"/>
 </a>
 
-**E-M1 Mark III.** By setting the active AF-point marker to small and green, the display resembles the focus-point visualization in OM Workspace.
+**E-M1 Mark III.** By setting the active AF-point marker size to `Small` and its color to green, the display resembles the focus-point visualization in OM Workspace.
 <br><br>
 
 <a href="images/Olympus 3.jpg" target="_blank">
@@ -1373,19 +1418,21 @@ Olympus cameras store two sets of recognized faces, with up to eight faces per s
   <img src="images/Olympus 5.jpg" alt="Olympus 5" style="width: 600px;"/>
 </a>
 
-**E-620.** An example of a photo for which no focus point was recorded. The `AFSearch` tag has a value of `Not Ready`, meaning that the camera did not report its autofocus search as ready in the metadata.
+**E-620.** An example of a photo for which no focus point was recorded. The `AFSearch` tag has a value of `Not Ready`, indicating that the camera did not report the autofocus search as complete in the metadata.
 
-This situation can occur, for example, when using Release Priority, which allows the shutter to be released before autofocus is ready, or when using Back-Button Focus, where releasing the shutter does not necessarily trigger another autofocus operation.<br><br>
+This situation can occur, for example, when using Release Priority, which allows the shutter to be released before autofocus is ready, or when using Back-Button Focus, where releasing the shutter does not necessarily trigger another autofocus operation.
+<br><br>
 
 <a href="images/Olympus 4.jpg" target="_blank">
   <img src="images/Olympus 4.jpg" alt="Olympus 4" style="width: 1000px;"/>
 </a>
 
-**E-1** The plugin supports the entire Olympus E-System. The benefit of displaying focus points for older DSLR models is limited because some have very few AF points (the E-1, for example, has only three). Nevertheless, support was relatively straightforward because these older models store focus-area information in a format similar to that used by later Olympus cameras.
+**E-1.** The plugin supports the entire Olympus E-System. The benefit of displaying focus points for older DSLR models is limited because some have very few AF points (the E-1, for example, has only three). Nevertheless, support was relatively straightforward because these older models store focus-area information in a format similar to that used by later Olympus cameras.
 
 Instead of `AFPointSelected`, they use the `AFAreas` tag to describe the focus area. This is displayed as a fixed-size marker without a center dot.
 
-<sup>3</sup> With a camera that has only a few AF points, photographers often focus on the desired subject and then recompose by panning the camera while holding the shutter button halfway down. Although this can produce excellent results, the original focus location cannot be reconstructed reliably from the recorded AF point. The indicator can still be useful for action photography, where focus-and-recompose is less practical.
+<sup>3</sup> With a camera that has only a few AF points, photographers often focus on the desired subject and then recompose by panning the camera while holding the shutter button halfway down. Although this technique can produce excellent results, the original focus location cannot be reconstructed reliably from the recorded AF point. The indicator can still be useful for action photography, where focus-and-recompose is less practical.
+<br><br>
 
 ## 3.6 OM System
 
@@ -1393,14 +1440,14 @@ Supported features:
 
 |                                       macOS                                    |                                         Windows                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
-|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point represented by a focus area with dimensions reported by the camera            || <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point represented by a position defined by pixel coordinates reported by the camera |
+|    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point represented by a focus area with dimensions reported by the camera |
 |   <img src="images/af_selected.png" alt="selected" style="width: 29px;"/>    |   <img src="images/af_selected_win.png" alt="selected" style="width: 29px;"/>   |   white    | User-selected AF point<sup>2</sup>                                                                   |
 |       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or subject detected by the camera                                                   |
 
 <sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
 <sup>2</sup> User-selected AF points will also be displayed for shots taken with Back-Button Focus (BBF).
 
-OM System has its own section because additional autofocus and subject-detection information in the `MakerNotes` has been decoded.
+OM System cameras have a dedicated section because their `MakerNotes` contain additional autofocus and subject-detection information that Focus Points can interpret.
 
 This makes it possible to visualize not only the AF area selected by the photographer and the focus area reported by the camera, but also the frames used for subject detection. These correspond to the frames shown in the viewfinder or on the camera display when shooting with Subject Detection enabled.
 
@@ -1410,7 +1457,7 @@ With Subject Detection turned off, the AF area selected by the user is displayed
 
 The size of the focus area cannot be customized because its dimensions are determined by the camera. The center of the focus area coincides with the position recorded in the `AFPointSelected` tag.
 
-Here are some examples for visualization of in-focus vs selected AF points (subject detection mode OFF): 
+The following examples show the active and user-selected AF areas with Subject Detection turned off: 
 
 <a href="images/OM System 4.jpg" target="_blank">
   <img src="images/OM System 4.jpg" alt="OM System 4" style="width: 600px;"/>
@@ -1518,7 +1565,7 @@ The center of the focus area coincides with the position recorded in the `AFPoin
 **OM-1.** The go-kart is identified as a racing car. The vehicle and driver are detected, and focus is on the driver.
 <br><br>
 
-**Airplanes**
+**Airplanes:**
 
 <a href="images/OM System 14.jpg" target="_blank">
   <img src="images/OM System 14.jpg" alt="OM System 14" style="width: 1000px;"/>
@@ -1579,7 +1626,7 @@ Supported features:
 
 <sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
 
-Similar to Olympus, Panasonic has retained essentially the same basic format for recording autofocus information since 2008. This format is used across its camera lines, from mirrorless models to bridge and compact cameras. As a result, Panasonic cameras are widely supported.
+Like Olympus, Panasonic has used a largely consistent format for recording autofocus information since 2008. This format is shared across its camera lines, from mirrorless models to bridge and compact cameras. As a result, a wide range of Panasonic cameras is supported.
 
 ### Examples
 
@@ -1589,14 +1636,14 @@ Similar to Olympus, Panasonic has retained essentially the same basic format for
 
 **G1.** The `AFPointPosition` metadata tag records the center position of the primary AF area as normalized X/Y coordinates. It does not include the dimensions of the focus area, so the position is initially treated as a focus-pixel.
 
-Recent Lumix models also support the `AFAreaSize` tag, which provides the dimensions of the AF area used in subject-detection modes. Whenever `AFAreaSize` is available, `AFPointPosition` represents the center of this area.
+Recent Lumix models also support the `AFAreaSize` tag, which provides the dimensions of the AF area used in subject-detection modes. When `AFAreaSize` is available, `AFPointPosition` represents the center of that area.
 <br><br>
 
 <a href="images/Panasonic 2.jpg" target="_blank">
   <img src="images/Panasonic 2.jpg" alt="Panasonic 2" style="width: 1000px;"/>
 </a>
 
-**GH7.** Panasonic also records face-detection positions in its EXIF `MakerNotes`. This information is available in recent Lumix mirrorless models. It is also present in at least some compact cameras; for example, a 2012 Lumix ZS20 sample uses the same format for face-detection frames.
+**GH7.** Panasonic also records face-detection positions in its EXIF `MakerNotes`. This information is available in recent Lumix mirrorless models and in at least some compact cameras. For example, a 2012 Lumix ZS20 sample uses the same format for face-detection frames.
 <br><br>
 
 <a href="images/Panasonic 3.jpg" target="_blank">
@@ -1692,7 +1739,7 @@ Supported features:
 <sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
 <sup>2</sup> In manual focus mode, the marker may correspond to an MF Assist indicator.
 
-The plugin supports displaying focus-point information and related focusing metadata for the following Hasselblad cameras:
+Focus Points supports focus-point display and related focusing metadata for the following Hasselblad cameras:
 
 - X2D II 100C
 - X2D 100C
@@ -1703,7 +1750,7 @@ The plugin supports displaying focus-point information and related focusing meta
 
 The available information varies by camera model.
 
-Straighten Images is not currently supported for Hasselblad cameras because Focus Points does not yet identify a usable roll-angle value in their image metadata.
+Straighten Images is not currently supported for Hasselblad cameras because Focus Points does not yet recognize a usable roll-angle value in their image metadata.
 
 | Camera Model | Introduced | Focus Points | Focus Mode¹ | Focus Point Mode² | MF Assist Status³ | Tracking Status⁴ | Subject Detection Status⁵ |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -1721,7 +1768,7 @@ Straighten Images is not currently supported for Hasselblad cameras because Focu
 \* Insufficient test images to decode the information<br>
 
 
-¹ Focus modes: AF-S and MF; AF-C (X2D II 100C only).
+¹ Focus modes: AF-S and MF; AF-C is supported only by the X2D II 100C.
 
 ² Focus point modes (X2D II 100C): Spot, Expand Spot, Custom, Wide.
 
@@ -1732,21 +1779,20 @@ Straighten Images is not currently supported for Hasselblad cameras because Focu
 ⁵ The metadata indicates when a subject is detected, but does not record the selected detection type (Human, Cat/Dog, or Vehicle).
 
 
-
 ### Examples
 
 <a href="images/Hasselblad 1.jpg" target="_blank">
   <img src="images/Hasselblad 1.jpg" alt="Hasselblad 1" style="width: 600px;"/>
 </a>
 
-**X2D II 100C.** This photo shows the focus-related information decoded by Focus Points for this model.
+**X2D II 100C.** An overview of the focus-related information available for this camera.
 <br><br>
 
 <a href="images/Hasselblad 5.jpg" target="_blank">
   <img src="images/Hasselblad 5.jpg" alt="Hasselblad 5" style="width: 1000px;"/>
 </a>
 
-**X2D II 100C**. This photo was taken in manual focus mode. The displayed marker indicates the area that would be magnified by the camera's Auto Zoom MF Assist function. 
+**X2D II 100C.** This photo was taken using manual focus. The displayed focus point corresponds to the area that the camera's Auto Zoom MF Assist function would magnify.
 <br><br>
 
 <a href="images/Hasselblad 6.jpg" target="_blank">
@@ -1797,16 +1843,18 @@ Supported features:
 
 <sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
 
-Pentax metadata supports visualization of:
-* Focus points used by the camera to focus the image
-* User-selected focus points/areas
-* Detected faces
-* Inactive AF points (to visualize the complete AF layout)
+Pentax metadata provides information for visualizing:
 
+* AF points used by the camera to focus the image
+* User-selected focus points and areas
+* Detected faces
+* Inactive AF points, allowing the complete AF-point layout to be displayed
 
 The exact level of support depends on the camera model. For example, face-position markers are not supported for the K-5 and earlier models, although some of these cameras do support face-detection AF in Live View.
 
-On Pentax DSLRs that offer both an optical viewfinder and Live View, viewfinder shooting uses a dedicated phase-detection AF sensor. Live View normally uses contrast-detection AF on the imaging sensor. Some models also offer phase-difference AF as an option in the Live View AF settings. When selected, the Live View display temporarily disappears while the dedicated AF sensor performs focusing.
+On Pentax DSLRs with both an optical viewfinder and Live View, viewfinder shooting uses a dedicated phase-detection AF sensor. Live View normally uses contrast-detection AF on the imaging sensor. 
+
+Some models also offer phase-difference AF as an option in the Live View AF settings. When selected, the Live View display temporarily disappears while the dedicated AF sensor performs focusing.
 
 Pentax uses a separate metadata structure for contrast-detect AF-point information. ExifTool documents the `CAFPointInfo` structure for the K-01 and later models. The number and arrangement of focus areas vary by camera model. For example, the K-01 uses 100 areas in a 10 × 10 grid; the K-3 and K-3 II use 45 areas in a 9 × 5 grid; and the K-1 and K-1 II use 35 areas in a 7 × 5 grid.
 
@@ -1817,8 +1865,7 @@ Pentax uses a separate metadata structure for contrast-detect AF-point informati
 - The reported roll angle does not always correspond to the actual camera tilt. Consequently, images straightened using this information may not appear level.
 - In sample images from some older Pentax models, values of −45° or +45° occur that bear no relation to the apparent tilt in the photograph.
 
-Despite these limitations, Focus Points supports straightening for the models that provide this information. Whether the results are useful depends on the individual image and the accuracy of the recorded value.
-
+Despite these limitations, Focus Points supports straightening for the models that provide this information. The usefulness of the result depends on the individual image and the accuracy of the recorded value.
 
 ### Examples
 
@@ -1826,7 +1873,7 @@ Despite these limitations, Focus Points supports straightening for the models th
   <img src="images/Pentax 1a.jpg" alt="Pentax 1a" style="width: 1000px;">
 </a>
 
-**KP.** Viewfinder shot using `Expanded Area 9-point (S)`. This mode uses one user-selected AF point and eight peripheral backup points in AF-C. The AF point reported in focus is displayed in red, the other points in the selected area in white, and the remaining AF points in gray.
+**KP.** Viewfinder shot using `Expanded Area 9-point (S)`. This mode uses one user-selected AF point and eight peripheral backup points in AF-C. The AF point reported as being in focus is displayed in red, the other points in the selected area in white, and the remaining AF points in gray.
 
 The same photo displayed with inactive AF points hidden:
 
@@ -1850,8 +1897,7 @@ Note that numerous AF-related settings and AF-C control settings (AF hold, focus
   <img src="images/Pentax 3a.jpg" alt="Pentax 3a" style="width: 1000px;">
 </a>
 
-
-**K-3 Mark III.** Viewfinder shot using `AF-C`and `Expanded Area M` (five user-selected AF points plus 60 peripheral backup points).
+**K-3 Mark III.** Viewfinder shot using `AF-C` and `Expanded Area M` (five user-selected AF points plus 60 peripheral backup points).  
 The active AF point is displayed in red, the other four selected points in white, and the peripheral backup points in gray.
 
 Same image with the peripheral backup points hidden. The active AF point (red) and the four other selected points (white) remain visible.
@@ -1890,13 +1936,12 @@ The availability of face markers in Focus Points depends on whether the image me
   <img src="images/Pentax 7.jpg" alt="Pentax 7" style="width: 600px;">
 </a>
 
-**K-1**. Live View shot with detected face.
+**K-1.** Live View shot with a detected face.
 <br><br>
 
 <a href="images/Pentax 8.jpg" target="_blank">
   <img src="images/Pentax 8.jpg" alt="Pentax 8" style="width: 1000px;">
 </a>
-
 
 **K-3 Mark III.** Live View shot using `Face Detection`. Two faces and both pairs of eyes are recorded in the face-detection metadata. The red marker indicates the active focus area.
 
@@ -1949,8 +1994,7 @@ Supported features:
 
 <sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
 
-
-Starting with the GR III, Ricoh's GR cameras use the same AF-related metadata structures as the Pentax K-3 Mark III. Consequently, the AF metadata support added for the K-3 Mark III also enabled support for the GR III and GR IIIx.
+Starting with the GR III, Ricoh's GR cameras use the same AF-related metadata structures as the Pentax K-3 Mark III. This allowed Focus Points to extend its existing Pentax support to the GR III and GR IIIx.
 
 ### Examples
 
@@ -1958,7 +2002,7 @@ Starting with the GR III, Ricoh's GR cameras use the same AF-related metadata st
   <img src="images/Ricoh 1.jpg" alt="Ricoh 1"  style="width: 1000px;">
 </a>
 
-**GR IIIx.** Single focus point selected and used to focus the image.
+**GR IIIx.** A single selected AF point, which the camera also reports as being in focus.
 <br><br>
 
 <a href="images/Ricoh 3.jpg" target="_blank">
@@ -1972,7 +2016,7 @@ Starting with the GR III, Ricoh's GR cameras use the same AF-related metadata st
   <img src="images/Ricoh 4.jpg" alt="Ricoh 4"  style="width: 1000px;">
 </a>
 
-**GR III.** Macro shot using Tracking AF. 
+**GR III.** Macro photograph taken using Tracking AF. 
 <br><br>
 
 <a href="images/Ricoh 2.jpg" target="_blank">
@@ -1989,18 +2033,18 @@ Supported features:
 |                                       macOS                                    |                                         Windows                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
 |    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point represented by a focus area with dimensions reported by the camera            |
-|       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or eye region identified by Apple Photos after capture<sup>2</sup>                                                   |
+|       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or eye regions identified by Apple Photos after capture<sup>2</sup>                                                   |
 
 <sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
 <sup>2</sup> These regions result from face analysis performed by Apple Photos after capture. They are not autofocus or face-detection data recorded by the camera.
 
-Apple uses the standard EXIF `SubjectArea` tag to record the location and, where available, dimensions of the main subject area. This approach has remained essentially unchanged since at least the iPhone 5.
+Apple uses the standard EXIF `SubjectArea` tag to record the location and, where available, dimensions of the main subject area. The use of this tag has remained essentially unchanged since at least the iPhone 5.
 
-Apple's `MakerNotes` contain relatively little autofocus-related information. Some older iPhone models do not even include a separate `Apple` `MakerNotes` section. The focus-area information described above is independent of these `MakerNotes`; it is stored in the standard EXIF `SubjectArea` tag.
+Apple's `MakerNotes` contain relatively little autofocus-related information. Some older iPhone models do not even include a separate `Apple` `MakerNotes` section. The focus-area information described above is independent of the `MakerNotes` and is stored in the standard EXIF `SubjectArea` tag.
 
-Recent Apple devices provide additional autofocus-related MakerNote tags that can be used to extend the Shooting Information section. Examples include `AFPerformance`, `AFMeasuredDepth`, and `AFConfidence`.
+Recent Apple devices provide additional autofocus-related MakerNotes tags that can be used to extend the Shooting Information section. Examples include `AFPerformance`, `AFMeasuredDepth`, and `AFConfidence`.
 
-ExifTool identifies `AFMeasuredDepth` and `AFConfidence` as values from the time-of-flight-assisted autofocus estimator. The two components of `AFPerformance` are only tentatively understood and may relate to focus distance and focus accuracy.
+ExifTool identifies `AFMeasuredDepth` and `AFConfidence` as values from the time-of-flight-assisted autofocus estimator. The two components of `AFPerformance` are only tentatively understood and may relate to focus distance and focus accuracy, but the available documentation does not provide sufficient detail to interpret these values reliably.
 
 However, the available documentation does not provide sufficient detail to interpret these values reliably.
 
@@ -2018,7 +2062,7 @@ However, the available documentation does not provide sufficient detail to inter
   <img src="images/Apple 1.jpg" alt="Apple 1" style="width: 1000px;">
 </a>
 
-**iPhone 15 Pro Max.** Night scene. The red frame shows the subject area recorded in the EXIF `SubjectArea` tag.
+**iPhone 15 Pro Max.** Night scene. The red frame indicates the subject area recorded in the EXIF `SubjectArea` tag.
 <br><br>
 
 <a href="images/Apple 3a.jpg" target="_blank">
@@ -2032,16 +2076,15 @@ However, the available documentation does not provide sufficient detail to inter
   <img src="images/Apple 3b.jpg" alt="Apple 3b" style="width: 1000px;">
 </a>
 
-**iPhone 13 Pro.** Original HEIC version of the same capture. The red marker shows the camera-recorded subject area; the yellow frames show face regions identified by Apple Photos.
+**iPhone 13 Pro.** Original HEIC version of the same capture. The red marker indicates the camera-recorded subject area; the yellow frames show face regions identified by Apple Photos.
 <br><br>
 
 
 # 4 Special Topics
 
-
 ## How to use a keyboard shortcut to run the plugin
 
-Although the plugin supports multi-image operation by selecting multiple images in Lightroom before launching the plugin, it can be tedious to navigate Lightroom's menu structure each time you want to use the plugin. Launching the plugin with a single key press is much more convenient. 
+Although the plugin supports multi-image operation by selecting multiple images in Lightroom before launching the plugin, navigating Lightroom's menu structure each time you want to use the plugin can be tedious. Using a keyboard shortcut to launch the plugin is much more convenient.
 
 Unfortunately, Lightroom itself does not provide a way to assign keyboard shortcuts to these commands.
 
@@ -2051,14 +2094,15 @@ However, at the system level, there are ways to automate the startup of the plug
 
 ### Windows
 
-On Windows, you can use the free [AutoHotkey](https://www.autohotkey.com/) utility together with a small script to assign the command `File → Plug-in Extras → Show Focus Point` to a key. The same applies to `Show Metadata` and `Straighten Images`.
+On Windows, you can use the free [AutoHotkey](https://www.autohotkey.com/) utility together with a small script to assign a keyboard shortcut to the command `File → Plug-in Extras → Show Focus Point`. The same approach can be used for `Show Metadata` and `Straighten Images`.
 
-The plugin comes with a ready-to-run, compiled AutoHotkey script that defines the following shortcuts:<br>
-\-  `NumPad *` as a shortcut for `Show Focus Point`<br>
-\-  `NumPad /` as a shortcut for `Show Metadata`<br>
-\-`Ctrl`+`NumPad -` as a shortcut for `Straighten Images`
+The plugin comes with a ready-to-run, compiled AutoHotkey script that defines the following shortcuts:
 
-The AutoHotkey script mimics a user selecting menu items in order to run a plugin function. This is why it depends on the Lightroom version — LR5/6 have different window titles to LrC — and, of course, the user interface language. For example, the menu item `File -> Plug-in Extras` has a different name in the German or French versions.
+- `NumPad *` for `Show Focus Point`
+- `NumPad /` for `Show Metadata`
+- `Ctrl`+`NumPad -` for `Straighten Images`
+
+The AutoHotkey script simulates a user selecting menu items to run a plugin function. Consequently, it depends on the Lightroom version — LR5/6 use different window titles than LrC — and on the user interface language. For example, the menu item `File → Plug-in Extras` has a different name in the German and French versions.
 
 The plugin package currently contains the following scripts to support different Lightroom versions:
 
@@ -2084,20 +2128,22 @@ There is a precompiled executable (`.exe`) for each script, as well as the corre
 
 #### Create your own custom keyboard shortcuts:
 
-You can use [FocusPointsHotkey.ahk](../focuspoints.lrplugin/ahk/FocusPointsHotkey.ahk) (or the corresponding .ahk file for your setup) as a starting point to create your own custom shortcuts:
+You can use [FocusPointsHotkey.ahk](../focuspoints.lrplugin/ahk/FocusPointsHotkey.ahk) (or the corresponding `.ahk` file for your setup) as a starting point for creating your own keyboard shortcuts:
 
 1. Download AutoHotkey v2 from https://www.autohotkey.com/ and install it on your system.
 
 2. Open the script file [FocusPointsHotkey.ahk](../focuspoints.lrplugin/ahk/FocusPointsHotkey.ahk) in a text editor. 
-
 
 3. To define different shortcut keys:
 
    - Replace `NumpadMult`, `NumpadDiv`, and `^NumpadSub` in the corresponding hotkey definitions with the key combinations you want to use.
    - See the [AutoHotkey documentation on Hotkeys](https://www.autohotkey.com/docs/v2/Hotkeys.htm) and the [List of Keys](https://www.autohotkey.com/docs/v2/KeyList.htm) for the syntax.
 
-    **Example:**<br>
-    If you want to assign the plugin functions to `Win-F`, `Win-M`, `Win-S` you have to replace `NumpadMult` by `#f`, `NumpadDiv` by `#m` and `^NumPad -` by `#s`. If you prefer a `Ctrl-Shift` combination instead of `Win` the hotkey names are `^+f`, `^+m`, `^+s`.<br>Save your changes to the file. 
+    **Example:**
+    - To assign the plugin functions to `Win+F`, `Win+M`, and `Win+S`,  
+      replace `NumpadMult` with `#f`, `NumpadDiv` with `#m`, and `^NumpadSub` with `#s`.
+    - If you prefer `Ctrl+Shift` combinations instead of `Win` shortcuts, use `^+f`, `^+m`, and `^+s`.
+    - Save your changes to the file.
 
 4. Double-click `FocusPointsHotkey.ahk` to run the script. In case you didn't introduce any errors, a green<img src="images/autohotkey_icon.jpg" alt="autohotkey_icon" style=" width: 36px;"/>icon in the system tray indicates that the script is active.
 
@@ -2107,10 +2153,8 @@ You can use [FocusPointsHotkey.ahk](../focuspoints.lrplugin/ahk/FocusPointsHotke
 Note:
 * Redefining keyboard shortcuts overrides the existing meaning of the corresponding keys in Lightroom. For example, if you set `^f` (Ctrl-F) as the keyboard shortcut for the plugin, it will override the 'Find' command in the 'Library' module. 
 
-
-* The `MenuSelect` command used in the script uses the _exact names_ of the menu items to identify the command to be run. If these menu names change in a future Lightroom release, the script must be updated accordingly.
-
-For example, in LrC 14.5 (German UI), the menu item `Zusatzmoduloptionen` was renamed to `Plug-in-Extras`, causing the script to stop working until it was updated.
+* The `MenuSelect` command used in the script relies on the **exact names** of the menu items to identify the command to run. If these names change in a future Lightroom release, the script must be updated accordingly.  
+ For example, in LrC 14.5 (German UI), the menu item `Zusatzmoduloptionen` was renamed to `Plug-in-Extras`, causing the script to stop working until it was updated.
 
 <br>
 
@@ -2118,19 +2162,14 @@ For example, in LrC 14.5 (German UI), the menu item `Zusatzmoduloptionen` was re
 
 ### macOS
 
-On macOS, you can use the system-wide feature in 
+On macOS, you can use the built-in **App Shortcuts** feature under `System Settings → Keyboard → Keyboard Shortcuts → App Shortcuts` to assign keyboard shortcuts to Lightroom Classic menu commands.
 
-`System Settings → Keyboard → Keyboard Shortcuts → App Shortcuts` 
-
-to assign your own shortcut to almost any menu item in any app. 
-
-
-On macOS, you can use the built-in **App Shortcuts** feature to assign keyboard shortcuts to Lightroom Classic menu commands. The following example assigns:
+The following example assigns:
 
 - `F12` to `Show Focus Point`
 - `F11` to `Show Metadata`
 
-Note: `NumPad *` and `NumPad /` may not work because macOS sometimes treats NumPad symbols (* / + -) the same as the normal keyboard symbols, so for this example we will use function keys. 
+Note: `NumPad *` and `NumPad /` may not work because macOS sometimes treats NumPad symbols (`*`, `/`, `+`, `-`) the same as the corresponding keys on the main keyboard. For this example, we use function keys instead.
 
 **Steps:**
 
@@ -2139,7 +2178,7 @@ Note: `NumPad *` and `NumPad /` may not work because macOS sometimes treats NumP
    - Application: `Adobe Lightroom Classic`
    - Menu Title: "&nbsp;&nbsp;&nbsp;Show Focus Point" (include the three leading spaces)
    - Keyboard Shortcut: Press `F12` (or your desired shortcut)<br>
-3. Repeat 2. for `Show Metadata` and `F11`.
+3. Repeat step 2 for Show Metadata and assign F11 as its keyboard shortcut.
 4. Restart Lightroom Classic if the shortcuts don’t show immediately.
 
 **Note:** Depending on your keyboard settings, you may need to hold `Fn` when pressing `F11` or `F12` to use them as standard function keys.
@@ -2150,59 +2189,60 @@ Note: `NumPad *` and `NumPad /` may not work because macOS sometimes treats NumP
 
 ## How to reduce long wait times when opening the plugin window on Windows
 
+When using `Preview Image` on Windows, the time it takes for the plugin window to open depends largely on whether Lightroom already has a usable preview of the current photo. If one is available, the plugin can usually retrieve it very quickly. Otherwise, Lightroom may need several seconds to generate one.
 
-When using `Preview Image` on Windows, the time required for the plugin window to open depends largely on whether Lightroom already has a usable preview of the current photo. If a preview is available, the plugin can usually retrieve it very quickly. Otherwise, Lightroom may need several seconds to generate one.
+Preview generation time depends on the image size and system performance. For RAW files, it can range from less than a second to several seconds. The size of the plugin window also affects how long it takes to create the image displayed in Photo View: the larger the window, the larger the image that needs to be generated.
 
-The time required for preview generation depends on the image size and system performance. For RAW files, this can range from less than a second to several seconds. The size of the plugin window also affects the time required to create the image displayed in Photo View: the larger the window, the larger the image that needs to be generated.
+The following chart compares typical plugin startup times for different camera models and different methods of creating the image displayed in [Photo View](#photo-view). Direct View is the display mode used on macOS.
 
-The following chart compares the typical plug-in start-up time for different camera models when using different methods to create the image displayed in [Photo View](#photo-view). Direct View is the display mode used on macOS.
+<img src="images/Performance Control 1.jpg" alt="Performance Control 1" style="width: 1000px;"/>
 
-<img src="images/Performance%20Control%201.jpg" alt="Performance Control 1" style="width: 1000px;"/>
-
-If the plugin window takes more than a second to open, the main reason for the delay is usually the time taken for Lightroom to make a usable preview available. However, if the plugin window takes considerably longer than one to two seconds to open, it is usually quicker not to wait for the preview to become available, but to instead generate the image file using Lightroom's Export function.
+If the plugin window takes more than a second to open, the main reason for the delay is usually the time Lightroom needs to make a usable preview available. However, if the window takes considerably longer than one to two seconds to open, it is usually quicker to stop waiting for the preview and generate the image file using Lightroom's Export function instead.
 
 <span id="performance-control"></span>
 Introduced in V3.4, the **Performance Control** feature lets you customize how the image displayed in Photo View is generated.
 
-Once the configured preview timeout has elapsed, the plugin stops waiting for Lightroom to generate a preview and creates the display image using Lightroom's Export function instead. Depending on the camera model, this can be considerably faster than waiting for Lightroom to regenerate a preview. As the chart illustrates for the Nikon Z8 and Z9, switching to Export Image after a short timeout can significantly reduce the time required to open the plugin window.
+Once the configured preview timeout has elapsed, the plugin stops waiting for Lightroom to generate a preview and creates the display image using Lightroom's Export function instead. Depending on the camera model, this can be considerably faster than waiting for Lightroom to regenerate a preview. As the chart illustrates for the Nikon Z8 and Z9, switching to Export Image after a short timeout can significantly reduce the time it takes to open the plugin window.
 
-The plugin settings allow you to configure when the plugin should stop waiting for a preview and switch to Lightroom Export.
+The plugin settings allow you to configure when the plugin should stop waiting for a preview and switch to using Lightroom's Export function.
 
-<img src="images/Performance%20Control%202.jpg" alt="Performance Control 2" style="width: 600px;"/>
+<img src="images/Performance Control 2.jpg" alt="Performance Control 2" style="width: 600px;"/>
 
-The first setting controls whether a fallback from preview acquisition to export is enabled, along with the corresponding waiting time for the preview. If this duration is set to zero, the plugin bypasses the preview stage and proceeds directly to export.
+The first setting controls whether the plugin switches from preview acquisition to export and specifies how long it waits for a preview. If this timeout is set to zero, the plugin bypasses the preview stage and proceeds directly to export.
 
-The second setting determines whether a progress indicator is displayed to notify the user that the plugin is waiting for an image to be created. This indicator appears after the configured time period has elapsed and disappears when the plugin window is opened. The progress indicator is useful when the waiting time exceeds 1–2 seconds, as it shows that the plugin has started or is still active.
+The second setting determines whether a progress indicator is displayed while the plugin waits for an image to be created. The indicator appears after the configured delay and disappears when the plugin window opens. It is useful when the waiting time exceeds 1–2 seconds, as it shows that the plugin is starting up or is still active.
 
-The optimum values for the preview acquisition timeout and the progress indicator display depend largely on the hardware setup and the type of image files. These, in turn, depend on the camera manufacturer and model. As such, there is no one-fits-all recommendation, and each user must determine the optimal timeout value for their specific environment. The default values timeout = 0.5s and progress indicator delay = 0.5 should be a good starting point.
+The optimum values for the preview acquisition timeout and the progress indicator delay depend largely on the hardware setup and the type of image files. These, in turn, depend on the camera manufacturer and model. As a result, there is no one-size-fits-all recommendation, and each user must determine the optimal values for their specific environment. The default values — a preview timeout of `0.5 s` and a progress indicator delay of `0.5 s` — should be a good starting point.
 
 To help you find reasonable settings that ensure good overall performance, the log file provides information about how long it takes to create and display the plugin window.
 
 **Example**
 
-Let's look at an example of a photo taken with the Nikon Z9:
+Let's look at an example using a photo taken with the Nikon Z9:
 
-<img src="images/Performance%20Control%203.jpg" alt="Performance Control 3" style="width: 1000px;"/>
+<img src="images/Performance Control 3.jpg" alt="Performance Control 3" style="width: 1000px;"/>
 
- We open the same photo three times in the plugin window, each time under different conditions and with different performance settings. The resulting log file shows: 
- - how quickly a preview could be obtained; 
- - whether a waiting timeout was reached;
- - how long it took the plugin window to open.
+We open the same photo three times in the plugin window, each time under different conditions and with different performance settings. The resulting log file shows:
 
-<img src="images/Performance%20Control%204.jpg" alt="Performance Control 4" style="width: 1000px;"/>
+- how quickly a preview could be obtained;
+- whether the preview timeout was reached;
+- how long it took the plugin window to open.
+<br><br>
 
-1. The blue-highlighted log entries correspond to the blue bars in the chart.  
-   A preview of the image is already available because Lightroom created it when the image was imported. The preview can be obtained instantly — the time taken to open the dialog is less than one second.
+<img src="images/Performance Control 4.jpg" alt="Performance Control 4" style="width: 1000px;"/>
 
-2. The red-highlighted log entries correspond to the red bars in the chart.  
-  Straightening the image causes a refresh of the plugin window. Straightening, cropping or transforming an image invalidates Lightroom's existing preview, forcing it to regenerate. With the 'Use temporary export' setting disabled, the plugin waits for the preview to become available. This takes 6.8 seconds. The plugin window does not open until 7.63 seconds have elapsed.
+1. The blue-highlighted log entries correspond to the blue bars in the chart.<br>
+   A preview of the image is already available because Lightroom created it when the image was imported. The preview can be obtained instantly, and the plugin window opens in less than one second.
 
-3. The orange-highlighted log entries correspond to the orange bars in the chart.
-It's the same image, and there is no preview available. This time, the 'Use temporary export' setting has been enabled with a timeout of 0.5 seconds. After 0.6 seconds, the plugin stops acquiring the preview and uses Export instead. The plugin window opens after 3.5 seconds, which is less than half the time.
+2. The red-highlighted log entries correspond to the red bars in the chart.<br>
+   Straightening the image causes the plugin window to refresh. Straightening, cropping, or transforming an image invalidates Lightroom's existing preview, forcing it to regenerate. With the `Use temporary export` setting disabled, the plugin waits for the preview to become available. This takes 6.8 seconds, and the plugin window does not open until 7.63 seconds have elapsed.
+
+3. The orange-highlighted log entries correspond to the orange bars in the chart.<br>
+   This is the same image, and no preview is available. This time, the `Use temporary export` setting is enabled with a timeout of 0.5 seconds. After 0.6 seconds, the plugin stops waiting for the preview and uses Export instead. The plugin window opens after 3.5 seconds — less than half the time required in the previous case.
 
 **How can you use this information to determine the optimal settings for your setup?**
 
-For a selection of representative photos, measure how long it typically takes to retrieve a preview that is already available in Lightroom. Add a small buffer to this time and use the result as the preview timeout.
+For a selection of representative photos, measure how long it typically takes Lightroom to make an already available preview accessible to the plugin. Add a small buffer to this time and use the result as the preview timeout.
 
 If you have a powerful CPU/GPU but export images to a slow hard drive rather than an SSD, experimenting with a higher timeout may improve overall performance.
 
@@ -2210,15 +2250,76 @@ If you have a powerful CPU/GPU but export images to a slow hard drive rather tha
 
 ## How to create a debug log file
 
-
-When reporting an issue with Focus Point Viewer, you may be asked to provide a log file generated with the `Debug` logging level. The [Logging section](#logging) explains the available logging levels and how to configure them.
+When reporting an issue with Focus Point Viewer, you may be asked to provide a log file generated with the logging level set to `Debug`. The [Logging section](#logging) explains the available logging levels and how to configure them.
 
 Here are the steps to generate a debug log file and send it to the developer:
 
 1. Open the plugin settings and locate the `Logging` section. Select `Debug` as the logging level:
 
-   <img src="images/Logging%20-%20Debug.jpg" alt="Logging Debug"/>
+   <img src="images/Logging - Debug.jpg" alt="Logging Debug"/>
 
 2. Run the plugin and reproduce the problem you want to have recorded in the log file.
-3. Open the plugin settings again. In the `Logging` section, click `Show file`. This brings Finder (macOS) or File Explorer (Windows) to the foreground and highlights the log file.
+3. Open the plugin settings again. In the `Logging` section, click `Show file`. This opens Finder (macOS) or File Explorer (Windows) and highlights the log file.
 4. Attach the log file to an email and send it to the developer at [focuspoints.plugin@gmail.com](mailto:focuspoints.plugin@gmail.com) 
+
+<br>
+
+# 5. Glossary
+
+This glossary explains the autofocus-related terms used throughout this manual and clarifies how Focus Points uses them.
+
+### Active AF point
+
+The autofocus point that the camera reports as having achieved focus. Focus Points displays it in the configured in-focus marker color, red by default.
+
+### AF point
+
+A position or area used by the camera's autofocus system to acquire or evaluate focus. Depending on the camera and the metadata it records, an AF point may be represented by a position alone or by a position together with its dimensions.
+
+### Back-Button Focus (BBF)
+
+A technique that separates autofocus activation from the shutter release. Instead of activating autofocus by half-pressing the shutter button, the photographer uses a separate button, usually on the back of the camera, to initiate autofocus. Pressing the shutter button later does not trigger autofocus again. Depending on the camera manufacturer, the focus information recorded in the metadata may not reflect this sequence of events. See [Back-Button Focus](Understanding-Focus-Results.md#back-button-focus-bbf) for details.
+
+### Crop Angle
+
+The rotation angle currently applied to a photo in Lightroom. It can be used together with the camera's Roll Angle to determine whether the photo has been straightened.
+
+### Face Detection
+
+A camera function that identifies faces in a scene. When the camera records the corresponding information in its metadata, Focus Points can visualize the detected faces.
+
+### Focus Area
+
+The region associated with an AF point when the camera records both its position and its dimensions. Focus Points displays this region using a marker whose size is based on the dimensions reported by the camera.
+
+### Focus-Pixel
+
+An AF point represented by pixel coordinates (x, y), without information about the dimensions of the focus area. Focus Points uses a configurable marker size to visualize such points.
+
+### Focus and Recompose
+
+A photographic technique in which the photographer first focuses on a subject and then moves the camera to change the composition before taking the picture. The camera records the position of the AF point used to acquire focus, which may no longer correspond to the subject's position in the final photograph. Recomposing can also affect actual focus accuracy. See [Focus and Recompose](Understanding-Focus-Results.md#focus-and-recompose) for details.
+
+### Inactive AF point
+
+An AF point that belongs to the camera's AF-point array but was not used to focus the image. This information is available for some DSLR cameras.
+
+### MakerNotes
+
+Camera-specific metadata recorded by the camera manufacturer. MakerNotes contain information that is often not available in standard EXIF metadata, including autofocus-related information used by Focus Points.
+
+### Marker
+
+A visual element displayed over the photo in Photo View to represent information recorded in the image metadata, such as AF points, focus areas, detected faces, or detected subjects.
+
+### Roll Angle
+
+The horizontal tilt of the camera when the photo was taken, as recorded in the image metadata. Focus Points can use this value to calculate the rotation required to straighten the photo.
+
+### Subject Detection
+
+A camera function that identifies subjects or specific parts of subjects, such as a person's face or eyes, an animal, or a vehicle. Depending on the camera and the available metadata, Focus Points can visualize the detection frames recorded by the camera.
+
+### User-selected AF point
+
+An AF point or area selected by the photographer before or during shooting. Some cameras record this selection separately from the AF point reported as having achieved focus. Focus Points can display both when the required metadata is available.
