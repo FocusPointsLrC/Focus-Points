@@ -18,12 +18,13 @@ Lightroom Classic makes only part of this information available and displays eve
 
 While Lightroom Classic now offers a basic display of autofocus points, Focus Points goes much further. It combines the photograph with a detailed visualization of the autofocus information recorded by the camera and relevant camera-specific metadata, much of which Lightroom Classic does not expose. It also supports a wider range of camera manufacturers and offers additional tools such as metadata search and automatic and interactive straightening.
 
-Whether you're trying to understand why a photograph is perfectly sharp, why it isn't, or simply how your camera behaved in a particular situation, Focus Points helps you see what the camera saw when you pressed the shutter.
+Whether you're trying to understand why a photograph is perfectly sharp, investigate why it isn't, or simply see how your camera behaved in a particular situation, Focus Points helps you see what the camera saw when you pressed the shutter.
 
 ### Use Focus Points to...
 
-- See where your camera focused.
-- Review autofocus areas, detected faces, and subjects.
+- See which AF point the camera recorded as in focus.
+- Review user-selected AF points and areas.
+- Visualize faces and subjects detected by the camera.
 - Inspect the information recorded by your camera.
 - Search image metadata.
 - Straighten images using recorded roll-angle information.
@@ -61,7 +62,7 @@ The documentation is organized by purpose.
 | 🚀&nbsp;[**Quick&nbsp;Setup&nbsp;Guide**](docs/V4-Quick-Setup-Guide.md)                  | Get started in minutes. Recommended settings, display modes, and the fastest way to configure Focus Points for your workflow.
 | ▶️ &nbsp;[**Video Tutorial**](https://youtu.be/1MucW5MCdnI) | Watch [Olivier Rocq's](https://www.olivier-rocq.com/) complete walkthrough of Focus Points, covering installation, configuration, and everyday use. Original video in French. Select your preferred language and audio track in YouTube's video settings. 
 | ❓&nbsp;[**FAQ**](docs/V4-FAQ.md)                                                         | Answers to common questions about installation, supported cameras, performance, and everyday usage.
-| ⚠️&nbsp;[**Messages&nbsp;&&nbsp;Warnings**](docs/Understanding-Focus-Results.md)           | Understand autofocus analysis results, status messages, and warnings.
+| ⚠️&nbsp;[**Understanding Focus Results**](docs/Understanding-Focus-Results.md)           | Explanations of focus-result messages, warnings, and errors.
 | 📝&nbsp;[**Release&nbsp;Notes**](https://github.com/FocusPointsLrC/Focus-Points/releases) | Latest versions, including new features, bug fixes, and compatibility changes.  
 | 💬&nbsp;[**Discussions**](https://github.com/FocusPointsLrC/Focus-Points/discussions)    | Questions, ideas and feedback from the community. 
 
@@ -77,9 +78,9 @@ The Focus Point Viewer displays the selected photograph together with autofocus 
 
 Depending on camera support, the viewer can display:
 
-- Active autofocus point
-- User-selected autofocus point or autofocus area
-- Inactive autofocus points
+- Active AF point
+- User-selected AF point or AF area
+- Inactive AF points
 - Detected faces
 - Detected subjects
 - Crop mode

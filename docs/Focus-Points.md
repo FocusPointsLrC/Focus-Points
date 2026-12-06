@@ -228,7 +228,7 @@ The table below summarizes the different types of information the plugin can dis
 |                                       macOS                                    |                                         Windows                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
 |    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point represented by a focus area with dimensions reported by the camera            |
-| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point represented by a position defined by pixel coordinates reported by the camera |
+| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point represented by the pixel coordinates reported by the camera |
 |   <img src="images/af_selected.png" alt="selected" style="width: 29px;"/>    |   <img src="images/af_selected_win.png" alt="selected" style="width: 29px;"/>   |   white    | User-selected AF point                                                                   |
 |   <img src="images/af_inactive.png" alt="inactive" style="width: 20px;"/>    |   <img src="images/af_inactive_win.png" alt="inactive" style="width: 20px;"/>   |   gray     | Inactive AF point — part of the DSLR AF point array, but not used to focus the image     |
 |       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or subject detected by the camera                                                   |
@@ -1177,7 +1177,7 @@ Supported features:
 |                                       macOS                                    |                                         Windows                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
 |    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point represented by a focus area with dimensions reported by the camera            |
-| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point represented by a position defined by pixel coordinates reported by the camera<sup>2</sup> |
+| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point represented by the pixel coordinates reported by the camera<sup>2</sup> |
 |   <img src="images/af_inactive.png" alt="inactive" style="width: 20px;"/>    |   <img src="images/af_inactive_win.png" alt="inactive" style="width: 20px;"/>   |       gray        | Focal-plane phase-detection AF point used during focusing      |
 |       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face detected by the camera                                                   |
 
@@ -1267,7 +1267,7 @@ Supported features:
 
 |                                       macOS                                    |                                         Windows                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
-| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point represented by a position defined by pixel coordinates reported by the camera<sup>2</sup> |
+| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point represented by the pixel coordinates reported by the camera<sup>2</sup> |
 |       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or subject detected by the camera                                                   |
 |       <img src="images/af_crop.png" alt="crop" style="width: 20px;"/>        |       <img src="images/af_crop_win.png" alt="crop" style="width: 20px;"/>       |   black    | Area of the image used by the camera in crop mode                                        |
 
@@ -1374,7 +1374,7 @@ Supported features:
 |                                       macOS                                    |                                         Windows                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
 |    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point represented by a focus area with dimensions reported by the camera            |
-| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point represented by a position defined by pixel coordinates reported by the camera |
+| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point represented by the pixel coordinates reported by the camera |
 |       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or subject detected by the camera                                                   |
 
 <sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
@@ -1487,7 +1487,7 @@ Custom AF Area selected<br><br>
 
 The plugin visualizes the subject-detection frames recorded by the camera. These correspond to the frames shown in the viewfinder or on the camera display at the time of capture, depending on the selected subject-detection mode:
 
-<img src="images/OM System 5.jpg" alt="User Interface (Multi-image)" style="width: 650px;"/>
+<img src="images/OM System 5.jpg" alt="OM System 5" style="width: 650px;"/>
 
 Subject and subject-detail detection frames are displayed in yellow. The focus area is displayed using the color specified in the plugin settings. Its size cannot be customized because the dimensions are determined by the camera.
 
@@ -1621,7 +1621,7 @@ Supported features:
 |                                       macOS                                    |                                         Windows                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
 |    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point represented by a focus area with dimensions reported by the camera            |
-| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point represented by a position defined by pixel coordinates reported by the camera |
+| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point represented by the pixel coordinates reported by the camera |
 |       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face detected by the camera                                                   |
 
 <sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
@@ -1660,15 +1660,15 @@ Supported features:
 
 |                                       macOS                                    |                                         Windows                                     |   Color<sup>1</sup>    | Meaning                                                                                  |
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
-| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point represented by a position defined by pixel coordinates reported by the camera |
+| <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point represented by the pixel coordinates reported by the camera |
 |       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or subject detected by the camera                                                   |
 
 <sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
 
-Although the plugin can display AF metadata for many Leica cameras dating back to the beginning of the century, only a few cameras are supported for focus point display:
+Although the plugin can display AF metadata for many Leica cameras dating back to the beginning of the century, focus-point display is supported only for selected models in two groups:
 
-- Latest SL and Q series, with new firmware (Leica metadata)
-- Older C, C-Lux, V-Lux, D-Lux series (Panasonic metadata)
+- Recent SL and Q models with the required firmware versions (Leica metadata)
+- Older C, C-Lux, V-Lux, and D-Lux models (Panasonic metadata)
 
 The information available depends on the camera model.
 
@@ -1693,39 +1693,55 @@ The information available depends on the camera model.
 
 **Legend:**
 
-✓ Supported<br>
-— Not supported<br>
+**Legend:**
 
-1. Starting with firmware version 4.1
-2. Starting with firmware version 4.2
-3. Starting with firmware version 4.2 
-4. Identical to Panasonic counterpart or based on a shared platform.
+✓ Supported  
+— Not supported
+
+1. Starting with firmware version 4.1.
+2. Starting with firmware version 4.2.
+3. Starting with firmware version 4.2.
+4. Identical to, or based on a shared platform with, a Panasonic counterpart.
 
 **Focus Mode:** AF-S, AF-C, MF, etc.
 **AF Mode:** Spot, Field, Zone, Tracking, Face Detection, etc.
 
 ### Examples
 
+<a href="images/Leica 4.jpg" target="_blank">
+  <img src="images/Leica 4.jpg" alt="Leica 4" style="width: 1000px;"/>
+</a>
+
+**Q3 43 MONO.** Displaying all available information.
+<br><br>
+
 <a href="images/Leica 1.jpg" target="_blank">
   <img src="images/Leica 1.jpg" alt="Leica 1" style="width: 1000px;"/>
 </a>
 
-**Q3.** Displaying all available information
+**Q3.** This photo was taken with `AF Detection` set to `Animal`. The cat's eye is in focus.
+<br><br>
+
+<a href="images/Leica 5.jpg" target="_blank">
+  <img src="images/Leica 5.jpg" alt="Leica 5" style="width: 1000px;"/>
+</a>
+
+**Q3 MONO.** This photo was taken with `AF Mode` set to `Eye/Face/Body Detection`. The active AF point recorded by the camera is close to the eye.
 <br><br>
 
 <a href="images/Leica 2.jpg" target="_blank">
   <img src="images/Leica 2.jpg" alt="Leica 2" style="width: 1000px;"/>
 </a>
 
-**SL2-S.** Displaying basic information (no focus points, Focus Mode, AF Mode)
+**SL2-S.** Basic focus information only: Focus Mode and AF Mode. No focus-point data is available.
 <br><br>
 
 <a href="images/Leica 3.jpg" target="_blank">
   <img src="images/Leica 3.jpg" alt="Leica 3" style="width: 600px;"/>
 </a>
 
-**D-Lux 8.** The Leica D-Lux 8 shares a platform with the Lumix LX series, and therefore has a similar focus point display to Panasonic cameras. 
-<br>
+**D-Lux 8.** The Leica D-Lux 8 shares a platform with the Panasonic Lumix LX series and therefore provides a similar focus-point display.
+<br><br>
 
 
 ## 3.9 Hasselblad

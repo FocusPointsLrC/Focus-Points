@@ -58,7 +58,7 @@ This FAQ answers common questions about Focus Point Viewer, explains certain beh
 ### Straighten Images
 
 * [Is my Camera supported?](#why-is-the-straighten-button-grayed-out-for-all-my-photos)
-* [Why is the image not straight after using the `Straighten` tool?](#why-does-straighen-produce-non-optimal-results-for-some-images)
+* [Why is the image not straight after using the `Straighten` tool?](#why-does-straighten-produce-non-optimal-results-for-some-images)
 
 
 ### User Interface
@@ -107,7 +107,7 @@ _Focus Point Viewer can be used with LR5.7 (except tagging and straightening) an
 
 #### The plugin doesn't seem to work. Is my camera not supported?
 
-There are various reasons why the plugin might not seem to work with your photos. A good place to start is to check the [compatibility list](Compatibility.md). The plugin supports all camera models released by Canon, Nikon, Sony, Fujifilm, Olympus/OM, Panasonic and Pentax within the last 10 years, as well as significantly older models.
+There are various reasons why the plugin might not seem to work with your photos. A good place to start is to check the [compatibility list](Compatibility.md). The plugin supports camera models released by Canon, Nikon, Sony, Fujifilm, Olympus/OM, Panasonic, and Pentax within the last 10 years, as well as many older models.
 
 The autofocus display requires certain metadata to be available as part of the image file. If the camera does not record this metadata, the plugin will not be able to display a focus point. [↗](Focus-Points.md#principle-of-operation)
 
@@ -127,7 +127,7 @@ _If your camera manufacturer is supported and your camera is less than 10 years 
 
 #### I have never worked with Lightroom plugins. What do I need to install Focus Point Viewer?
 
-The installation of Focus Point Viewer follows the same procedure as most third party plugins. The User Manual covers a [compact description](Focus-Points.md#quick-installation) for users that are familiar with that procedure, as well as [detailed description](Focus-Points.md#detailed-instructions) for users that have no practical experience with installing plugins.
+Installing Focus Point Viewer follows the same procedure as installing most third-party plugins. The User Manual covers a [compact description](Focus-Points.md#quick-installation) for users that are familiar with that procedure, as well as [detailed description](Focus-Points.md#detailed-instructions) for users that have no practical experience with installing plugins.
 
 _Although plugin installation may seem complicated at first, it's not difficult if you follow the instructions._  
 
@@ -137,7 +137,7 @@ _Although plugin installation may seem complicated at first, it's not difficult 
 
 Security software such as Windows Defender or VirusTotal may flag an alert that the plugin contains potentially dangerous files. All known incidents relating to these alerts involve the precompiled AutoHotkey script executables intended to run the plugin via a keyboard shortcut, without the need to install the AutoHotkey utility. It is a widely known issue that the Ahk2Exe compiler can trigger virus protection alarms, and this has been brought to the attention of the developers. [↗](https://github.com/AutoHotkey/Ahk2Exe/issues/119)
 
-In the past, MalwareBytes also blocked the plugin site on GitHub for the same reason. This block has been removed by MalwareBytes upon request. [↗ ](https://forums.malwarebytes.com/topic/334869-focus-points-plugin-for-lightroom-classic-website-blocked-after-new-release/)
+In the past, Malwarebytes also blocked the plugin site on GitHub for the same reason. This block has been removed by Malwarebytes upon request. [↗ ](https://forums.malwarebytes.com/topic/334869-focus-points-plugin-for-lightroom-classic-website-blocked-after-new-release/)
 
 If you're still suspicious and want to be absolutely sure, delete the `.exe` files from the directory `focuspoints.lrplugin\ahk` and use AutoHotkey instead to run the `.ahk` script files, if you want to use a keyboard shortcut to run the plugin. [↗](Focus-Points.md#create-your-own-custom-keyboard-shortcuts) 
 
@@ -151,11 +151,11 @@ _The plugin package is safe and does not contain any infected or dangerous files
 
 #### Is there anything I need to do after installation, or can I start using it right away?
 
-V3.4 works well with its default settings. There are only a few options you may want to adjust before using the plugin. [↗](V4-Quick-Setup-Guide.md#v3x-quick-setup-guide)
+V3.5 works well with its default settings. There are only a few options you may want to adjust before using the plugin. [↗](V4-Quick-Setup-Guide.md#v3x-quick-setup-guide)
 
-V4 introduces the Second Screen and Display modes. To use these features effectively, you must adapt their settings to your intended workflow. [↗](V4-Quick-Setup-Guide.md#v4-quick-setup-guide)
+V4 introduces Second Screen mode and additional display modes. To use these features effectively, you should adapt the settings to your intended workflow. [↗](V4-Quick-Setup-Guide.md#v4-quick-setup-guide)
 
-_If you're feeling impatient, you can skip the V3.4 documentation and get started right away. For V4, it is recommended that you at least skim the Quick Start Guide._ 
+_If you're feeling impatient, you can skip the V3.5 documentation and get started right away. For V4, it is recommended that you at least skim the Quick Setup Guide._ 
 
 <br>
 
@@ -171,7 +171,7 @@ DNG files created or converted from RAW can still contain relevant metadata. How
 
 For instance, DNG converted from Fuji RAF is missing essential information. [↗](#why-doesnt-the-focus-point-viewer-display-focus-points-for-fuji-dng-files)
 
-_The plugin is compatible with all JPG and RAW files straight out of camera. It is also likely to work with DNG files but this depends on the camera model and the application._
+_The plugin is compatible with JPG and RAW files straight out of the camera. It is also likely to work with DNG files but this depends on the camera model and the application._
 
 <br>
 
@@ -183,7 +183,7 @@ _The plugin is compatible with all JPG and RAW files straight out of camera. It 
 
 Yes. There are different ways to do this on Windows and macOS. [↗](Focus-Points.md#how-to-use-a-keyboard-shortcut-to-run-the-plugin)
 
-_You can setup custom keyboard shortcuts to run Focus Point Viewer, Metadata Viewer and Straighten Images on both Windows and macOS._ 
+_You can set up custom keyboard shortcuts to run Focus Point Viewer, Metadata Viewer and Straighten Images on both Windows and macOS._ 
 
 <br>
 
@@ -232,7 +232,7 @@ _Support for macOS is planned for a future V4 pre-release._
 This was caused by an issue in the Lightroom SDK prior to LrC 15.5 (August 2026). [↗](V4-New-Features.md#1-focus-point-viewer-does-not-remember-its-position-on-a-secondary-monitor-on-macos).
 
 If you are still experiencing this problem, please update Lightroom Classic to version 15.5.<br>
-An update of Focus Points Viewer (V4 PRE 4) has been released in parallel to LrC 15.5 to unlock the `Follow Lightroom` mode on macOS.
+An update of Focus Point Viewer (V4 PRE 4) has been released in parallel to LrC 15.5 to unlock the `Follow Lightroom` mode on macOS.
 
 _With LrC 15.5 (August 2026) and the V4 PRE 4 plugin version, Focus Point Viewer can be used on a secondary display on macOS._   
 
@@ -293,7 +293,7 @@ _The plugin can decide to use 'Export Image' based on the situation, if this dis
 
 Observed on Windows only.
 
-When using the left and right arrow keys to navigate in filmstrip view while the Focus Point Viewer is open in 'Follow' mode, the arrow keys may stop working after some time. 
+When using the left and right arrow keys to navigate in filmstrip view while the Focus Point Viewer is open in `Follow Lightroom` mode, the arrow keys may stop working after some time. 
 
 The Ctrl+Left Arrow and Ctrl+Right Arrow keys continue to work and perform the same function.
 
@@ -306,7 +306,7 @@ _Switching to another application and then back to Lightroom restores normal beh
 _This is normal macOS behavior when any application is active and you click in the grid._   
 <br>
 
-#### Why do empty margins appear on the right or bottom of the Focus Point Viewer window when I change its size in 'Second Screen' mode?  
+#### Why do empty margins appear on the right or bottom of the Focus Point Viewer window when I change its size in `Second Screen` mode?  
 
 Focus Point Viewer keeps a fixed layout so it does not resize when switching between landscape and portrait photos on a secondary screen. Choosing a smaller size for the plugin window can result in empty margins. Simply resize the window once to remove them. [↗](V4-New-Features.md#13-configuration)  
 
@@ -328,16 +328,16 @@ _`Straighten` is only supported on cameras that record `Roll Angle` metadata._
 
 <br>
 
-#### Why does `Straighen` produce non-optimal results for some images?
+#### Why does `Straighten` produce non-optimal results for some images?
 
-The quality of the result of aplying `Straighten` essentially depends on two factors:
+The quality of the result of applying `Straighten` essentially depends on two factors:
 
 - Precision of roll angle measurement by the camera
 - Accuracy of the camera's level gauge adjustment
 
-If either of these two factors is limited, the recorded camera roll angle will not accurately represent the camera's tilt when the photo was taken. Consequently, the outcome of the 'Straighten' function will also be inaccurate. [↗](Compatibility.md#cameras-that-support-straighten-images).
+If either of these two factors is limited, the recorded camera roll angle will not accurately represent the camera's tilt when the photo was taken. Consequently, the outcome of the `Straighten` function will also be inaccurate. [↗](Compatibility.md#cameras-that-support-straighten-images).
 
-_The accuracy of the 'Straighten' function relies on the accuracy of the 'Roll Angle' metadata._
+_The accuracy of the `Straighten` function relies on the accuracy of the `RollAngle` metadata._
 
 <br>
 
@@ -379,7 +379,7 @@ _Focus Point Viewer does not support a native zoom feature, but you achieve a si
 
 #### Is there anything I can do to reduce how long it takes to open the plugin window?
 
-In general, the time taken to open Focus Point Viewer generally depends on the following factors:
+In general, the time it takes to open Focus Point Viewer depends on the following factors:
 - The hardware used (CPU/GPU and disk speed).
 - Lightroom performance.
 - The size of the image.
@@ -388,12 +388,12 @@ In general, the time taken to open Focus Point Viewer generally depends on the f
 For a given setup, the display mode used by Focus Point Viewer can make a difference.<br>
 
 **V3.x:**<br>
-On macOS, Focus Point Viewer uses `Direct View` which is the fastet way to display an image.<br> 
+On macOS, Focus Point Viewer uses `Direct View` which is the fastest way to display an image.<br> 
 On Windows, `Preview Image` is used since `Direct View` is limited by the Lightroom SDK. `Preview Image` requires a preview of the photo, which can have a significant impact. See [How to reduce long wait times when opening the plugin window on Windows](Focus-Points.md#how-to-reduce-long-wait-times-when-opening-the-plugin-window-on-windows) for a detailed explanation what you can do to improve speed. 
 
 **V4:**<br>
 V4 provides extended support for Display Modes. [↗](V4-New-Features.md#2-display-modes)  
-On macOS, Focus Point Viewer uses `Direct View` which is the fastet way to display an image.<br>
+On macOS, Focus Point Viewer uses `Direct View` which is the fastest way to display an image.<br>
 On Windows, you can now also select the 'Direct View' option, but the presentation [↗](V4-New-Features.md#21-changing-the-active-display-mode-on-the-fly) in this mode is limited. [↗](V4-New-Features.md#5-direct-view-corner-icons-do-not-seamlessly-blend-with-the-photo-when-used-on-windows)      
 If visual appearance is more important than speed in your workflow, the right choice for you is `Preview Image`.  See [How to reduce long wait times when opening the plugin window on Windows](Focus-Points.md#how-to-reduce-long-wait-times-when-opening-the-plugin-window-on-windows) for a detailed explanation what you can do to improve speed.
 
@@ -403,7 +403,7 @@ _If you're not using an outdated setup, the plugin can open a photo in between 0
 
 #### Does the display mode affect how long it takes to open the plugin window?
 
-Yes, it does. The various display modes offered in V4 differ in terms of both the appearance of the markings and performance.. `Direct View` renders the displayed image entirely in memory and therefore provides the fastest display. [↗](V4-New-Features.md#2-display-modes)
+Yes, it does. The various display modes offered in V4 differ in terms of both the appearance of the markings and performance. `Direct View` renders the displayed image entirely in memory and therefore provides the fastest display. [↗](V4-New-Features.md#2-display-modes)
 
 _`Direct View` is the fastest display mode and is therefore the recommended choice for workflows where speed is important._
 
@@ -436,7 +436,5 @@ _Creating a DNG file from a RAF file involves generating new preview images, whi
 <br>
 
 #### How can I create a debug log file to help the developer analyze an issue?
-
-This is much easier than it sounds! See the 'How to create a debug log file' section of the  for a simple three-step guide on how to create and email a debug log file to the developer.
 
 This is much easier than it sounds! For a simple three-step guide on how to create and email a debug log file to the developer, see the 'How to create a debug log file' section of the User Manual [↗](Focus-Points.md#how-to-create-a-debug-log-file).
