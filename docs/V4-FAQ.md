@@ -205,7 +205,9 @@ _Focus Point Viewer features can be controlled entirely using the keyboard._
 
 `Direct View` on Windows produces corner markings with rectangular artifacts around the overlay images:
 
-<img src="images/Display%20Modes.jpg" alt="Direct View on Windows" style="width:600px;"/><br>
+<a href="images/Display Modes.jpg" target="_blank">
+  <img src="images/Display Modes.jpg" alt="Direct View on Windows" style="width: 800px;"/>
+</a>
 
 This is due to inconsistent behavior of the underlying Lightroom SDK function when using transparent PNG overlays in overlapping layouts on Windows vs macOS. 
 

@@ -39,7 +39,9 @@ Depending on how a particular camera records its metadata, the "Focus achieved" 
 
 If the photo was taken using the **Focus and Recompose** technique, the displayed focus point does NOT correspond to the location where the camera actually focused. In this case, the focus point display is misleading. See [Focus and Recompose](#focus-and-recompose) for further explanation.
 
-<img src="images/Understanding 1.jpg" alt="Understanding 1" style="width: 1000px;"/>
+<a href="images/Understanding 1.jpg" target="_blank">
+  <img src="images/Understanding 1.jpg" alt="Understanding 1" style="width: 1000px;"/>
+</a>
 <br><br>
 
 ### "Focus points outside cropped image area"
@@ -50,11 +52,15 @@ One or more active focus points are partially or completely outside the visible 
 
 **Example:** Cropped image (focus point outside visible crop):
 
-<img src="images/Understanding 2a.jpg" alt="Understanding 2a" style="width: 700px;"/>
+<a href="images/Understanding 2a.jpg" target="_blank">
+  <img src="images/Understanding 2a.jpg" alt="Understanding 2a" style="width: 700px;"/>
+</a>
 
 Original image with focus point:
 
-<img src="images/Understanding 2b.jpg" alt="Understanding 2b" style="width: 1000px;"/>
+<a href="images/Understanding 2b.jpg" target="_blank">
+  <img src="images/Understanding 2b.jpg" alt="Understanding 2b" style="width: 1000px;"/>
+</a>
 <br><br>
 
 <span id="focus-points-may-be-misaligned-due-to-transform-settings"></span>
@@ -64,11 +70,15 @@ The focus point information recorded by the camera refers to the original image.
 
 **Example:** Original photo. The autofocus point and bird head detection frame are positioned on the bird's head:
 
-<img src="images/Understanding 3a.jpg" alt="Understanding 3a" style="width: 1000px;"/>
+<a href="images/Understanding 3a.jpg" target="_blank">
+  <img src="images/Understanding 3a.jpg" alt="Understanding 3a" style="width: 1000px;"/>
+</a>
 
 The photo has been processed with Transform, Upright 'Auto'. Transform operations change the geometry of the image content, so the focus point and subject-detection frames may no longer be properly aligned with the subject features (such as the bird's body and head) that triggered autofocus:
 
-<img src="images/Understanding 3b.jpg" alt="Understanding 3b" style="width: 1000px;"/>
+<a href="images/Understanding 3b.jpg" target="_blank">
+  <img src="images/Understanding 3b.jpg" alt="Understanding 3b" style="width: 1000px;"/>
+</a>
 
 The actual error depends on the type and degree of transformation. A small Transform adjustment might produce only a very small displacement, while a strong perspective correction can produce a substantial one.
 
@@ -84,7 +94,9 @@ The reason why no AF point was recorded as in focus depends on the camera model 
 
 **Example:** A face has been detected but the `AF Search` tag in `Focus Information` shows `Not Ready`:
 
-<img src="images/Understanding 4.jpg" alt="Understanding 4" style="width: 1000px;"/>
+<a href="images/Understanding 4.jpg" target="_blank">
+  <img src="images/Understanding 4.jpg" alt="Understanding 4" style="width: 1000px;"/>
+</a>
 <br><br>
 
 <span id="focus-points-selected-but-focus-not-achieved"></span>
@@ -96,7 +108,9 @@ One possible explanation is that the AF system had not completed its task when t
 
 Another typical reason is that the photo was taken using **Back-Button Focus**. Some cameras (e.g., Canon and OM System) record the focus point used when the photographer presses the AF button as the "selected focus point". Releasing the shutter button does not necessarily record any additional focus information. If the camera has been moved between focusing and releasing the shutter button, the displayed selected focus point may no longer correspond to the actual location where autofocus was performed.
 
-<img src="images/Understanding 5.jpg" alt="Understanding 5" style="width: 1000px;"/>
+<a href="images/Understanding 5.jpg" target="_blank">
+  <img src="images/Understanding 5.jpg" alt="Understanding 5" style="width: 1000px;"/>
+</a>
 <br><br>
 
 ### "No focus points recorded"
@@ -105,7 +119,9 @@ The camera did not record any information about selected AF points or AF points 
 
 This is a more general case of the situations [Subject detected, but no AF point recorded as in focus](#subject-detected-but-focus-not-achieved) and [Focus points selected, but none recorded as in focus](#focus-points-selected-but-focus-not-achieved). Not all cameras record information about detected subjects or the AF points selected when taking a shot.
 
-<img src="images/Understanding 6.jpg" alt="Understanding 6" style="width: 1000px;"/>
+<a href="images/Understanding 6.jpg" target="_blank">
+  <img src="images/Understanding 6.jpg" alt="Understanding 6" style="width: 1000px;"/>
+</a>
 <br><br>
 
 ### "Focus point recorded in manual focus mode"
@@ -131,14 +147,18 @@ These functions can help the photographer achieve focus at the selected location
 
 <sup>3</sup> **Focus Indicator:** The Hasselblad Focus Indicator appears in the EVF or on the camera display. It indicates whether the subject is in focus and, if not, which direction to turn the focus ring. Depending on the camera model, it may also provide visual or haptic confirmation when focus is achieved.
 
-<img src="images/Understanding 7.jpg" alt="Understanding 7" style="width: 1000px;"/>
+<a href="images/Understanding 7.jpg" target="_blank">
+  <img src="images/Understanding 7.jpg" alt="Understanding 7" style="width: 1000px;"/>
+</a>
 <br><br>
 
 ### "Manual focus, no AF points recorded"
 
 This is a special but very common case of "No focus points recorded". The photo was taken in manual focus (MF) mode, and no autofocus (AF) information is available in the metadata.
 
-<img src="images/Understanding 8.jpg" alt="Understanding 8" style="width: 1000px;"/>
+<a href="images/Understanding 8.jpg" target="_blank">
+  <img src="images/Understanding 8.jpg" alt="Understanding 8" style="width: 1000px;"/>
+</a>
 <br><br>
 
 ### "Focus info missing from file"
@@ -154,7 +174,9 @@ For more details and concrete examples, see [Scope and Limitations](Focus-Points
 
 For example, this image was imported into Lightroom as a RAW file and then edited in Photoshop. The re-imported TIFF file is missing the MakerNotes and focus information, so the plugin does not have the data it needs to work.
 
-<img src="images/Understanding 9.jpg" alt="Understanding 9" style="width: 700px;"/>
+<a href="images/Understanding 9.jpg" target="_blank">
+  <img src="images/Understanding 9.jpg" alt="Understanding 9" style="width: 700px;"/>
+</a>
 <br><br>
 
 ### "Camera model not supported"
@@ -167,7 +189,9 @@ Please refer to the [list of supported camera brands and models](Compatibility.m
 
 **Example:** Photo taken with the original Canon 1D from 2001:
 
-<img src="images/Understanding 10.jpg" alt="Understanding 10" style="width: 700px;"/>
+<a href="images/Understanding 10.jpg" target="_blank">
+  <img src="images/Understanding 10.jpg" alt="Understanding 10" style="width: 700px;"/>
+</a>
 <br><br>
 
 ### "Camera maker not supported"
@@ -178,7 +202,9 @@ Adding at least basic support for a camera manufacturer is often relatively stra
 
 Please refer to the [list of supported camera brands and models](Compatibility.md#cameras-that-support-display-of-autofocus-points).
 
-<img src="images/Understanding 11.jpg" alt="Understanding 11" style="width: 700px;"/>
+<a href="images/Understanding 11.jpg" target="_blank">
+  <img src="images/Understanding 11.jpg" alt="Understanding 11" style="width: 700px;"/>
+</a>
 <br><br>
 
 ### "No camera-specific metadata found"
@@ -187,7 +213,9 @@ The available metadata does not identify the camera make or model. This typicall
 
 **Example:** The plugin cannot process this photo and can only display it:
 
-<img src="images/Understanding 12.jpg" alt="Understanding 12" style="width: 1000px;"/>
+<a href="images/Understanding 12.jpg" target="_blank">
+  <img src="images/Understanding 12.jpg" alt="Understanding 12" style="width: 1000px;"/>
+</a>
 <br><br>
 
 ### "Severe error encountered"
@@ -213,7 +241,9 @@ Consequently, the displayed focus point may not correspond to the location where
 
 **Example:**
 
-<img src="images/Understanding 13.jpg" alt="Understanding 13" style="width: 1000px;"/>
+<a href="images/Understanding 13.jpg" target="_blank">
+  <img src="images/Understanding 13.jpg" alt="Understanding 13" style="width: 1000px;"/>
+</a>
 <br><br>
 
 ### Focus and Recompose
@@ -228,7 +258,9 @@ The camera records the position of the autofocus point used to acquire focus. Ho
 
 **Example:**
 
-<img src="images/Understanding 14.jpg" alt="Understanding 14" style="width: 1000px;"/>
+<a href="images/Understanding 14.jpg" target="_blank">
+  <img src="images/Understanding 14.jpg" alt="Understanding 14" style="width: 1000px;"/>
+</a>
 <br><br>
 
 ## Appendix 
