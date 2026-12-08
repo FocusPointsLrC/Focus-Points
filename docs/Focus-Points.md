@@ -13,7 +13,7 @@
 *  [Straighten Images](#24-straighten-images)
    - [Operation](#operation), [Customization](#customization), [Keyboard Shortcut](#keyboard-shortcut), [General Remarks](#general-remarks) 
 *  [Configuration and Settings](#25-configuration-and-settings)
-   - [Screen Scaling](#screen-scaling), [User Interface](#user-interface-settings), [Marker Appearance](#marker-appearance), [Logging](#logging), [Straightening Options](#straightening-options), [Update Check](#update-check)
+   - [Display](#251-display), [Second Screen](#252-second-screen), [Marker Appearance](#253-marker-appearance), [User Interface](#254-user-interface), [Straightening](#255-straightening), [Logging](#256-logging), [Updates](#257-updates)
 
 ### [Display of Focus Points](#3-display-of-focus-points)
 
@@ -234,7 +234,7 @@ The table below summarizes the different types of information the plugin can dis
 |       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or subject detected by the camera                                                   |
 |       <img src="images/af_crop.png" alt="crop" style="width: 20px;"/>        |       <img src="images/af_crop_win.png" alt="crop" style="width: 20px;"/>       |   black    | Area of the image used by the camera in crop mode                                        |
 
-<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
+<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#253-marker-appearance).<br>
 
 \* *Technical note:* Windows and macOS use different methods to render overlays, which is why the display of focus points and other elements differs between the two platforms. On macOS, markers for focus points, face and subject detection, and crop areas are displayed using corner markers. On Windows, all markers are displayed as solid frames.
 
@@ -311,7 +311,7 @@ You can also open the explanation for the current photo directly from the plugin
 
 If warnings or errors occur while processing the autofocus metadata, a status message is displayed at the bottom of the Info View. Click the `Check log` button to open the log file for more details. The log contains information about the metadata processing, including which tags were found or missing.
 
-See [Logging](#logging) for information on how to configure logging.
+See [Logging](#256-logging) for information on how to configure logging.
 
 For the example above, where the Focus Result Message is "Focus info missing from file," the log file contains the following entries:
 
@@ -630,7 +630,7 @@ The following options let you control how Straighten Images handles existing cro
 
 <img src="images/Straighten Images 6.jpg" alt="Straighten Images 6"/>
 
-For a detailed explanation of these settings, see [Straightening Options](#straightening-options)
+For a detailed explanation of these settings, see [Straightening](#255-straightening)
 
 
 ### Keyboard Shortcut
@@ -662,228 +662,355 @@ Using Focus Point Viewer's Straighten Images function:
   <img src="images/Straighten Control 6.jpg" alt="Straighten Control 6" style="width: 1000px;"/>
 </a>
 
+
 ## 2.5 Configuration and Settings
 
 To open the plugin's settings, select Focus Point Viewer from the list of installed plugins in Lightroom's Plug-in Manager:
 
 `File → Plug-in Manager`
 
-The settings page is organized into sections. If you are unsure what a particular setting does, click the [?] symbol next to it to open the corresponding explanation in this manual. A [?] symbol near the border of the settings window refers to a group of settings; otherwise, it refers to an individual setting.
+The settings page is organized into several sections. The available settings depend on the plugin version and operating system. Settings that are only available in V4 or on Windows are identified accordingly.
 
-<img src="images/Plugin Options.jpg" alt="Plugin Options"/>
+If you are unsure what a particular setting does, click the `[?]` symbol next to it to open the corresponding explanation in this manual. A `[?]` symbol near the border of the settings window refers to a group of settings; otherwise, it refers to an individual setting.
 
+| Section | Purpose | Availability |
+|---|---|---|
+| [Display](#251-display) | Window size, display scaling and display modes | V3 / V4; some settings Windows only |
+| [Second Screen](#252-second-screen) | Enable Second Screen mode and configure its behavior and layout | V4 only |
+| [Marker Appearance](#253-marker-appearance) | Customize the size, color and visibility of focus point and detection markers | V3 / V4 |
+| [User Interface](#254-user-interface) | Configure keyboard shortcuts, tagging controls and text display | V3 / V4 |
+| [Straightening](#255-straightening) | Configure how images are straightened and how existing adjustments are handled | V3 / V4 |
+| [Logging](#256-logging) | Configure diagnostic logging and access the plugin log | V3 / V4 |
+| [Updates](#257-updates) | Enable or disable automatic update checks | V3 / V4 |
 
-### Screen Scaling
+<br>
 
- **_Display scale factor_**. Windows only. Default setting: `Auto`
+### 2.5.1 Display
+
+This section contains settings that control the size and appearance of the Focus Point Viewer window.
+
+<img src="images/Settings - Display.jpg" alt="Settings - Display"/>
+<br><br>
+
+<span id="screen-scaling"></span>
+**_Display scale factor_**. Windows only. Default setting: `Auto`
 
 Windows' display scaling settings affect the size of the plugin window. The plugin therefore needs to take the system's display scale factor into account when calculating the dimensions of its dialogs, ensuring that they fit on the screen.
 
 With `Auto`, the plugin automatically detects the system's scale factor and adjusts its window dimensions accordingly.
 
-Alternatively, you can select a fixed scale factor (100%, 125%, 150%, etc.) matching the value configured in Windows under `Settings → System → Display → Scale`. This avoids querying the Windows registry through the external `REG.EXE` command each time the plugin is opened.
+**Tip:** Alternatively, you can select a fixed scale factor (100%, 125%, 150%, etc.) matching the value configured in Windows under `Settings → System → Display → Scale`. This avoids querying the Windows registry through the external `REG.EXE` command each time the plugin is opened.
+<br><br>
 
+**_Window size reference_**. V4 only. Default setting: `Automatic`
 
-### User Interface Settings
+This setting determines which display is used as the reference when calculating the dimensions of the plugin window.
 
-This section contains settings that let you customize the appearance and functionality of the plugin's user interface.
+The setting has at least two options:
+
+1. **Automatic (Lightroom Display):** The display on which the Lightroom application is running.
+2. **Main Display:** The system's main display.
+3. An additional entry is provided for each additional display connected to the computer.
+
+<img src="images/Settings - Window Size Reference.jpg" alt="Settings - Window Size Reference.jpg"/>
+
+Please note that selecting a display here does **not** determine where the plugin window will open. It only determines which display's dimensions are used to calculate the window size.
+<br><br>
+
+**_Plugin window size_**. Default setting: `L`
 
 <span id="size-of-plugin-window"></span>
-**_Size of plugin window_**. Default setting: `L`<br>
-This setting lets you choose the size of the plugin window:
+This setting lets you choose the size of the plugin window.
 
-<img src="images/Settings - Window Size.jpg" alt="Settings - Window Size"/>
+In V3, you select one of eleven predefined sizes, ranging from `XS` (40%) to `4XL` (90%).
 
-There are eleven sizes to choose from, starting with `XS` (40%) and going up to `4XL` (90%). The percentage determines the size of the displayed photo relative to the dimensions of the Lightroom application window.
+<img src="images/Settings - Plugin Window Size.jpg" alt="Settings - Plugin Window Size.jpg"/>
+
+In V4, the window size is adjusted using a slider, providing the same range of sizes.
+
+The percentage determines the size of the displayed photo relative to the dimensions of the Lightroom application window (V3) or the selected window size reference (V4).
 
 You can also change the window size while the plugin is open by using the `<` and `>` keyboard shortcuts.
 
 In the Metadata Viewer, this setting determines the height of the dialog. Its width is determined by the header line, which contains the two filter fields and the hint text.
+<br><br>
 
+**_Display mode_**. V4 only, Windows only. Default setting: `Preview Image`
+
+This setting determines how the photo displayed in Focus Point Viewer is obtained and rendered.
+
+V4 supports three display modes:
+
+- `Preview Image (Fast)`: Retrieves a preview from Lightroom's preview cache and adds the marker overlays. This mode is usually **fast** when a suitable Lightroom preview is available.
+- `Export Image (Reliable)`: Uses Lightroom's Export functionality to create a JPEG image. This mode provides **reliable** results, regardless of preview availability, but may take longer.
+- `Direct View (Live)`: Displays the photo directly through Lightroom's internal Develop rendering engine. It provides the **fastest** startup and reflects **live** updates as you make adjustments to the photo in Lightroom. Focus point and detection markers are displayed using corner markers.
+Each mode has different advantages and limitations regarding performance, image quality and marker appearance.
+
+On macOS, `Direct View` is currently the only available display mode. `Preview Image` and `Export Image` are not yet supported.
+
+For a detailed comparison, including the platform-specific limitations and recommendations, see [Display Modes](V4-New-Features.md#2-display-modes) in *What's New*.
+<br><br>
+
+**_Preview Image_**. Windows only.
+
+<span id="performance-control"></span>
+These two settings control how the plugin handles the generation of preview images. They are available in V3 and V4 when running on Windows.
+
+<img src="images/Settings - Preview Image.jpg" alt="Settings - Preview Image"/>
+
+
+The time required to generate the image displayed in Focus Point Viewer can significantly affect how long it takes for the plugin window to open. In particular, Lightroom may need to generate a preview before the plugin can display it. If the window takes considerably longer than one to two seconds to open, it is usually quicker to stop waiting for the preview and generate the image using Lightroom's Export functionality instead.
+<br><br>
+**_Use Export Image if a preview is not available within x seconds_**. Default setting: `On`, `0.5` seconds
+
+When enabled, the plugin waits for the specified time for Lightroom to provide a preview. If no preview becomes available within that period, the plugin uses `Export Image` instead.
+
+This prevents long waiting times when Lightroom needs to generate a preview from the original image.
+
+**_Show a progress notification after x seconds_**. Default setting: `On`, `0.5` seconds
+
+When enabled, the plugin displays a progress notification if image generation takes longer than the specified time.
+
+For a detailed explanation of preview generation and its impact on startup time, see [How to reduce long wait times when opening the plugin window on Windows](#how-to-reduce-long-wait-times-when-opening-the-plugin-window-on-windows).
+<br><br>
+
+### 2.5.2 Second Screen
+
+V4 only.
+
+Second Screen mode allows you to keep Focus Point Viewer open while continuing to work in Lightroom. The plugin opens in an independent window, and the displayed photo can automatically follow the current Lightroom selection.
+
+<img src="images/Settings - Second Screen.jpg" alt="Settings - Second Screen"/>
+
+**_Second Screen mode_**. Default setting: `On`
+
+Set this option to `On` to enable Second Screen mode.
+
+When set to `Off`, Focus Point Viewer uses the traditional modal dialog behavior of V3. Lightroom cannot be accessed while the plugin is open.
+
+**_Behavior_**. Options: `Interactive`, `Follow Lightroom`
+
+When Second Screen mode is enabled, you can choose between two behaviors:
+
+- `Follow Lightroom`: Focus Point Viewer follows the photo selected in Lightroom. This is particularly useful in a multi-screen setup, where you can work in Lightroom on one screen while viewing the corresponding photo in Focus Point Viewer on another.
+- `Interactive`: Focus Point Viewer is the primary window for interaction. Keyboard shortcuts operate on the displayed photo, while Lightroom remains accessible for tasks such as selecting photos or changing plugin settings.
+
+**_Aspect ratio for Photo View_**. Default setting: `3 x 2`
+
+This setting determines the fixed aspect ratio reserved for displaying photos in Second Screen mode.
+
+The window maintains a consistent layout when switching between landscape and portrait photos. Images are centered within the reserved display area, while the information panel remains aligned on the right.
+
+For a more detailed explanation of the two behaviors, their practical applications and known limitations, see [Second Screen Mode](V4-New-Features.md#1-second-screen-mode) in *What's New*.
+<br><br>
+
+### 2.5.3 Marker Appearance
+
+<span id="viewing-options"></span>
+This section contains settings that let you customize the appearance of the focus points, face-detection, and subject-detection markers.
+
+<img src="images/Settings - Marker Appearance.jpg" alt="Settings - Marker Appearance"/>
+
+**_Size of active AF-point markers (focus-pixels)_**. Default setting: `Medium`
+
+Depending on the camera maker and model, active AF points may be reported with dimensions (width and height) or as a focus-pixel, which provides only a position (x, y).
+
+For focus points with dimensions, the plugin displays a marker using the size reported by the camera. For focus-pixels, you can choose how they are displayed: as a small box, or as a medium or large box with a center dot. The center dot indicates the focus-pixel position, while the surrounding box makes the marker easier to see. 
+
+**_Appearance of active AF-point markers_**. Default setting: `Red`
+
+You can choose between three colors for displaying focus points identified as being in focus: red, green, and blue.
+
+**_Appearance of user-selected AF-point markers_**. Default setting: `White`
+
+You can choose between four colors for displaying focus points selected by the user when focusing: white, black, blue, and red.
+
+**Tip:** The red option is useful for Canon and OM System cameras when using Back-Button Focus (BBF), as it allows selected focus points to be displayed in the same color as active AF-point markers.
+
+**_Appearance of inactive AF-point markers (DSLR)_**. Default setting: `Gray`
+
+Inactive AF points are part of the DSLR autofocus-point layout but are not used to focus the image.
+
+You can choose between three colors (gray, white, and black) or select `Invisible` to hide inactive focus point markers entirely. This effectively removes the background AF-point layout from view.
+
+**_Appearance of face-detection and subject-detection markers_**. Default setting: `Yellow`
+
+You can choose between three colors for displaying markers identifying detected faces and subjects: yellow, orange, and blue.
+<br><br>
+
+### 2.5.4 User Interface
+
+This section contains settings that let you customize the appearance and functionality of the plugin's user interface.
+
+<img src="images/Settings - User Interface.jpg" alt="Settings - User Interface"/>
 
 <span id="text-input-field-for-keyboard-shortcuts"></span>
-**_Appearance of text input field for keyboard shortcuts_**. Default setting: `Regular`<br>
-The text input field used to capture keyboard shortcuts is visible by default, making it easier to see whether it has [keyboard focus](#important-technical-note-on-keyboard-shortcuts).
+**_Appearance of the text input field for keyboard shortcuts_**. Default setting: `Regular`
 
-<img src="images/Settings - TextInputSetting 1.jpg" alt="Settings - TextInputSetting 1"/>
+The text input field used to capture keyboard shortcuts is visible by default, making it easier to see whether it has [keyboard focus](#important-technical-note-on-keyboard-shortcuts).
 
 You can customize its appearance using the following options:
 - `Invisible`: Hides the input field.
 - `Small`: Displays a narrow input field without an `Input` text label.
 - `Regular`: <br>
-    <img src="images/Settings - TextInputSetting 2.jpg" alt="Settings - TextInputSetting 2"/>  
-  Displays a larger input field that can accommodate at least 10 characters, along with a text label and a link to the [keyboard shortcuts section](#keyboard-shortcuts) of the manual.<br>
-
-<span id="truncate-or-wrap-long-strings"></span>
-**_Truncate or wrap long strings_**. Default setting: `On`, `32` characters<br>
-This setting determines how long strings, such as metadata values or file names, are displayed. When enabled, strings longer than the specified limit are truncated. You can set the limit to between 10 and 100 characters.<br>
-Truncated strings end with an ellipsis (...). The full text is available in a tooltip when you hover over the string with the mouse. A few selected metadata tags are displayed with line wrapping instead.
-
-<span id="enable-controls-for-straightening"></span>
-**_Enable controls for straightening_**. Default setting: `On`<br>
-Turn this setting off to hide the straightening controls in the Focus Point Viewer and disable the related keyboard shortcuts.
-
-<span id="enable-controls-for-tagging"></span>
-**_Enable controls for tagging_**. Default setting: `On`<br>
-Turn this setting off to hide the tagging controls in the Focus Point Viewer and disable the related keyboard shortcuts.
+    <img src="images/Settings - Text Input Field.jpg" alt="Settings - Text Input Field"/>  
+  Displays a larger input field that can accommodate at least 10 characters, along with a text label and a link to the [keyboard shortcuts section](#keyboard-shortcuts) of the manual.
 
 <span id="keyboard-layout"></span>
-**_Keyboard layout_**. Default setting: `Not initialized`<br>
-The first time you use a keyboard shortcut, a dialog prompts you to select your keyboard layout.  
-The keyboard shortcuts for flagging, rating, and assigning color labels are the same as those used in Lightroom, including the `Shift` combinations that perform an action and advance to the next photo.<br>
-Because the plugin can process only text input and cannot recognize key codes, it needs to know which keyboard layout is in use to interpret the `Shift` + `0`–`9` shortcuts correctly.<br>
-The predefined options cover a wide range of keyboard layouts. Additional layouts can be added on request. Note that, in this context, _keyboard layout_ refers only to the characters produced by the `0`–`9` keys in the top row of the keyboard, not to the entire keyboard layout.
+**_Keyboard layout_**. Default setting: `Not initialized`
 
-<img src="images/Settings - KeyboardLayoutSettings.jpg" alt="Settings - KeyboardLayoutSettings"/>
-<br>
+Some keyboard shortcuts involve key combinations that produce different characters on different keyboard layouts, for instance the `Shift` + `0`–`9` shortcuts used for rating and assigning color labels. This is why the plugin needs to know which keyboard layout is in use to interpret keyboard shortcuts correctly.
 
-**_Preview Image_**<br>
-These two settings control how the image displayed in the Focus Point Viewer (the photo with markers overlaid) is generated on Windows. The time required to generate this image can significantly affect how long it takes for the plugin window to open.<br>
-See [How to reduce long wait times when opening the plugin window on Windows](#how-to-reduce-long-wait-times-when-opening-the-plugin-window-on-windows) for a detailed explanation of these settings and how they affect preview generation.
+The first time you use a keyboard shortcut, a dialog prompts you to select your keyboard layout.
 
+<img src="images/Settings - Keyboard Layout.jpg" alt="Settings - Keyboard Layout"/>
 
-### Marker Appearance
+The predefined options cover a wide range of keyboard layouts. Additional layouts can be added on request. Note that, in this context, *keyboard layout* refers only to the characters produced by the `0`–`9` keys in the top row of the keyboard, not to the entire keyboard layout.
 
-This section contains settings that let you customize the appearance of the focus points, face-detection, and subject-detection markers.
+**_Enable mouse and keyboard controls for flagging, rating, and applying color labels to photos_**. Default setting: `On`
 
-<img src="images/Settings - Marker Appearance.jpg" alt="Settings - Marker Appearance"/>
+Turn this setting off to hide the tagging controls in the Focus Point Viewer and disable the related keyboard shortcuts.
 
-**_Size of focus-pixel markers_**. Default setting: `Medium`  
-Depending on the camera maker and model, focus points may be reported with dimensions (width and height) or as a focus-pixel, which provides only a position (x, y).
+**_Enable mouse and keyboard controls for straightening photos_**. Default setting: `On`
 
-**_Appearance of in-focus point markers_**. Default setting: `Red`  
-You can choose between three colors for displaying focus points identified as being in focus: red, green, and blue.
+Turn this setting off to hide the straightening controls in the Focus Point Viewer and disable the related keyboard shortcuts.
 
-For focus points with dimensions, the plugin displays a marker using the size reported by the camera. For focus-pixels, you can choose how they are displayed: as a small box, or as a medium or large box with a center dot.
+**_Truncate or wrap text after x characters_**. Default setting: `On`, `32` characters
 
-**_Appearance of selected focus point markers_**. Default setting: `White`  
-You can choose between four colors for displaying focus points selected by the camera: white, black, blue, and red.
+<span id="truncate-or-wrap-long-text"></span>
+This setting determines how long strings, such as metadata values or file names, are displayed.
 
-The red option is particularly useful for Canon cameras when using Back-Button Focus (BBF), as it allows selected focus points to be displayed in the same color as in-focus point markers.
+When enabled, strings longer than the specified limit are truncated. You can set the limit to between 10 and 100 characters.
 
-**_Appearance of inactive focus point markers (DSLR)_**. Default setting: `Gray`  
-Inactive focus points are part of the DSLR autofocus-point layout but are not used to focus the image.
+Truncated strings end with an ellipsis (...). The full text is available in a tooltip when you hover over the string with the mouse. A few selected metadata tags are displayed with line wrapping instead.
+<br><br>
 
-You can choose between three colors (gray, white, and black) or select `Invisible` to hide inactive focus point markers entirely. This effectively removes the background AF-point layout from view.
+### 2.5.5 Straightening
 
-**_Appearance of face-detection and subject-detection markers_**. Default setting: `Yellow`  
-You can choose between three colors for displaying markers identifying detected faces and subjects: yellow, orange, and blue.
+These settings control how [Straighten Images](#24-straighten-images) operates.
 
+<img src="images/Settings - Straightening.jpg" alt="Settings - Straightening"/>
 
-### Logging
+**_Overwrite existing crop angle setting_**. Default setting: `Off`
 
-**_Level of information to be logged_**. Default setting: `Auto`
+Enable this option to apply roll angle compensation even if the photo already has a crop angle set in Lightroom's `Crop & Straighten` tool. The existing crop angle is replaced by the straightening angle, rather than having the two angles added together.
 
-Logging records events and messages generated while the plugin is running. The log file provides a chronological record of what happened and can be useful for troubleshooting, analyzing performance, and diagnosing unexpected behavior.
+**_Warn before overwriting_**. Default setting: `Off`
 
-In Focus Point Viewer, logging serves three main purposes:
+When enabled, a dialog appears in interactive mode and asks you to confirm the overwrite.
 
-1. Provide additional details about warnings and errors, for example:<br>
-   - Why focus points cannot be displayed for a photo
-     * [No focus points recorded](Troubleshooting_FAQ.md#no-focus-points-recorded)
-     * [Focus info missing from file](Troubleshooting_FAQ.md#focus-info-missing-from-file)
-   - Details about processing when [straightening images in batch mode](#24-straighten-images)
+**_Overwrite existing Transform settings_**. Default setting: `Off`
 
-   ⇒ Recommended logging level: `Auto`
+Enable this option to apply roll angle compensation even if the photo already has `Transform` settings applied, such as one of Lightroom's `Upright` modes or individual `Transform` adjustments.
 
+**_Warn before overwriting_**. Default setting: `Off`
 
-2. Measure the time required to open the plugin window. The log provides timing information that can help you fine-tune the settings that [control preview image generation](#how-to-reduce-long-wait-times-when-opening-the-plugin-window-on-windows)<br>
-   ⇒ Recommended logging level: `Auto` or `Info`
- 
+When enabled, a dialog appears in interactive mode and asks you to confirm the overwrite.
 
-3. Help the developer diagnose unexpected behavior. If the plugin does not work as expected, the log can provide information needed to identify the cause, for example:
-   - [Severe error encountered](Troubleshooting_FAQ.md#severe-error-encountered)
-   - Other unexpected errors reported by the plugin
-   
-   ⇒ Recommended logging level: `Debug`
-   
-Log messages are assigned a severity level. When you select a logging level, messages at that level and all higher severity levels are written to the log file. The available levels, from lowest to highest, are:
+**_Apply straightening only for roll angles between x and y degrees (in either direction)_**. Default setting: `Off`
 
-   | Level       | Information logged                                                              |
-   |-------------|---------------------------------------------------------------------------------|
-   | `None`      | No logging output. No log file created.                                         |
-   | `Error`     | Error messages.                                                                 |
-   | `Warning`   | Errors and warnings                                                             |
-   | `Info`      | Errors, warnings and information about progress and intermediate results        |
-   | `Debug`     | Errors, warnings, information and debug details. No noticeable slowdown.        |
-   | `Full`      | Full debug information, including complete EXIF data. May slow down the plugin. |
-   | `Auto`*     | Same as `Info`. Recommended setting. No noticeable slowdown.                    |
+Enable this option to restrict roll angle compensation to a specified range of angles.
 
-\* With `Auto`, the log file is cleared for each image processed. As a result, it contains information only for the current or most recently processed photo. With all other logging levels, the log file is cleared when the plugin starts.
+The lower limit prevents small, often barely noticeable camera tilts from triggering Lightroom cropping. The upper limit lets you exclude larger angles that may represent an intentional creative choice rather than an unintended camera tilt. For example, a photo taken with the camera tilted 25° horizontally might be intended to look that way.
 
-With `Auto`, the `Check log` button is displayed only if errors or warnings occurred:
-
-<img src="images/Logging - Errors encountered.jpg" alt="Logging - Errors encountered"/> <img src="images/Logging - Warnings encountered.jpg" alt="Logging - Warnings encountered"/>
-
-For all other logging levels, the `Check log` button is always displayed:
-
-<img src="images/Logging - Information collected.jpg" alt="Logging - Information collected"/>
-
-The log file is named `FocusPoints.log` and is stored in Lightroom's `LrClassicLogs` folder. Clicking the `Check log` button opens the file in the default application associated with `.log` files, such as a text editor.
-
-Alternatively, you can locate the log file in the plugin settings. Click `Show file` to open an Explorer or Finder window with the file selected:
-
-<img src="images/Logging - Plugin log.jpg" alt="Logging - Plugin log"/>
-
-
-### Straightening Options
-
-These settings control how [Straighten Images](#24-straighten-images) operates:
-
-<img src="images/Settings - Straightening Options.jpg" alt="Settings - Straightening Options"/>
-
-**_Overwrite existing crop angle setting_**. Default setting: `Off`<br>
-Enable this option to apply roll angle compensation even if the photo already has a crop angle set in Lightroom's `Crop & Straighten` tool. The existing crop angle is replaced by the straightening angle, rather than having the two angles added together.<br>
-If `Display warning` is selected, a dialog appears in interactive mode and asks you to confirm the overwrite.
-
-**_Overwrite existing `Transform` settings_**. Default setting: `Off`<br>
-Enable this option to apply roll angle compensation even if the photo already has `Transform` settings applied, such as one of Lightroom's `Upright` modes or individual `Transform` adjustments.<br>
-If `Display warning` is selected, a dialog appears in interactive mode and asks you to confirm the overwrite.
-
-
-**_Apply straightening only for angles between x and y_**. Default setting: `Off`<br>
-Enable this option to restrict roll angle compensation to a specified range of angles.<br>
-The lower limit prevents small, often barely noticeable camera tilts from triggering Lightroom cropping. The upper limit lets you exclude larger angles that may represent an intentional creative choice rather than an unintended camera tilt. For example, a photo taken with the camera tilted 25° horizontally might be intended to look that way.<br>
 Both limits apply symmetrically to positive and negative roll angles. In Lightroom's `Crop & Straighten` tool, positive values rotate the image clockwise and negative values rotate it counterclockwise.
-  
-Example:  
-Applying straightening only for angles between 0.2° and 10° means that no straightening (and cropping) will occur for angles between -0.2° and 0.2°, or for angles outside the range of -10° to 10°.  
 
-**_Apply calibration offset_**. Default setting: `Off`<br>
+Example:
+
+Applying straightening only for angles between 0.2° and 10° means that no straightening (and cropping) will occur for angles between -0.2° and 0.2°, or for angles outside the range of -10° to 10°.
+
+**_Apply a calibration offset of x degrees to the roll angle_**. Default setting: `Off`
+
 If your camera's level gauge is not correctly calibrated, you can specify an offset in degrees to compensate for the resulting measurement error. This offset is added to the roll angle compensation applied by the plugin when straightening photos.
 
-**_Condition to open the summary dialog when straightening is complete_**. Default setting: `Skipped Images`<br>
+**_When to open the summary dialog after straightening_**. Default setting: `Skipped Images`
+
 Select the minimum condition that will trigger the summary dialog at the end of the straightening process. The available options are listed in order of increasing severity.
 
 For example, the default setting, `Skipped Images`, displays the summary if any images were skipped or if warnings or errors occurred. Selecting `Errors` displays the summary only if errors occurred; skipped images and warnings alone will not trigger it.
+<br><br>
 
+### 2.5.6 Logging
 
-### Update Check
+**_Logging level_**. Default setting: `Auto`
 
-The plugin checks for updates while it is running by retrieving information about the latest release from GitHub. Due to limitations of the Lightroom SDK, this part of the update check cannot be performed from the plugin's settings page.
+Logging records events and messages generated while the plugin is running. The log file provides a chronological record of what happened and can be useful for troubleshooting, analyzing performance, and diagnosing unexpected behavior.
 
-Instead, the settings page displays the result of an update check performed while the plugin was running. If an update is available, you can click the `Open URL` button to view the corresponding release notice on GitHub. Follow the [installation instructions](#21-installation) to install the update.
+<img src="images/Settings - Logging.jpg" alt="Settings - Logging"/>
 
-The best place to see if there is an update is in the `Plugin Status` section of the Info View, as long as the `Check for updates` is checked:
+In Focus Point Viewer, logging serves three main purposes:
 
-<a href="images/Update Available 1.jpg" target="_blank">
-  <img src="images/Update Available 1.jpg" alt="Update Available 1" style="width: 1000px;"/>
+1. Provide additional details about warnings and errors, for example:
+   - Why focus points cannot be displayed for a photo:
+     - [No focus points recorded](Understanding-Focus-Results.md#no-focus-points-recorded)
+     - [Focus info missing from file](Understanding-Focus-Results.md#focus-info-missing-from-file)
+   - Details about processing when [straightening images in batch mode](#24-straighten-images)
+
+   Recommended logging level: `Auto`
+
+2. Measure the time required to open the plugin window. The log provides timing information that can help you fine-tune the settings that [control preview image generation](#performance-control).
+
+   Recommended logging level: `Auto` or `Info`
+
+3. Help the developer diagnose unexpected behavior. If the plugin does not work as expected, the log can provide information needed to identify the cause, for example:
+   - [Severe error encountered](Understanding-Focus-Results.md#severe-error-encountered)
+   - Other unexpected errors reported by the plugin
+
+   Recommended logging level: `Debug`
+
+Log messages are assigned a severity level. When you select a logging level, messages at that level and all higher severity levels are written to the log file. The available levels, from lowest to highest, are:
+
+| Level | Information logged |
+|---|---|
+| `None` | No logging output. No log file created. |
+| `Error` | Error messages. |
+| `Warning` | Errors and warnings. |
+| `Info` | Errors, warnings and information about progress and intermediate results. |
+| `Debug` | Errors, warnings, information and debug details. No noticeable slowdown. |
+| `Full` | Full debug information, including complete EXIF data. May slow down the plugin. |
+| `Auto`* | Same as `Info`. Recommended setting. No noticeable slowdown. |
+
+\* With `Auto`, the log file is cleared for each image processed. As a result, it contains information only for the current or most recently processed photo. With all other logging levels, the log file is cleared when the plugin starts.
+
+With `Auto`, the `Check log` button is displayed only if errors or warnings occurred.
+
+<img src="images/Settings - Logging, Errors encountered.jpg" alt="Settings - Logging, Errors encountered"/>  <img src="images/Settings - Logging, Warnings encountered.jpg" alt="Settings - Logging, Warnings encountered"/>
+
+For all other logging levels, the `Check log` button is always displayed.
+
+<img src="images/Settings - Logging, Information collected.jpg" alt="Settings - Logging, Information collected"/>
+
+The log file is named `FocusPoints.log` and is stored in Lightroom's `LrClassicLogs` folder.
+
+**_Plugin log: Show log file_**
+
+Click `Show log file` to open an Explorer or Finder window with the log file selected.
+<br><br>
+
+### 2.5.7 Updates
+
+**_Check for updates_**. Default setting: `On`
+
+When enabled, the plugin checks for updates while it is running by retrieving information about the latest release from GitHub.
+
+The settings page displays the result of an update check performed while the plugin was running. If an update is available, you can click the `Open URL` button to view the corresponding release notice on GitHub.
+
+However, the best place to see if there is an update is in the `Plugin Status` section of the Info View.
+
+<a href="images/Settings - Updates 1.jpg" target="_blank">
+  <img src="images/Settings - Updates 1.jpg" alt="Settings - Updates 1" style="width: 1000px;"/>
 </a>
 
-Clicking `Open URL` button will open the corresponding release page on GitHub. You can inspect the release contents and decide if you want to proceed with the update:
+Clicking the `Open URL` button opens the corresponding release page on GitHub. There, you can inspect the release contents and decide whether you want to proceed with the update.
 
-<a href="images/Update Available 2.jpg" target="_blank">
-  <img src="images/Update Available 2.jpg" alt="Update Available 2" style="width: 750px;"/>
-</a>
-<br>
-
-**Note:** The availability of an update with detailed version information is also indicated in the logfile:
-
-<a href="images/Update Available 3.jpg" target="_blank">
-  <img src="images/Update Available 3.jpg" alt="Update Available 3" style="width: 1000px;"/>
+After downloading an update, follow the [installation instructions](#21-installation) to install it.
+<a href="images/Settings - Updates 2.jpg" target="_blank">
+  <img src="images/Settings - Updates 2.jpg" alt="Settings - Updates 2" style="width: 700px;"/>
 </a>
 
-<br>
+After downloading an update, follow the [installation instructions](#21-installation) to install.
+<br><br>
+
 
 # 3. Display of Focus Points
 The subchapters in this section describe in more detail which features are supported by the plugin for individual camera makers and specific lines or models. In this context, "feature" means visualization of:
@@ -902,7 +1029,6 @@ Even if certain data is recorded by a camera manufacturer, this does not mean th
 
 The Focus Points plugin fully relies on what [ExifTool](https://exiftool.org/) is able to decode and display. Which in turn doesn't fall from the sky, but it's a collaborative effort by camera owners worlwide that are willing to contribute and [go where no man has gone before](https://exiftool.org/#boldly) and decode the unknown.
 
-
 ## 3.1 Canon
 
 Supported features:
@@ -914,7 +1040,7 @@ Supported features:
 |   <img src="images/af_inactive.png" alt="inactive" style="width: 20px;"/>   |   <img src="images/af_inactive_win.png" alt="inactive" style="width: 20px;"/>   |       gray             | Inactive AF point — part of the DSLR AF point array, but not used to focus the image   |
 |       <img src="images/af_face.png" alt="face" style="width: 20px;"/>       |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |      yellow            | Face or subject detected by the camera (Mirrorless)                                 |
 
-<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
+<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#253-marker-appearance).<br>
 <sup>2</sup> User-selected AF points will also be displayed for shots taken with Back-Button Focus (BBF).
 
 Canon focus point information in EXIF metadata always refers to an area within the frame. Focus point areas are specified by their coordinates (x, y) and dimensions (height, width). Therefore, for Canon focus points, you can select the color of the marker, but not its size.
@@ -951,7 +1077,7 @@ Canon DSLR metadata does not include information about face or subject detection
   <img src="images/Canon 13.jpg" alt="Canon 13" style="width: 1000px;"/>
 </a>
 
-**5DS R.** The inactive AF points are hidden, leaving only the active AF point visible. To achieve this, set `Appearance of inactive focus point markers (DSLR)` to `Invisible` in the [Marker Appearance](#marker-appearance) settings.
+**5DS R.** The inactive AF points are hidden, leaving only the active AF point visible. To achieve this, set `Appearance of inactive focus point markers (DSLR)` to `Invisible` in the [Marker Appearance](#253-marker-appearance) settings.
 <br><br>
 
 <a href="images/Canon 3.jpg" target="_blank">
@@ -1046,7 +1172,7 @@ Supported features:
 |    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point represented by a focus area with dimensions reported by the camera            |
 |   <img src="images/af_inactive.png" alt="inactive" style="width: 20px;"/>    |   <img src="images/af_inactive_win.png" alt="inactive" style="width: 20px;"/>   |   gray     | Inactive AF point — part of the DSLR AF point array, but not used to focus the image     |
 
-<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
+<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#253-marker-appearance).<br>
 
 
 
@@ -1084,7 +1210,7 @@ The position and size of the PDAF focus points are determined by the camera mode
 <a href="images/Nikon 1b.jpg" target="_blank">
   <img src="images/Nikon 1b.jpg" alt="Nikon 1b" style="width: 1000px;"/>
 </a>
-The same photo displayed with the inactive AF points hidden, leaving only the active AF point visible. To achieve this, set `Appearance of inactive focus point markers (DSLR)` to `Invisible` in the [Marker Appearance](#marker-appearance) settings.
+The same photo displayed with the inactive AF points hidden, leaving only the active AF point visible. To achieve this, set `Appearance of inactive focus point markers (DSLR)` to `Invisible` in the [Marker Appearance](#253-marker-appearance) settings.
 <br><br>
 
 <a href="images/Nikon 2.jpg" target="_blank">
@@ -1181,7 +1307,7 @@ Supported features:
 |   <img src="images/af_inactive.png" alt="inactive" style="width: 20px;"/>    |   <img src="images/af_inactive_win.png" alt="inactive" style="width: 20px;"/>   |       gray        | Focal-plane phase-detection AF point used during focusing      |
 |       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face detected by the camera                                                   |
 
-<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
+<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#253-marker-appearance).<br>
 <sup>2</sup> In manual focus mode, the marker may correspond to an MF Assist indicator.
 
 Sony stores the position of the active focus point in the `FocusLocation` tag. Newer models also provide a `FocusFrameSize` tag, which specifies the dimensions of the focus frame centered on that position.
@@ -1271,14 +1397,14 @@ Supported features:
 |       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or subject detected by the camera                                                   |
 |       <img src="images/af_crop.png" alt="crop" style="width: 20px;"/>        |       <img src="images/af_crop_win.png" alt="crop" style="width: 20px;"/>       |   black    | Area of the image used by the camera in crop mode                                        |
 
-<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
+<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#253-marker-appearance).<br>
 <sup>2</sup> In manual focus mode, the marker may correspond to an MF Assist indicator.
 
 Fujifilm metadata contains detailed information about both face and subject recognition. Depending on the detected subject, the metadata can identify a person's head, face, and eyes; an animal's or bird's body, head, and eyes; or specific parts of vehicles, aircraft, and trains. The positions and types of these detected elements are recorded in the same metadata structure.
 
 Fujifilm stores the position of the active focus point in the `FocusPixel` tag as a pair of pixel coordinates (x, y). The tag does not include the dimensions of the focus area, so these positions are treated as focus-pixels.
 
-For better visualization, you can customize the marker size and color using the settings under [Marker Appearance](#marker-appearance).
+For better visualization, you can customize the marker size and color using the settings under [Marker Appearance](#253-marker-appearance).
 
 The Fujifilm X-T5 and certain later models record `RollAngle` information, allowing photos taken with these cameras to be straightened using the plugin.
 
@@ -1377,7 +1503,7 @@ Supported features:
 | <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point represented by the pixel coordinates reported by the camera |
 |       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or subject detected by the camera                                                   |
 
-<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
+<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#253-marker-appearance).<br>
 
 
 
@@ -1444,7 +1570,7 @@ Supported features:
 |   <img src="images/af_selected.png" alt="selected" style="width: 29px;"/>    |   <img src="images/af_selected_win.png" alt="selected" style="width: 29px;"/>   |   white    | User-selected AF point<sup>2</sup>                                                                   |
 |       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or subject detected by the camera                                                   |
 
-<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
+<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#253-marker-appearance).<br>
 <sup>2</sup> User-selected AF points will also be displayed for shots taken with Back-Button Focus (BBF).
 
 OM System cameras have a dedicated section because their `MakerNotes` contain additional autofocus and subject-detection information that Focus Points can interpret.
@@ -1624,7 +1750,7 @@ Supported features:
 | <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point represented by the pixel coordinates reported by the camera |
 |       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face detected by the camera                                                   |
 
-<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
+<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#253-marker-appearance).<br>
 
 Like Olympus, Panasonic has used a largely consistent format for recording autofocus information since 2008. This format is shared across its camera lines, from mirrorless models to bridge and compact cameras. As a result, a wide range of Panasonic cameras is supported.
 
@@ -1663,7 +1789,7 @@ Supported features:
 | <img src="images/af_infocusdot.png" alt="infocusdot" style="width: 20px;"/>  | <img src="images/af_infocusdot_win.png" alt="infocusdot" style="width: 20px;"/> |    red     | Active AF point represented by the pixel coordinates reported by the camera |
 |       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or subject detected by the camera                                                   |
 
-<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
+<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#253-marker-appearance).<br>
 
 Although the plugin can display AF metadata for many Leica cameras dating back to the beginning of the century, focus-point display is supported only for selected models in two groups:
 
@@ -1752,7 +1878,7 @@ Supported features:
 |:----------------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:----------:|------------------------------------------------------------------------------------------|
 |    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point represented by a focus area with dimensions reported by the camera<sup>2</sup>            |
 
-<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
+<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#253-marker-appearance).<br>
 <sup>2</sup> In manual focus mode, the marker may correspond to an MF Assist indicator.
 
 Focus Points supports focus-point display and related focusing metadata for the following Hasselblad cameras:
@@ -1857,7 +1983,7 @@ Supported features:
 |   <img src="images/af_inactive.png" alt="inactive" style="width: 20px;"/>    |   <img src="images/af_inactive_win.png" alt="inactive" style="width: 20px;"/>   |   gray     | Inactive AF point — part of the DSLR AF-point layout, but not reported as being in focus for this image     |
 |       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face detected by the camera                                                   |
 
-<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
+<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#253-marker-appearance).<br>
 
 Pentax metadata provides information for visualizing:
 
@@ -1897,7 +2023,7 @@ The same photo displayed with inactive AF points hidden:
   <img src="images/Pentax 1b.jpg" alt="Pentax 1b" style="width: 1000px;">
 </a>
 
-To achieve this, set `Appearance of inactive focus point markers (DSLR)` to `Invisible` in the [Marker Appearance](#marker-appearance) settings.
+To achieve this, set `Appearance of inactive focus point markers (DSLR)` to `Invisible` in the [Marker Appearance](#253-marker-appearance) settings.
 <br><br>
 
 <a href="images/Pentax 2.jpg" target="_blank">
@@ -1988,7 +2114,7 @@ On older DSLRs with only a few AF points, the displayed focus-point position can
 
 **\*ist D.** The red marker shows the AF point recorded by the camera. It does not coincide with the sharpest part of the subject in the final image. This could be consistent with Focus-and-Recompose, but the metadata alone cannot confirm that.
 
-**Note:** For better visibility the appearance of inactive AF points has been changed in [Marker Appearance settings](#marker-appearance) from its default gray color to black.
+**Note:** For better visibility the appearance of inactive AF points has been changed in [Marker Appearance settings](#253-marker-appearance) from its default gray color to black.
 <br><br>
 
 <a href="images/Pentax 12.jpg" target="_blank">
@@ -2008,7 +2134,7 @@ Supported features:
 |    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point represented by a focus area with dimensions reported by the camera            |
 |       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or eye detected by the camera                                                   |
 
-<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
+<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#253-marker-appearance).<br>
 
 Starting with the GR III, Ricoh's GR cameras use the same AF-related metadata structures as the Pentax K-3 Mark III. This allowed Focus Points to extend its existing Pentax support to the GR III and GR IIIx.
 
@@ -2051,7 +2177,7 @@ Supported features:
 |    <img src="images/af_infocus.png" alt="infocus" style="width: 20px;"/>     |    <img src="images/af_infocus_win.png" alt="infocus" style="width: 20px;"/>    |    red     | Active AF point represented by a focus area with dimensions reported by the camera            |
 |       <img src="images/af_face.png" alt="face" style="width: 20px;"/>        |       <img src="images/af_face_win.png" alt="face" style="width: 20px;"/>       |  yellow    | Face or eye regions identified by Apple Photos after capture<sup>2</sup>                                                   |
 
-<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#marker-appearance).<br>
+<sup>1</sup> The appearance of markers can be customized in [Marker Appearance](#253-marker-appearance).<br>
 <sup>2</sup> These regions result from face analysis performed by Apple Photos after capture. They are not autofocus or face-detection data recorded by the camera.
 
 Apple uses the standard EXIF `SubjectArea` tag to record the location and, where available, dimensions of the main subject area. The use of this tag has remained essentially unchanged since at least the iPhone 5.
@@ -2266,13 +2392,13 @@ If you have a powerful CPU/GPU but export images to a slow hard drive rather tha
 
 ## How to create a debug log file
 
-When reporting an issue with Focus Point Viewer, you may be asked to provide a log file generated with the logging level set to `Debug`. The [Logging section](#logging) explains the available logging levels and how to configure them.
+When reporting an issue with Focus Point Viewer, you may be asked to provide a log file generated with the logging level set to `Debug`. The [Logging section](#256-logging) explains the available logging levels and how to configure them.
 
 Here are the steps to generate a debug log file and send it to the developer:
 
 1. Open the plugin settings and locate the `Logging` section. Select `Debug` as the logging level:
 
-   <img src="images/Logging - Debug.jpg" alt="Logging Debug"/>
+   <img src="images/Logging - Debug.jpg" alt="Logging - Debug"/>
 
 2. Run the plugin and reproduce the problem you want to have recorded in the log file.
 3. Open the plugin settings again. In the `Logging` section, click `Show file`. This opens Finder (macOS) or File Explorer (Windows) and highlights the log file.

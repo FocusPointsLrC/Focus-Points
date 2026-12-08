@@ -1,8 +1,15 @@
 # V4 – What's New?
 
-Version 4 is the largest update since the project was revived. It fundamentally changes how Focus Point Viewer integrates with Lightroom. You can now keep the viewer open while continuing to work in Lightroom, choose between multiple rendering methods depending on your workflow, and benefit from significantly faster image display.
+Version 4 is the largest update since the project was revived. It fundamentally changes how Focus Point Viewer integrates with Lightroom.
 
-These changes make the plugin considerably faster and much more convenient to use while working in Lightroom.
+The most important improvements are:
+
+- **Second Screen mode:** Keep Focus Point Viewer open while continuing to work in Lightroom. Choose between `Interactive` and `Follow Lightroom` behavior, depending on your workflow.
+- **Multiple display modes:** Choose between `Direct View`, `Preview Image`, and `Export Image`, each offering different advantages in terms of performance, image quality, and overlay appearance.
+- **Improved performance:** Benefit from faster image display and more responsive interaction, particularly when using Direct View.
+
+Together, these changes make Focus Point Viewer considerably more flexible and convenient to use.
+
 
 ### Content
 - #### [Second Screen Mode](#1-second-screen-mode)
@@ -23,22 +30,23 @@ These limitations are indicated by superscript references throughout this docume
 
 ## 1. Second Screen Mode
 
-Second Screen mode lets you continue working in Lightroom while the Focus Points window remains open. Selecting another photo automatically updates the displayed focus points without reopening the plugin.
+Second Screen mode lets you keep Focus Point Viewer open while continuing to work in Lightroom. Selecting another photo in Lightroom automatically updates the displayed image and its focus point markers without having to close and reopen the plugin.
 
-Previous versions opened the plugin as a modal dialog attached to Lightroom. While the plugin was open, Lightroom could not be used. Second Screen mode removes this limitation by opening Focus Points in its own independent window that follows the current Lightroom selection.
+Previous versions opened the plugin as a modal dialog attached to Lightroom. While the plugin was open, Lightroom could not be used. Second Screen mode removes this limitation by opening Focus Point Viewer in its own independent window that can remain open alongside Lightroom.
 
-The independent window supports two different workflows (behaviors):
-- **Follow Lightroom** keeps Lightroom as the primary application while Focus Point Viewer automatically follows the current selection.
-- **Interactive** makes Focus Point Viewer the primary application so that keyboard shortcuts immediately operate on the displayed image.
+Second Screen mode supports two different behaviors:
 
-
+- **Follow Lightroom** – Focus Point Viewer automatically follows the photo selected in Lightroom, allowing you to continue working in Lightroom while viewing the corresponding photo in Focus Point Viewer.
+- **Interactive** – Focus Point Viewer is the primary window for interaction. Keyboard shortcuts operate on the displayed photo, while Lightroom remains accessible for tasks such as selecting photos or changing plugin settings.
 
 ### 1.1 Follow Lightroom
 
-This feature is particularly useful in a **multi-screen setup**.
+This behavior is particularly useful in a **multi-screen setup**.
 
-For example, Lightroom could be used on one screen while Focus Points is displayed on another. The displayed focus points would automatically update as you change the Lightroom selection.  
-In this mode, Lightroom remains the active window unless you activate Focus Points Viewer by clicking it <sup>2</sup>.
+For example, you can use Lightroom on one screen while displaying Focus Point Viewer on another. The displayed photo automatically updates as you select different photos in Lightroom.
+
+Ideally, Lightroom remains the active application, allowing you to continue navigating and working with your photos without interruption. However, a current Lightroom SDK limitation may cause Focus Point Viewer to take keyboard focus whenever its window opens or refreshes <sup>2</sup>.
+
 
 **Tip:** This mode is ideal for reviewing large numbers of photos while continuing to work in Lightroom.
 
@@ -46,12 +54,11 @@ In this mode, Lightroom remains the active window unless you activate Focus Poin
 
 ### 1.2 Interactive
 
-Second Screen mode can also be useful for a **single-monitor setup**.
+Second Screen mode is also useful in a **single-monitor setup**.
 
-When checking the focus points for multiple photos, you are not restricted to using the Previous and Next keys to select the photos. Instead, you can scroll through your Lightroom filmstrip or grid and select the photos you want. You can also alter the plugin settings without having to close and restart the plugin explicitly.  
-In this mode, Focus Points Viewer remains the active window unless you click anywhere else <sup>2, 3, 4</sup>.
+When reviewing the focus points of multiple photos, you are not restricted to using the Previous and Next keys to navigate between photos. Instead, you can scroll through your Lightroom filmstrip or grid and select the photos you want to inspect. You can also change plugin settings without having to close and reopen Focus Point Viewer.
 
-
+In this behavior, Focus Point Viewer is the primary window for interaction and receives keyboard input, allowing you to use its keyboard shortcuts while Lightroom remains accessible <sup>2, 3, 4</sup>.
 
 **Tip:** This mode is best suited for keyboard-driven workflows where Focus Point Viewer remains the active window.
 
@@ -60,31 +67,36 @@ In this mode, Focus Points Viewer remains the active window unless you click any
 
 ### 1.3 Configuration
 
-You can enable Second Screen mode from the Plugin Manager. You can also customize the behavior (Interactive or Follow) and the fixed aspect ratio reserved for photo display:
+You can configure Second Screen mode in the `Second Screen` section of the plugin settings, accessible through Lightroom's Plug-in Manager.
 
-<img src="images/SecondScreen Options.jpg" alt="Second Screen Options" style="width: 600px;"/>
+The available settings let you:
 
-In Second Screen mode, the window keeps a fixed layout so it does not resize when switching between landscape and portrait photos on a secondary screen. Images are centered within the reserved display area while the information panel stays aligned on the right.
+- Choose whether to use Second Screen mode and, if enabled, select `Follow Lightroom` or `Interactive` behavior.
+- Set the fixed aspect ratio reserved for the Photo View.
 
-Note: The Second Screen window remembers its last position and size. When changing the display size (S / M / L / XL / XXL), the dialog content may temporarily occupy less space than the current window size. This can result in additional empty margins on the right or bottom of the window. These can be removed by simply resizing the window manually once. The adjusted size will again be remembered automatically.
+The window size and display mode are configured separately in the `Display` settings section.
 
-**Tip:** When the Second Screen option is disabled, the plugin continues to operate in Single Screen mode as before.
+In Second Screen mode, the window maintains a fixed layout when switching between landscape and portrait photos. The Photo View uses the aspect ratio defined in the settings, with images centered within the reserved display area. The Info View remains aligned on the right.
+
+**Note:** The Second Screen window remembers its last position and size. When you change the `Plugin window size` setting, the window content may temporarily occupy less space than the current window size. This can leave additional empty margins on the right or bottom of the window. You can remove these by resizing the window manually once. The adjusted size will be remembered automatically.
+
+**Tip:** When Second Screen mode is disabled, Focus Point Viewer uses the traditional modal dialog behavior. Lightroom cannot be accessed while the plugin is open.
 
 <br>
 
 ## 2. Display Modes
 
-*How images are displayed*
+*How photos are displayed*
 
-Display mode determines how Focus Point Viewer obtains and displays the image. Each mode offers different advantages in terms of speed, image quality, live updates, and overlay appearance.
-The following display modes are supported in V4:
+The display mode determines how Focus Point Viewer obtains and displays the photo. The available modes differ in startup speed, image quality, update behavior, and the way markers are displayed.
 
-**Direct View**. Displays the photo directly through Lightroom's internal Develop rendering engine, overlaying it with icons that visualize the corners of the marking rectangles. Direct View automatically reflects Lightroom edits in real time. It acts as a mirror to what Lightroom displays in the Develop module.
+V4 supports three display modes:
 
-**Preview Image**. Retrieves a preview image from Lightroom's preview cache, writes it to a temporary JPEG file, and enhances the image with markings. This mode depends on Lightroom's preview cache and may therefore be affected by the availability of previews or the timing of their refresh.
+**Direct View** displays the photo directly through Lightroom's internal Develop rendering engine. It overlays the photo with corner markers indicating focus points, detected faces, and detected subjects. Direct View automatically reflects Lightroom edits in real time, effectively mirroring the photo displayed in the Develop module.
 
-**Export Image**.  Uses Lightroom's Export feature to save an image as a JPEG file to the hard drive. It's not the fastest, but it's rock-solid and reliable.
+**Preview Image** retrieves a preview from Lightroom's preview cache, writes it to a temporary JPEG file, and adds the marker overlays. Because this mode relies on Lightroom's preview cache, performance depends on whether a suitable preview is available and when Lightroom refreshes it.
 
+**Export Image** uses Lightroom's Export feature to save the photo as a JPEG file to disk. Although this is not the fastest mode, it provides reliable results.
 
 The following table summarizes the characteristics of the available display modes:
 
@@ -97,83 +109,80 @@ The following table summarizes the characteristics of the available display mode
 &nbsp;*&nbsp; Uses corner markers for focus points.<br> 
 &nbsp;** Uses full rectangle overlays.<br> 
 
-**Tip:** Each display mode has its own strengths. Direct View provides the fastest, most responsive display while editing. Preview Image and Export Image provide full rectangle overlays. The long-term goal is to make all three modes available on both macOS and Windows, allowing you to switch between them at any time and use the mode that best suits your current task.<br>
+**Tip:** Each display mode has its strengths. Direct View offers the fastest startup and live updates while editing. Preview Image and Export Image provide full rectangle overlays, which can make focus points, face-detection markers, and subject-detection markers easier to interpret.
 
 **Tip:** There is no single "best" display mode. Depending on your workflow, you may prefer maximum speed, live updates while editing, or the clearer appearance of full rectangle overlays.
 
 ### 2.1 Changing the active display mode on the fly
 
-Although Direct View offers the fastest startup times, the use of corner markers to indicate focus points, detected faces and subjects can be confusing, particularly if there are multiple marked areas in the photo. Preview Image and Export Image use full rectangle overlays which can improve visual clarity.
+Although Direct View offers the fastest startup, its corner markers can make it difficult to distinguish individual focus points, detected faces, and detected subjects, particularly when a photo contains multiple marked areas. Preview Image and Export Image use full rectangle overlays, which can make the markings easier to interpret.
 
-To enable you to easily get the best of both worlds you can select the display mode right from the user interface. Either by clicking with the mouse, or by using a keyboard shortcut. 
+You can switch between display modes directly from the Focus Point Viewer interface, either by clicking the corresponding control or by using a keyboard shortcut.
+
 Press one of the following keys:
-- D - Direct View
-- V - Preview Image
-- E - Export Image
 
-After selecting a different display mode, the window will automatically refresh (close and reopen).
+- **D** – Direct View
+- **V** – Preview Image
+- **E** – Export Image
 
-**Tip:** Switching display modes lets you quickly choose the rendering method that best matches your current task without leaving Focus Point Viewer.
+After you select a different display mode, the window automatically refreshes by closing and reopening.
 
-<img src="images/Display%20Modes.jpg" alt="Direct View on Windows" style="width: 1000px;"/><br>
+**Tip:** Switching display modes lets you choose the rendering method that best suits your current task without leaving Focus Point Viewer.
+
+<img src="images/Display%20Modes.jpg" alt="Display Mode Selection" style="width: 1000px;"/><br>
 
 ### 2.2 How display modes affect Focus Point Viewer performance
 
-Startup time depends on the selected display mode, camera model, and whether Lightroom already has a preview available. The following measurements illustrate the typical behavior.
+Startup time depends on the camera model, image size, availability of a Lightroom preview, and the selected display mode. The measurements below illustrate the typical differences between the modes.
 
-<img src="images/Time%20to%20Open%20Plugin%20Window.jpg" alt="User Interface" style="width: 1000px;"/>
+<img src="images/Time%20to%20Open%20Plugin%20Window.jpg" alt="Time to Open Plugin Window    " style="width: 1000px;"/>
 
-Actual startup times depend on camera model, image size, Lightroom preview availability, and the selected display mode, but the relative differences between the modes remain similar.
 
 ### 2.3 Choosing a display mode
 
 | Your priority | Recommended display mode |
 |---------------|--------------------------|
 | Fastest startup and live updates while editing | **Direct View** |
-| Full rectangle overlays with good performance | **Preview Image** |
+| Full rectangle overlays and good performance | **Preview Image** |
 | Maximum reliability, regardless of preview availability | **Export Image** |
-
 <br>
 
 ## 3. Direct View on Windows
 
-V4 introduces Direct View to Windows users <sup>5</sup>. Direct View has been available on macOS since earlier versions. Unlike the Preview Image and Export Image modes, Direct View displays Lightroom's own rendered image directly, without creating a temporary JPEG on disk. This has two major advantages:
+V4 introduces Direct View for Windows users <sup>5</sup>. This display mode has been available on macOS since earlier versions.
 
-- significantly faster window opening
-- immediate updates while editing the photo
+Unlike Preview Image and Export Image, Direct View displays Lightroom's rendered photo directly, without creating a temporary JPEG file on disk. This offers two major advantages:
 
-**Tip:** Direct View is the recommended choice while editing photos because it provides the fastest startup and updates immediately as Lightroom adjustments are made.
+- Significantly faster window opening
+- Immediate updates as you edit the photo
+
+**Tip:** Direct View is the recommended choice while editing photos because it provides the fastest startup and reflects Lightroom adjustments immediately.
 
 <br>
 
 ## 4. Preview Image and Export Image on macOS
 
-This is not included in PRE 1, but is planned for inclusion in a future pre-release version.
+Preview Image and Export Image are not yet available on macOS. Support for both display modes is planned.
 
-**Tip:** These display modes are recommended when you prefer full rectangle overlays or require the most reliable rendering regardless of Lightroom's preview state.**
-
+**Tip:** These display modes are useful when you prefer full rectangle overlays or require reliable rendering regardless of Lightroom's preview state.
 <br>
 
 ## 5. Known Limitations
 
-The following limitations (except 6) are caused by current Lightroom Classic SDK behavior and affect Focus Point Viewer. They are outside the plugin's control and will be removed from this list as Adobe addresses the underlying SDK issues.
+The following limitations affect Focus Point Viewer. Some are caused by current Lightroom Classic SDK behavior and are outside the plugin's control, while others reflect the current state of platform support. As these issues are resolved or support is added, the corresponding limitations will be removed from this section.
 
-Some of these limitations can seriously affect the operation of the second screen, particularly on Windows. To address this issue, the plugin is supplemented by a companion AutoHotkey script that works around the existing Lightroom SDK window activation issues. See  [AutoHotkey companion script](#6-autohotkey-companion-script-for-windows).  
-
-A similar fix for limitation 2 on macOS has not yet been considered, because
-- it's technically more demanding
-- it only fixes one of the two issues with Follow mode, as long as 1) is not resolved. 
+Some of these limitations affect the operation of Second Screen mode, particularly on Windows. The optional AutoHotkey companion script provides workarounds for two of these issues. See [AutoHotkey Companion Script for Windows](#6-autohotkey-companion-script-for-windows) for details.
 
 <br>
 
 ---
-### <sup>1)</sup> ~~Focus Point Viewer does not remember its position on a secondary monitor on macOS~~
+### <sup>1)</sup> Resolved: Focus Point Viewer does not remember its position on a secondary monitor on macOS
 
-**Effect:** On macOS, Focus Point Viewer remembers the correct position on the screen when reopening, but not the correct screen. When you drag the plugin window to a secondary screen and select another image, the window reopens on the primary screen.
+**Effect:** In earlier versions of Lightroom Classic, Focus Point Viewer remembered its window position but not the correct screen. When you moved the plugin window to a secondary screen and selected another photo, the window reopened on the primary screen.
 
-**Reason:** Inconsistent behavior of the underlying SDK function to open a floating dialog on Windows vs macOS.
+**Reason:** Inconsistent behavior of the underlying SDK function for opening floating dialogs on Windows and macOS.
 
-**Status:** This limitation no longer applies. Adobe has fixed the issue in LrC 15.5 (August 2026 release)  
+**Status:** Adobe fixed this issue in Lightroom Classic 15.5 (August 2026).
 
 **Bug Report:** [https://community.adobe.com/bug-reports-674/p-mac-sdk-floating-dialog-does-not-reopen-on-second-screen-1628255](https://community.adobe.com/bug-reports-674/p-mac-sdk-floating-dialog-does-not-reopen-on-second-screen-1628255)
 
@@ -181,122 +190,124 @@ A similar fix for limitation 2 on macOS has not yet been considered, because
 
 ---
 
-### **<sup>2)</sup> Focus Point Viewer always becomes the active window when opened**  
+### <sup>2)</sup> Focus Point Viewer always becomes the active window when opened
 
-**Effect:** This prevents a smooth 'Follow Lightroom' behavior. Whenever Focus Point Viewer opens or refreshes after selecting another photo, it becomes the active window and receives keyboard input. This interrupts keyboard-driven Lightroom workflows until Lightroom is clicked again.  
+**Effect:** This prevents a smooth Follow Lightroom experience. Whenever Focus Point Viewer opens or refreshes after you select another photo, its window becomes active and receives keyboard input. This interrupts keyboard-driven workflows in Lightroom until you activate Lightroom again.
 
-**Reason:** Lightroom SDK does not allow to specify whether a floating dialog should be activated or not when opened. 
+**Reason:** The Lightroom SDK does not provide a way to specify whether a floating dialog should become active when it is opened.
 
-**Status:** Adobe has acknowledged the issue and a bug report has been filed.   
+**Status:** Adobe has acknowledged the issue, and a bug report has been filed.
 
-**Workaround:** Use [AutoHotkey companion script](#6-autohotkey-companion-script-for-windows) on Windows.
+**Workaround:** On Windows, use the [AutoHotkey Companion Script](#6-autohotkey-companion-script-for-windows).
 
-**How you can help:** If this issue affects your workflow, please consider adding your vote to the Adobe bug report. Adobe uses customer feedback to help prioritize bug fixes, and every vote increases the visibility of the report.  
-Voting is easy — simply sign in to the Adobe Community using your Adobe credentials and click the button.
+**How you can help:** If this issue affects your workflow, please consider voting for the Adobe bug report. Adobe uses customer feedback to help prioritize bug fixes, and every vote increases the visibility of the report.
 
-**Bug Report:** [https://community.adobe.com/bug-reports-674/p-keyboard-input-routing-of-floating-dialogs-depends-on-prior-sdk-calls-1631366](https://community.adobe.com/bug-reports-674/p-keyboard-input-routing-of-floating-dialogs-depends-on-prior-sdk-calls-1631366)
+To vote, sign in to the Adobe Community using your Adobe credentials and click the voting button.
+
+**Bug Report:**
+[Keyboard input routing of floating dialogs depends on prior SDK calls](https://community.adobe.com/bug-reports-674/p-keyboard-input-routing-of-floating-dialogs-depends-on-prior-sdk-calls-1631366)
 
 <br>
 
 ---
 
-### **<sup>3)</sup> Keyboard shortcuts do not work immediately after opening Focus Point Viewer in Interactive mode on Windows.** 
+### <sup>3)</sup> Keyboard shortcuts do not work immediately after opening Focus Point Viewer in Interactive mode on Windows
 
-**Effect:** In Second Screen Interactive mode, Focus Point Viewer is the active window but keyboard input is not received until the user presses Tab, Right Arrow, Down Arrow or clicks a UI control.   
+**Effect:** In Second Screen mode with Interactive behavior, Focus Point Viewer is the active window, but keyboard input is not received until you press Tab, Right Arrow, or Down Arrow, or click a UI control.
 
-**Reason:** Inconsistent behavior of the underlying SDK function on Windows vs macOS.
+**Reason:** Inconsistent behavior of the underlying SDK function on Windows and macOS.
 
-**Status:** A bug has been logged for this issue, and Adobe's engineering team is actively working on it.  
+**Status:** Adobe has logged a bug for this issue, and its engineering team is actively working on it.
 
-**Workaround:** Use [AutoHotkey companion script](#6-autohotkey-companion-script-for-windows) on Windows.
+**Workaround:** On Windows, use the [AutoHotkey Companion Script](#6-autohotkey-companion-script-for-windows).
 
-**How you can help:** If this issue affects your workflow, please consider adding your vote to the Adobe bug report. Adobe uses customer feedback to help prioritize bug fixes, and every vote increases the visibility of the report.  
-Voting is easy — simply sign in to the Adobe Community using your Adobe credentials and click the button.
+**How you can help:** If this issue affects your workflow, please consider voting for the Adobe bug report. Adobe uses customer feedback to help prioritize bug fixes, and every vote increases the visibility of the report.
 
-**Bug Report:** [https://community.adobe.com/bug-reports-674/p-floating-dialogs-are-opened-without-initial-keyboard-focus-1631363](https://community.adobe.com/bug-reports-674/p-floating-dialogs-are-opened-without-initial-keyboard-focus-1631363)
+To vote, sign in to the Adobe Community using your Adobe credentials and click the voting button.
 
-<br>
-
---- 
-
-### **<sup>4)</sup> Focus Point Viewer is always in front in Second Screen mode on Windows**
-
-**Effect:** In Second Screen mode on Windows, Focus Point Viewer is always displayed in front of all visible windows on the screen. It is not possible to bring other windows to front. This limits usability, particularly when Focus Point Viewer overlaps with applications that the user wants to run simultaneously. 
-
-**Reason:** Recent changes in LrC 15.1 by Adobe with respect to handling of floating dialogs. Earlier, floating dialogs were always in back, never in front. Now it's the opposite: floating dialogs always in front, never in back.
-
-**Status:** The respective [bug report](https://community.adobe.com/bug-reports-674/p-sdk-floating-dialogs-always-in-back-never-in-front-in-screen-mode-full-screen-on-windows-664457) is still under discussion at Adobe Community. The discussion suggests that the "always in front" behavior is limited to Lightroom screen modes (Windows -> Screen Mode) `Normal` and `Full Screen with Menubar`.    
-
-**Workaround:** Use the Lightroom screen mode `Full Screen` and Focus Point Viewer `Interactive` to bring Lightroom to the front until a different photo is selected. It is not possible to switch back and forth between Lightroom and the plugin. When switching to a different application via the Task Manager, the plugin window will still cover it.
+**Bug Report:** 
+[Floating dialogs are opened without initial keyboard focus](https://community.adobe.com/bug-reports-674/p-floating-dialogs-are-opened-without-initial-keyboard-focus-1631363)
 
 <br>
 
 --- 
 
-### **<sup>5)</sup> Direct View corner icons do not seamlessly blend with the photo when used on Windows**
+### <sup>4)</sup> Focus Point Viewer is always in front in Second Screen mode on Windows    
 
-**Effect:** Direct View on Windows produces corner markings for focus points, faces and subject areas with rectangular artifacts around the overlay image. See the screenshot in [section 2.1](#21-changing-the-active-display-mode-on-the-fly).  
+**Effect:** In Second Screen mode on Windows, the Focus Point Viewer window is always displayed in front of other windows. You cannot bring another application window to the foreground while the plugin window is visible. This limits usability when you want to work with other applications alongside Focus Point Viewer.
 
-**Reason:** Inconsistent behavior of the underlying SDK function **when using transparent PNG** overlays in overlapping layouts on Windows vs macOS.
+**Reason:** Changes Adobe introduced in Lightroom Classic 15.1 affected how floating dialogs are handled. Previously, floating dialogs were always displayed behind other windows. Since these changes, they are always displayed in front.
 
-**Status:** Adobe has acknowledged the issue and a bug report has been filed.  
+**Status:** The corresponding [Adobe bug report](https://community.adobe.com/bug-reports-674/p-sdk-floating-dialogs-always-in-back-never-in-front-in-screen-mode-full-screen-on-windows-664457) is still under discussion. The discussion suggests that the always-in-front behavior is limited to the Lightroom screen modes `Normal` and `Full Screen with Menubar`.
+
+**Workaround:** Set Lightroom's screen mode to `Full Screen` and use Focus Point Viewer in `Interactive` mode. This allows you to bring Lightroom to the foreground until you select another photo.
+
+However, this does not allow you to switch freely between Lightroom and other applications. When you switch to another application using Task Manager, the Focus Point Viewer window still covers it.
+
+<br>
+
+--- 
+
+### <sup>5)</sup> Direct View corner markers do not blend seamlessly with the photo on Windows
+
+**Effect:** In Direct View on Windows, the corner markers used for focus points, face detection, and subject detection appear with visible rectangular artifacts around the transparent overlay areas. See the screenshot in [section 2.1](#21-changing-the-active-display-mode-on-the-fly).
+
+**Reason:** The underlying Lightroom SDK handles transparent PNG overlays differently on Windows and macOS when they are used in overlapping layouts.
+
+**Status:** Adobe has acknowledged the issue, and a bug report has been filed.
 
 **Workaround:** Use Preview Image or Export Image instead.
 
-**How you can help:** If this issue affects your workflow, please consider adding your vote to the Adobe bug report. Adobe uses customer feedback to help prioritize bug fixes, and every vote increases the visibility of the report.  
-Voting is easy — simply sign in to the Adobe Community using your Adobe credentials and click the button.
+**How you can help:** If this issue affects your workflow, please consider voting for the Adobe bug report. Adobe uses customer feedback to help prioritize bug fixes, and every vote increases the visibility of the report.
 
-**Bug Report:** [https://community.adobe.com/bug-reports-674/p-windows-sdk-transparent-png-overlays-do-not-composite-correctly-in-overlapping-layouts-1628087](https://community.adobe.com/bug-reports-674/p-windows-sdk-transparent-png-overlays-do-not-composite-correctly-in-overlapping-layouts-1628087)
+To vote, sign in to the Adobe Community using your Adobe credentials and click the voting button.
 
-<br>
-
---- 
-
-### **<sup>6)</sup> Preview Image and Export Image are not yet available on macOS**
-
-**Effect:** macOS users are limited to using Direct View. While this display mode has many advantages, its use of corner markers may lack visual clarity to indicate focus points, detected faces and subjects, particularly if there are multiple marked areas in the photo. Preview Image and Export Image use full rectangle overlays which can improve visual clarity. 
-
-**Current status:** Prepare work on integration of ImageMagick for macOS.
+**Bug Report:** [Windows SDK: Transparent PNG overlays do not composite correctly in overlapping layouts](https://community.adobe.com/bug-reports-674/p-windows-sdk-transparent-png-overlays-do-not-composite-correctly-in-overlapping-layouts-1628087)
 
 <br>
 
 --- 
 
-As Adobe addresses these SDK issues, the corresponding limitations will no longer apply in future versions of Focus Point Viewer.
+### <sup>6)</sup> Preview Image and Export Image are not yet available on macOS
+
+**Effect:** macOS users are currently limited to Direct View. While this display mode has many advantages, its corner markers can make it harder to distinguish focus points, face-detection markers, and subject-detection markers, particularly when a photo contains multiple marked areas. Preview Image and Export Image use full rectangle overlays, which can make these markers easier to interpret.
 
 <br>
+
+
 
 ## 6. AutoHotkey Companion Script for Windows
 
-**Windows users:** Focus Point Viewer now includes an optional AutoHotkey companion script that automatically works around two current Lightroom SDK limitations affecting Second Screen mode.
+**Windows users:** Focus Point Viewer includes an optional AutoHotkey companion script that works around two Lightroom SDK limitations affecting Second Screen mode.
 
-Limitations 2) and 3) prevent a smooth user experience in Follow and Interactive modes. As this would significantly reduce the plugin's effectiveness when used in these modes, considerable effort has been invested in finding workarounds.  
+Limitations 2 and 3 can interfere with the Follow Lightroom and Interactive workflows. To make these modes more convenient to use, the script provides workarounds for both issues.
 
-These workarounds have been implemented in an AutoHotkey script called `FixSecondScreen`, which is included in the plugin installation package. The script is provided in both source code and compiled executable formats.  
+The script, called `FixSecondScreen`, is included in the plugin installation package. It is provided in both source code and compiled executable formats.
 
 ### Installation
 
-The `FixSecondScreen.exe` file can be found in the `ahk` folder of the `focuspoints.lrplugin` folder.  
-To activate the fix, run the executable and drag it to your Windows Startup folder, so that it is automatically available each time you start Windows. A green icon in the system tray indicates that the script is active.
+The `FixSecondScreen.exe` file is located in the `ahk` folder inside the `focuspoints.lrplugin` folder.
 
-### How it works  
+To activate the workaround, create a shortcut to `FixSecondScreen.exe` and place the shortcut in your Windows Startup folder. This ensures that the script starts automatically whenever you start Windows. A green icon in the system tray indicates that the script is running.
 
-To overcome the limitations imposed by the current implementation of the Lightroom SDK, the script mimics the actions a user would take to resolve the issue. The script consists of two independent watchers: one for Follow mode and one for Interactive mode.
+### How it works
 
+The script simulates actions that a user would otherwise have to perform manually to work around the Lightroom SDK limitations. It consists of two independent watchers: one for Follow Lightroom and one for Interactive mode.
 
-#### Focus Point Viewer always becomes the active window when opened
-While Follow mode is open, the watcher keeps Lightroom as the active application so that keyboard navigation continues to work. The watcher virtually clicks into Lightroom as soon as a window with the title 'Focus Points Follow ...' becomes the active window. 
+#### Follow Lightroom: Keeping Lightroom active
 
-Consequently, minimizing Lightroom while the Follow window is visible immediately restores Lightroom. Minimize or close the Follow window first if you want to minimize Lightroom.
+While Follow Lightroom is active, the watcher ensures that Lightroom remains the active application so that keyboard navigation continues to work.
 
-Also, it is not possible to operate the plugin using keyboard shortcuts with the fix enabled.
+As soon as a window with a title beginning with `Focus Points Follow ...` becomes active, the watcher virtually clicks into Lightroom.
 
+**Important:** While this workaround is enabled, you cannot interact reliably with Focus Point Viewer in Follow Lightroom mode. You can click the plugin window and perform an operation, but as soon as the window refreshes, `FixSecondScreen` takes keyboard focus away from the plugin and returns it to Lightroom. Since almost any operation triggers a refresh, this effectively prevents you from continuing to work with the plugin window.
 
-#### Keyboard shortcuts do not work immediately after opening Focus Point Viewer in Interactive mode on Windows
+Also, minimizing Lightroom while the Follow Lightroom window is visible immediately restores Lightroom. Minimize or close the Follow Lightroom window first if you want to minimize Lightroom.
 
-While Interactive mode is open, the watcher ensures that the Focus Points dialog receives keyboard input. As soon as a window with the title 'Focus Points Interactive ...' is detected, the watcher activates this window and virtually presses the Down Arrow key, causing the keyboard shortcut entry field to receive keyboard input.   
+#### Interactive: Restoring keyboard focus
 
-<br>
+While Interactive mode is active, the watcher ensures that the Focus Point Viewer window receives keyboard input.
 
-Note: The content of `FixSecondScreen` could also have been included in the `FocusPointsHotkey` script, but it has been deliberately separated to allow users to run either script independently or both together.
+As soon as a window with a title beginning with `Focus Points Interactive ...` is detected, the watcher activates that window and virtually presses the Down Arrow key. This gives keyboard focus to the keyboard shortcut entry field, allowing keyboard shortcuts to work immediately.
 
+**Note:** The functionality of `FixSecondScreen` could also have been incorporated into the `FocusPointsHotkey` script. However, it has deliberately been kept separate so that users can run either script independently or both together.

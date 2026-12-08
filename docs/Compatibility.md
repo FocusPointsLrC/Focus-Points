@@ -29,7 +29,7 @@
   
 
 * Fujifilm
-  * Mirroless: X-series (from X100 in 2011 up to X-H2S today), GFX-series
+  * Mirrorless: X-series (from X100 in 2011 up to X-H2S today), GFX-series
   * Compact: FinePix models after 2007  
   * Face and subject detection
 
@@ -81,7 +81,7 @@ The Straightening function relies on the presence of the `RollAngle` tag in the 
 - Canon 
   - R5 (FW 1.5), R5m2
   - R6m2 (FW 1.4), R6m3
-  - R7 (FW 1.3), R8 (FW 1.2), R10??
+  - R7 (FW 1.3), R8 (FW 1.2)
 - Nikon (D5, D500 and later models)
 - Fujifilm (XT-5 and later models)<sup>1</sup>
 - Olympus/OM (EM-1/5/10 III and later models)
@@ -102,8 +102,7 @@ Whether this feature is useful for straightening images is up to the individual 
 
 Unfortunately, it seems that Sony does not record roll angle information in photo metadata. Even a deep analysis of a series of custom-made A7RV test images did not reveal any evidence of its presence.
 
-Straighten Images is not available for LR5, since version 5.x of the Lightroom SDK does not yet supported the  required functionality.
-
+Straighten Images is not available for LR5, since version 5.x of the Lightroom SDK does not support the required functionality.
 <br>
 
 ## Features not supported in earlier versions of Lightroom    

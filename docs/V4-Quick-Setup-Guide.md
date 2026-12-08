@@ -1,6 +1,6 @@
 # Quick Setup Guide
 
-### [Getting started with V3.x](#v3x-quick-setup-guide)
+### [Getting started with V3](#v3-quick-setup-guide)
 
 ### [Getting started with V4](#v4-quick-setup-guide)
 
@@ -8,37 +8,45 @@
 
 <br>
 
-# V3.x Quick Setup Guide
+# V3 Quick Setup Guide
 
-Focus Point Viewer works well with its default settings. This guide only covers the few options you may want to adjust before using the plugin.
+Focus Point Viewer works well with its default settings. This guide covers the main settings you may want to review before using the plugin.
 
 Some steps are specific to the operating system (OS) you are running.   
 To keep things simple, there are separate sections for **[Windows](#v3-setup-on-windows)** and **[macOS](#v3-setup-on-macos)**.
 
-<br>
+This document applies to the plugin settings of V3.6 and later versions.<br>
 
 ## V3 Setup on Windows
 
-1. Download and install the plugin [↗](Focus-Points.md#21-installation)<br>
-2. Optional: Configure a keyboard shortcut [↗](Focus-Points.md#windows) to launch Focus Point Viewer.<br>
-3. Configure plugin settings:<br>
-   Select `Focus Point Viewer` from the list of installed plugins (_Library → File → Plug-in Manager_) and check the `Screen Scaling` and `User Interface` sections:<br><br>
-    <img src="images/Quick Setup V3x WIN.jpg" alt="Focus Point Viewer settings on Windows (V3.x)" style="width: 600px;"/><br>
-    _The highlighted settings are the only ones that normally require attention. All other settings can safely remain at their defaults._<br><br>
+1. Download and install the plugin [↗](Focus-Points.md#21-installation)
 
-   1. Set your preferred plugin window size.<br> 
-      1. If you are using the Windows Display Settings to scale your display, you can use the `Screen Scaling` setting to apply the same or a similar setting for the plugin window. Otherwise the plugin window may exceed the dimensions of your screen. [↗](Focus-Points.md#screen-scaling)<br>
-      2. While the `Screen Scaling` setting can be used to normalize the plugin window size, the `Size of plugin window` setting can be used to define its dimensions. There are eleven sizes to choose from, ranging from `4XL` (90%) down to `XS` (40%). The percentage determines the size of the displayed photo relative to the dimensions of the Lightroom application window. [↗](Focus-Points.md#size-of-plugin-window)  
-       You can also change the plugin window size later by using `<` and `>` keyboard shortcuts to make it bigger or smaller.<br><br>
-   2. `Controls for flagging, rating and coloring a photo` [↗](Focus-Points.md#enable-controls-for-tagging)<br>
-      1. If you want to use Focus Point Viewer in your image culling process, you can use these controls to tag images. If you don't, you can set it to `Off`, which will make the control bar look less cluttered.<br>
-      2. If you also want to use them, select your keyboard layout. This is required because the Shift-0..9 key combinations usually produce codes that depend on the keyboard layout. [↗](Focus-Points.md#keyboard-layout)<br><br> 
-   3. `Preview Image` performance settings [↗](Focus-Points.md#how-to-reduce-long-wait-times-when-opening-the-plugin-window-on-windows)<br>
-      On Windows, the time to open Focus Point Viewer largely depends on whether a preview of the selected photo is available in Lightroom. If a preview is available, it can be obtained instantly. Otherwise, it can take several seconds for the plugin window to appear. <br>
-   You can control how long to wait for a preview. If Lightroom cannot provide one within the given time frame, `Export Image` is used instead. If you are not satisfied with the results produced by the default setting of 0.5 seconds, the user manual provides detailed information on how to determine the best value for your setup. [↗](Focus-Points.md#how-to-reduce-long-wait-times-when-opening-the-plugin-window-on-windows)<br>
+2. Optional: Configure a keyboard shortcut [↗](Focus-Points.md#windows) to launch Focus Point Viewer.
 
-4. **That's it! You're ready to use Focus Point Viewer.**<br> 
-   You can start it either by pressing the hotkey `NumPad *` (if configured in step 2) or by selecting `File → Plug-in Extras → Show Focus Point`.
+3. Optional: Explore the plugin settings
+
+   **Focus Point Viewer works well with its default settings, so no initial configuration is necessary.**<br>However, you can customize various aspects of the plugin to suit your preferences.<br>
+
+   To access the settings, select `Focus Point Viewer` from the list of installed plugins (`File → Plug-in Manager`).<br>
+
+   <img src="images/Quick Setup V3 WIN.jpg" alt="Focus Point Viewer settings on Windows (V3.x)"/><br>
+
+   The settings are organized into the following sections:<br>
+
+   | Settings section | What you can configure |
+   |---|---|
+   | **Display** | Display scaling, plugin window size, Photo View image performance |
+   | **Marker Appearance** | Appearance of focus point, face-detection, and subject-detection markers |
+   | **User Interface** | Keyboard layout and mouse and keyboard controls for tagging and straightening photos |
+   | **Straightening** | How photos are straightened based on their roll angle |
+   | **Logging** | Logging options for troubleshooting |
+   | **Updates** | How the plugin checks for updates |
+
+   For details about individual settings, see the corresponding sections in the [User Manual](Focus-Points.md).
+
+4. **That's it! You're ready to use Focus Point Viewer.**
+
+   You can launch the plugin either by pressing the `NumPad *` hotkey (if configured in step 2) or by selecting `File → Plug-in Extras → Show Focus Point`.
 
 <br>
 
@@ -46,18 +54,34 @@ To keep things simple, there are separate sections for **[Windows](#v3-setup-on-
 
 The macOS version has fewer settings than the Windows version. The plugin does not depend on an OS display scaling factor and uses `Direct View`, so `Preview Image` settings do not apply. [↗](V4-New-Features.md#2-display-modes)
 
-1. Download and install the plugin [↗](Focus-Points.md#21-installation)<br>
-2. Optional: Assign a shortcut to run the plugin [↗](Focus-Points.md#macos)<br>
-3. Configure plugin settings:<br>
-   Select `Focus Point Viewer` from the list of installed plugins (_Library → File → Plug-in Manager_) and check the `User Interface` section:<br><br><img src="images/Quick Setup V3x MAC.jpg" alt="Focus Point Viewer settings on macOS (V3.x)" style="width: 600px;"/><br>
-    _The highlighted settings are the only ones that normally require attention. All other settings can safely remain at their defaults._<br><br>
+1. Download and install the plugin [↗](Focus-Points.md#21-installation)
 
-   1. `Controls for flagging, rating and coloring a photo` [↗](Focus-Points.md#enable-controls-for-tagging)<br>
-      1. If you want to use Focus Point Viewer in your image culling process, you can use these controls to tag images. If you don't, you can set it to `Off`, which will make the control bar look less cluttered.
-      2. If you also want to use them, select your keyboard layout. This is required because the Shift-0..9 key combinations usually produce codes that depend on the keyboard layout.  [↗](Focus-Points.md#keyboard-layout)<br>  
+2. Optional: Configure a keyboard shortcut [↗](Focus-Points.md#windows) to launch Focus Point Viewer.
 
-4. **That's it! You're ready to use Focus Point Viewer.**<br> 
-   You can start it either by pressing the hotkey you configured in step 2 or by selecting `File → Plug-in Extras → Show Focus Point`.
+3. Optional: Explore the plugin settings
+
+   **Focus Point Viewer works well with its default settings, so no initial configuration is necessary.**<br>However, you can customize various aspects of the plugin to suit your preferences.<br>
+
+   To access the settings, select `Focus Point Viewer` from the list of installed plugins (`File → Plug-in Manager`).<br>
+
+   <img src="images/Quick Setup V3 MAC.jpg" alt="Focus Point Viewer settings on macOS (V3.x)" /><br>
+
+   The settings are organized into the following sections:<br>
+
+   | Settings section | What you can configure |
+   |---|---|
+   | **Display** | Plugin window size |
+   | **Marker Appearance** | Appearance of focus point, face-detection, and subject-detection markers |
+   | **User Interface** | Keyboard layout and mouse and keyboard controls for tagging and straightening photos |
+   | **Straightening** | How photos are straightened based on their roll angle |
+   | **Logging** | Logging options for troubleshooting |
+   | **Updates** | How the plugin checks for updates |
+
+   For details about individual settings, see the corresponding sections in the [User Manual](Focus-Points.md).
+
+4. **That's it! You're ready to use Focus Point Viewer.**
+
+   You can launch the plugin either by pressing the `NumPad *` hotkey (if configured in step 2) or by selecting `File → Plug-in Extras → Show Focus Point`.
 
 <br>
 
@@ -68,63 +92,113 @@ This guide helps you configure the main new features introduced in V4, particula
 Some steps are specific to the operating system (OS) you are running.   
 To keep things simple, there are separate sections for **[Windows](#v4-setup-on-windows)** and **[macOS](#v4-setup-on-macos)**.
 
+This document applies to the plugin settings of V4 PRE 6 and later versions.
+
 ## V4 Setup on Windows
 
-1. Download and install the plugin [↗](Focus-Points.md#21-installation)<br>
-2. Load the AutoHotkey companion script [↗](V4-New-Features.md#6-autohotkey-companion-script-for-windows) to work around current Lightroom SDK limitations and provide a smoother experience in the `Follow` and `Interactive` modes.<br>
-3. Optional: Configure a keyboard shortcut [↗](Focus-Points.md#windows) to launch Focus Point Viewer.<br>
-4. Configure plugin settings:<br>
-   Select `Focus Point Viewer` from the list of installed plugins (_Library → File → Plug-in Manager_) and check the `Screen Scaling` and `User Interface` sections:<br><br>
-    <img src="images/Quick Setup V4 WIN.jpg" alt="Focus Point Viewer settings on Windows (V4)" style="width: 600px;"/><br>
-    _The highlighted settings are the only ones that normally require attention. All other settings can safely remain at their defaults._<br><br>
- 
-   1. `Second Screen` mode and behavior: [↗](V4-New-Features.md#13-configuration)<br>
-       1. Set `Second Screen` to `On` to continue working in Lightroom while Focus Point Viewer remains open.<br>
-       Set it to `Off` to restore the legacy behavior of previous versions, in which Lightroom could not be used while the plugin was open.
-      2. Choose whether you want to use `Follow` mode while working in Lightroom or `Interactive` mode.
-      3. Select the aspect ratio used in Second Screen mode.<br><br>     
-   2. `Display mode` [↗](V4-New-Features.md#2-display-modes)<br>
-      1. In `Interactive` mode, `Preview Image` is generally the recommended display mode. The use of `Direct View` is currently impaired by a Lightroom SDK limitation. [↗](V4-New-Features.md#5-direct-view-corner-icons-do-not-seamlessly-blend-with-the-photo-when-used-on-windows)
-      2. In `Follow` mode, you may consider `Direct View`, particularly if you are not interested in viewing every photo but only specific ones. `Direct View` is fast and runs entirely in-memory. `Preview Image` involves disk operations that may slightly impair the user experience in Lightroom.  
-      When you want to inspect a particular photo, you can temporarily switch the display mode to update the image. [↗](V4-New-Features.md#21-changing-the-active-display-mode-on-the-fly)<br><br> 
-   3. Set your preferred plugin window size.<br>
-       1. If you are using the Windows Display Settings to scale your display, you can use the `Screen Scaling` setting to apply the same or a similar setting for the plugin window. Otherwise the plugin window may exceed the dimensions of your screen. [↗](Focus-Points.md#screen-scaling)
-      2. If you have a multiple-display setup and you want to run the plugin on another display than Lightroom, use the `Second Screen display` setting to select the display.
-      3. While the `Screen Scaling` setting can be used to normalize the plugin window size, the `Size of plugin window` slider can be used to define its dimensions. There are eleven sizes to choose from, ranging from `4XL` (90%) down to `XS` (40%). The percentage determines the size of the displayed photo relative to the dimensions of the selected display. [↗](Focus-Points.md#size-of-plugin-window)<br><br>
-   4. `Controls for flagging, rating and coloring a photo` [↗](Focus-Points.md#enable-controls-for-tagging)<br>
-      1. These controls were originally introduced because Lightroom could not be accessed while Focus Point Viewer was open. This is normally not required in Second Screen mode. You can set it to `Off`, which will make the control bar look less cluttered.
-      2. If you also want to use these controls in Second Screen mode, select your keyboard layout. [↗](Focus-Points.md#keyboard-layout)<br><br> 
-   5. `Preview Image` performance settings [↗](Focus-Points.md#how-to-reduce-long-wait-times-when-opening-the-plugin-window-on-windows)<br>
-      In `Preview Image` display mode, the time required to display a photo largely depends on whether a preview of the selected photo is available in Lightroom. If a preview is available, it can be obtained almost instantly. Otherwise, it can take several seconds for the image to become available. <br>
-   You can control how long to wait for a preview. If Lightroom cannot provide one within the given time frame, `Export Image` is used instead. If you are not satisfied with the results produced by the default setting of 0.5 seconds, the user manual provides detailed information on how to determine the best value for your setup. [↗](Focus-Points.md#how-to-reduce-long-wait-times-when-opening-the-plugin-window-on-windows)<br>
-5. **That's it! You're ready to use Focus Point Viewer.**<br> 
-   You can start it either by pressing the hotkey `NumPad *` (if configured in step 3) or by selecting `File → Plug-in Extras → Show Focus Point`.
+1. Download and install the plugin [↗](Focus-Points.md#21-installation)
+
+2. Optional: Configure a keyboard shortcut [↗](Focus-Points.md#windows) to launch Focus Point Viewer.
+
+3. **Configure Second Screen mode**
+
+   Second Screen mode allows you to keep Focus Point Viewer open while continuing to work in Lightroom. Decide whether you want to use this feature:
+
+   - Set `Second Screen mode` to `On` (default) to continue working in Lightroom while Focus Point Viewer remains open.
+   - Set it to `Off` to use the traditional behavior, in which Lightroom cannot be accessed while Focus Point Viewer is open.<br>
+
+   If you enable Second Screen mode, choose between the following behaviors:
+
+   - `Interactive` – You work with Focus Point Viewer while retaining access to Lightroom, for example, to select photos in the filmstrip or even change the plugin's settings.
+   - `Follow Lightroom` – While you work in Lightroom, Focus Point Viewer follows the photo selected in Lightroom, ideally on a second display.
+
+   If you use `Follow Lightroom`, consider the following additional settings:
+
+   - **Window size reference:** Choose the display on which you intend to run the plugin.
+
+   - **Plugin window size:** Adjust the size of the plugin window to suit your display setup.
+   [↗](V4-New-Features.md#13-configuration)
+
+4. Optional: Explore the remaining plugin settings
+
+   In addition to the Second Screen settings described above, Focus Point Viewer offers further options to customize its appearance and behavior.
+
+   To access the settings, select `Focus Point Viewer` from the list of installed plugins (`File → Plug-in Manager`).
+
+   <img src="images/Quick Setup V4 WIN.jpg" alt="Focus Point Viewer settings on Windows (V4)" style="width: 600px;"/>
+
+   The settings are organized into the following sections:<br>
+
+   | Settings section | What you can configure |
+   |---|---|
+   | **Display** | Display scaling, display selection, plugin window size, display mode, and Photo View image performance |   | **Second Screen** | Second Screen mode and behavior, Photo View aspect ratio |
+   | **Marker Appearance** | Appearance of focus point, face-detection, and subject-detection markers |
+   | **User Interface** | Keyboard layout and mouse and keyboard controls for tagging and straightening photos |
+   | **Straightening** | How photos are straightened based on their roll angle |
+   | **Logging** | Logging options for troubleshooting |
+   | **Updates** | How the plugin checks for updates |
+
+   For details about individual settings, see the corresponding sections in the [User Manual](Focus-Points.md).
+
+5. **That's it! You're ready to use Focus Point Viewer.**
+
+   You can launch the plugin either by pressing the `NumPad *` hotkey (if configured in step 2) or by selecting `File → Plug-in Extras → Show Focus Point`.
 
 <br>
 
 ## V4 Setup on macOS
 
-The macOS version currently requires less configuration because some V4 features are still under development or limited by the Lightroom SDK.
+1. Download and install the plugin [↗](Focus-Points.md#21-installation)
 
-1. Download and install the plugin [↗](Focus-Points.md#21-installation)<br>
-2. Optional: Assign a shortcut to run the plugin [↗](Focus-Points.md#macos)<br>
-3. Configure plugin settings:<br>
-   Select `Focus Point Viewer` from the list of installed plugins (_Library → File → Plug-in Manager_) and check the `User Interface` section:<br><br><img src="images/Quick Setup V4 MAC.jpg" alt="Focus Point Viewer settings on macOS (V4)" style="width: 600px;"/><br>
-     _The highlighted settings are the only ones that normally require attention. All other settings can safely remain at their defaults._<br><br>
-   1. `Second Screen` mode and behavior: [↗](V4-New-Features.md#13-configuration)<br>
-       1. Set `Second Screen` to `On` to continue working in Lightroom while Focus Point Viewer remains open.<br>
-       Set it to `Off` to restore the legacy behavior of previous versions, in which Lightroom could not be used while the plugin was open.
-      2. Currently, `Interactive` is the recommended mode for macOS. Current Lightroom SDK limitations affect the usability of `Follow` mode because each time the plugin window is refreshed (closed and reopened), it becomes the active window and takes focus away from Lightroom, interrupting ongoing operations. [↗](V4-New-Features.md#2-focus-point-viewer-always-becomes-the-active-window-when-opened)
-        If the `Follow` workflow is important to you, please vote for the linked Adobe bug report. Community votes help increase its visibility.<br>
-      3. Select the aspect ratio used in Second Screen mode.<br><br>
-   2. Set your preferred plugin window size.<br>
-       1. If you have a multiple-display setup and you want to run the plugin on another display than Lightroom, use the `Second Screen display` setting to select the display.<br>
-      2. Use the `Size of plugin window` slider to define the dimensions of the plugin window. There are eleven sizes to choose from, ranging from `4XL` (90%) down to `XS` (40%). The percentage determines the size of the displayed photo relative to the dimensions of the selected display. [↗](Focus-Points.md#size-of-plugin-window)<br><br>
-   3. `Controls for flagging, rating and coloring a photo` [↗](Focus-Points.md#enable-controls-for-tagging)<br>
-      1. These controls were originally introduced because Lightroom could not be accessed while Focus Point Viewer was open. This is normally not required in Second Screen mode. You can set it to `Off`, which will make the control bar look less cluttered.<br>
-      2. If you also want to use these controls in Second Screen mode, select your keyboard layout. [↗](Focus-Points.md#keyboard-layout)<br><br>
+2. Optional: Configure a keyboard shortcut [↗](Focus-Points.md#windows) to launch Focus Point Viewer.
 
-   **Note:** V4 PRE 5 only supports `Direct View` on macOS. `Preview Image` and `Export Image` will be introduced in a subsequent pre-release. This will also make the `Display mode` and `Preview Image` performance settings available on macOS.
+3. **Configure Second Screen mode**
 
-4. **That's it! You're ready to use Focus Point Viewer.**<br>
-   You can start it either by pressing the hotkey you configured in step 2 or by selecting `File → Plug-in Extras → Show Focus Point`.
+   Second Screen mode allows you to keep Focus Point Viewer open while continuing to work in Lightroom. Decide whether you want to use this feature:
+
+   - Set `Second Screen mode` to `On` (default) to continue working in Lightroom while Focus Point Viewer remains open.
+   - Set it to `Off` to use the traditional behavior, in which Lightroom cannot be accessed while Focus Point Viewer is open.<br>
+
+   If you enable Second Screen mode, choose between the following behaviors:
+
+   - `Interactive` – You work with Focus Point Viewer while retaining access to Lightroom, for example, to select photos in the filmstrip or even change the plugin's settings.
+   - `Follow Lightroom`<sup>1</sup> – While you work in Lightroom, Focus Point Viewer follows the photo selected in Lightroom, ideally on a second display.
+
+   If you use `Follow Lightroom`<sup>1</sup>, consider the following additional settings:
+
+   - **Window size reference:** Choose the display on which you intend to run the plugin.
+
+   - **Plugin window size:** Adjust the size of the plugin window to suit your display setup.
+   [↗](V4-New-Features.md#13-configuration)
+
+4. Optional: Explore the remaining plugin settings
+
+   In addition to the Second Screen settings described above, Focus Point Viewer offers further options to customize its appearance and behavior.
+
+   To access the settings, select `Focus Point Viewer` from the list of installed plugins (`File → Plug-in Manager`).
+
+   <img src="images/Quick Setup V4 MAC.jpg" alt="Focus Point Viewer settings on macOS (V4)" style="width: 600px;"/>
+
+   The settings are organized into the following sections:<br>
+
+   | Settings section | What you can configure |
+   |---|---|
+   | **Display** | Display selection, plugin window size |
+   | **Second Screen** | Second Screen mode and behavior, Photo View aspect ratio |
+   | **Marker Appearance** | Appearance of focus point, face-detection, and subject-detection markers |
+   | **User Interface** | Keyboard layout and mouse and keyboard controls for tagging and straightening photos |
+   | **Straightening** | How photos are straightened based on their roll angle |
+   | **Logging** | Logging options for troubleshooting |
+   | **Updates** | How the plugin checks for updates |
+
+   For details about individual settings, see the corresponding sections in the [User Manual](Focus-Points.md).
+
+5. **That's it! You're ready to use Focus Point Viewer.**
+
+   You can launch the plugin either by pressing the `NumPad *` hotkey (if configured in step 2) or by selecting `File → Plug-in Extras → Show Focus Point`.
+
+<br>
+
+<sup>1</sup> Currently, `Interactive` is the recommended mode for macOS.<br>
+Current Lightroom SDK limitations affect the usability of `Follow Lightroom` mode because each time the plugin window is refreshed (closed and reopened), it becomes the active window and takes focus away from Lightroom, interrupting ongoing operations [↗](V4-New-Features.md#2-focus-point-viewer-always-becomes-the-active-window-when-opened)<br>
+ If the `Follow Lightroom` workflow is important to you, please vote for the linked Adobe bug report. Community votes help increase its visibility.<br>

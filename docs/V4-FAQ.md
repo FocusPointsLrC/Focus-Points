@@ -113,7 +113,7 @@ The autofocus display requires certain metadata to be available as part of the i
 
 The same applies to straightening images. Please note that this is independent of the ability to display focus points. For instance, a camera may record AF metadata but not roll angle information. This is why the [compatibility list](Compatibility.md) has separate sections.
 
-There are also a number of specific reasons why Focus Point Viewer does not seem to work with  certain images. This is indicated by an error message in the `Focus Information` section. Clicking the blue link icon provides more information about the underlying problem. [↗](Troubleshooting_FAQ.md)
+There are also a number of specific reasons why Focus Point Viewer does not seem to work with  certain images. This is indicated by an error message in the `Focus Information` section. Clicking the blue link icon provides more information about the underlying problem. [↗](Understanding-Focus-Results.md)
 
 <img src="images/FAQ%20Focus%20Info%20missing.jpg" alt="FAQ Focus Info missing"><br>
 
@@ -151,7 +151,7 @@ _The plugin package is safe and does not contain any infected or dangerous files
 
 #### Is there anything I need to do after installation, or can I start using it right away?
 
-V3.5 works well with its default settings. There are only a few options you may want to adjust before using the plugin. [↗](V4-Quick-Setup-Guide.md#v3x-quick-setup-guide)
+V3.5 works well with its default settings. There are only a few options you may want to adjust before using the plugin. [↗](V4-Quick-Setup-Guide.md#v3-quick-setup-guide)
 
 V4 introduces Second Screen mode and additional display modes. To use these features effectively, you should adapt the settings to your intended workflow. [↗](V4-Quick-Setup-Guide.md#v4-quick-setup-guide)
 
@@ -211,7 +211,7 @@ _Focus Point Viewer features can be controlled entirely using the keyboard._
 
 This is due to inconsistent behavior of the underlying Lightroom SDK function when using transparent PNG overlays in overlapping layouts on Windows vs macOS. 
 
-**See also:** [Known Limitations 5)](V4-New-Features.md#5-direct-view-corner-icons-do-not-seamlessly-blend-with-the-photo-when-used-on-windows) for background information, a possible workaround, and instructions on how to support the Adobe bug report.
+**See also:** [Known Limitations 5)](V4-New-Features.md#5-direct-view-corner-markers-do-not-blend-seamlessly-with-the-photo-on-windows) for background information, a possible workaround, and instructions on how to support the Adobe bug report.
 
 _This limitation of the Lightroom SDK only affects Windows and does not indicate a problem with your GPU._
 
@@ -231,7 +231,7 @@ _Support for macOS is planned for a future V4 pre-release._
 
 #### How can I stop Focus Point Viewer from switching back to the primary screen on macOS?
 
-This was caused by an issue in the Lightroom SDK prior to LrC 15.5 (August 2026). [↗](V4-New-Features.md#1-focus-point-viewer-does-not-remember-its-position-on-a-secondary-monitor-on-macos).
+This was caused by an issue in the Lightroom SDK prior to LrC 15.5 (August 2026). [↗](V4-New-Features.md#1-resolved-focus-point-viewer-does-not-remember-its-position-on-a-secondary-monitor-on-macos).
 
 If you are still experiencing this problem, please update Lightroom Classic to version 15.5.<br>
 An update of Focus Point Viewer (V4 PRE 4) has been released in parallel to LrC 15.5 to unlock the `Follow Lightroom` mode on macOS.
@@ -389,14 +389,14 @@ In general, the time it takes to open Focus Point Viewer depends on the followin
 
 For a given setup, the display mode used by Focus Point Viewer can make a difference.<br>
 
-**V3.x:**<br>
+**V3:**<br>
 On macOS, Focus Point Viewer uses `Direct View` which is the fastest way to display an image.<br> 
 On Windows, `Preview Image` is used since `Direct View` is limited by the Lightroom SDK. `Preview Image` requires a preview of the photo, which can have a significant impact. See [How to reduce long wait times when opening the plugin window on Windows](Focus-Points.md#how-to-reduce-long-wait-times-when-opening-the-plugin-window-on-windows) for a detailed explanation what you can do to improve speed. 
 
 **V4:**<br>
 V4 provides extended support for Display Modes. [↗](V4-New-Features.md#2-display-modes)  
 On macOS, Focus Point Viewer uses `Direct View` which is the fastest way to display an image.<br>
-On Windows, you can now also select the 'Direct View' option, but the presentation [↗](V4-New-Features.md#21-changing-the-active-display-mode-on-the-fly) in this mode is limited. [↗](V4-New-Features.md#5-direct-view-corner-icons-do-not-seamlessly-blend-with-the-photo-when-used-on-windows)      
+On Windows, you can now also select the 'Direct View' option, but the presentation [↗](V4-New-Features.md#21-changing-the-active-display-mode-on-the-fly) in this mode is limited. [↗](V4-New-Features.md#5-direct-view-corner-markers-do-not-blend-seamlessly-with-the-photo-on-windows)      
 If visual appearance is more important than speed in your workflow, the right choice for you is `Preview Image`.  See [How to reduce long wait times when opening the plugin window on Windows](Focus-Points.md#how-to-reduce-long-wait-times-when-opening-the-plugin-window-on-windows) for a detailed explanation what you can do to improve speed.
 
 _If you're not using an outdated setup, the plugin can open a photo in between 0.5 and 1 second, unless a preview is not yet available in Lightroom._ 
