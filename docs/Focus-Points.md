@@ -849,6 +849,7 @@ This section contains settings that let you customize the appearance and functio
 <img src="images/Settings - User Interface.jpg" alt="Settings - User Interface"/>
 
 <span id="text-input-field-for-keyboard-shortcuts"></span>
+<span id="text-input-field-for-keyboard shortcuts"></span>
 **_Appearance of the text input field for keyboard shortcuts_**. Default setting: `Regular`
 
 The text input field used to capture keyboard shortcuts is visible by default, making it easier to see whether it has [keyboard focus](#important-technical-note-on-keyboard-shortcuts).
@@ -881,6 +882,7 @@ Turn this setting off to hide the tagging controls in the Focus Point Viewer and
 
 Turn this setting off to hide the straightening controls in the Focus Point Viewer and disable the related keyboard shortcuts.
 
+<span id="truncate-or-wrap-long-strings"></span>
 <span id="truncate-or-wrap-long-text"></span>
 **_Truncate or wrap text after x characters_**. Default setting: `On`, `32` characters
 
@@ -892,6 +894,7 @@ Truncated strings end with an ellipsis (...). The full text is available in a to
 <br><br>
 
 
+<span id="straightening-options"></span>
 ### 2.5.5 Straightening
 
 These settings control how [Straighten Images](#24-straighten-images) operates.
@@ -937,6 +940,7 @@ Select the minimum condition that will trigger the summary dialog at the end of 
 For example, the default setting, `Skipped Images`, displays the summary if any images were skipped or if warnings or errors occurred. Selecting `Errors` displays the summary only if errors occurred; skipped images and warnings alone will not trigger it.
 <br><br>
 
+<span id="logging"></span>
 ### 2.5.6 Logging
 
 **_Logging level_**. Default setting: `Auto`
