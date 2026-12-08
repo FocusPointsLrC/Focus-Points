@@ -871,23 +871,26 @@ The first time you use a keyboard shortcut, a dialog prompts you to select your 
 
 The predefined options cover a wide range of keyboard layouts. Additional layouts can be added on request. Note that, in this context, *keyboard layout* refers only to the characters produced by the `0`–`9` keys in the top row of the keyboard, not to the entire keyboard layout.
 
+<span id="enable-controls-for-tagging"></span>
 **_Enable mouse and keyboard controls for flagging, rating, and applying color labels to photos_**. Default setting: `On`
 
 Turn this setting off to hide the tagging controls in the Focus Point Viewer and disable the related keyboard shortcuts.
 
+<span id="enable-controls-for-straightening"></span>
 **_Enable mouse and keyboard controls for straightening photos_**. Default setting: `On`
 
 Turn this setting off to hide the straightening controls in the Focus Point Viewer and disable the related keyboard shortcuts.
 
+<span id="truncate-or-wrap-long-text"></span>
 **_Truncate or wrap text after x characters_**. Default setting: `On`, `32` characters
 
-<span id="truncate-or-wrap-long-text"></span>
 This setting determines how long strings, such as metadata values or file names, are displayed.
 
 When enabled, strings longer than the specified limit are truncated. You can set the limit to between 10 and 100 characters.
 
 Truncated strings end with an ellipsis (...). The full text is available in a tooltip when you hover over the string with the mouse. A few selected metadata tags are displayed with line wrapping instead.
 <br><br>
+
 
 ### 2.5.5 Straightening
 
