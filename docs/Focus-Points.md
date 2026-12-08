@@ -693,6 +693,7 @@ This section contains settings that control the size and appearance of the Focus
 <br><br>
 
 <span id="screen-scaling"></span>
+<span id="help-display-scale-factor"></span>
 **_Display scale factor_**. Windows only. Default setting: `Auto`
 
 Windows' display scaling settings affect the size of the plugin window. The plugin therefore needs to take the system's display scale factor into account when calculating the dimensions of its dialogs, ensuring that they fit on the screen.
@@ -702,6 +703,7 @@ With `Auto`, the plugin automatically detects the system's scale factor and adju
 **Tip:** Alternatively, you can select a fixed scale factor (100%, 125%, 150%, etc.) matching the value configured in Windows under `Settings → System → Display → Scale`. This avoids querying the Windows registry through the external `REG.EXE` command each time the plugin is opened.
 <br><br>
 
+<span id="help-window-size-reference"></span>
 **_Window size reference_**. V4 only. Default setting: `Automatic`
 
 This setting determines which display is used as the reference when calculating the dimensions of the plugin window.
@@ -717,9 +719,10 @@ The setting has at least two options:
 Please note that selecting a display here does **not** determine where the plugin window will open. It only determines which display's dimensions are used to calculate the window size.
 <br><br>
 
+<span id="size-of-plugin-window"></span>
+<span id="help-plugin-window-size"></span>
 **_Plugin window size_**. Default setting: `L`
 
-<span id="size-of-plugin-window"></span>
 This setting lets you choose the size of the plugin window.
 
 In V3, you select one of eleven predefined sizes, ranging from `XS` (40%) to `4XL` (90%).
@@ -735,6 +738,7 @@ You can also change the window size while the plugin is open by using the `<` an
 In the Metadata Viewer, this setting determines the height of the dialog. Its width is determined by the header line, which contains the two filter fields and the hint text.
 <br><br>
 
+<span id="help-display-mode"></span>
 **_Display mode_**. V4 only, Windows only. Default setting: `Preview Image`
 
 This setting determines how the photo displayed in Focus Point Viewer is obtained and rendered.
@@ -751,13 +755,13 @@ On macOS, `Direct View` is currently the only available display mode. `Preview I
 For a detailed comparison, including the platform-specific limitations and recommendations, see [Display Modes](V4-New-Features.md#2-display-modes) in *What's New*.
 <br><br>
 
+<span id="performance-control"></span>
+<span id="help-preview-image-settings"></span>
 **_Preview Image_**. Windows only.
 
-<span id="performance-control"></span>
 These two settings control how the plugin handles the generation of preview images. They are available in V3 and V4 when running on Windows.
 
 <img src="images/Settings - Preview Image.jpg" alt="Settings - Preview Image"/>
-
 
 The time required to generate the image displayed in Focus Point Viewer can significantly affect how long it takes for the plugin window to open. In particular, Lightroom may need to generate a preview before the plugin can display it. If the window takes considerably longer than one to two seconds to open, it is usually quicker to stop waiting for the preview and generate the image using Lightroom's Export functionality instead.
 <br><br>
