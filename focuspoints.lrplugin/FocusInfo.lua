@@ -57,7 +57,6 @@ FocusInfo.cropMode                  = false
 
 -- Local variables -------------------------------------------------------------
 
-
 -- Data structure to handle display of the focus point display status
 
 -- Success and Warning codes
@@ -77,72 +76,73 @@ local statusMakerNotSupported       =  11
 local statusMissingMetadata         =  12
 local statusSevereErrorEncountered  =  13
 local status = {
+
     {  message = "Focus achieved",
        color   = LrColor(0, 0.66, 0),
-       tooltip = "Metadata information about AF points in focus is found and visualized." ,
+       tooltip = "Information about AF points recorded as in focus is available and displayed." ,
        link    = "#focus-achieved" },
 
     {  message = "Focus points outside cropped image area",
        color   = LrColor("orange"),
-       tooltip = "Focus points detected but not all of them can be displayed in cropped image" ,
+       tooltip = "One or more active focus points fall partly or entirely outside the visible cropped image area." ,
        link    = "#focus-points-outside-cropped-image-area" },
 
     {  message = "Focus points may be misaligned due to Transform",
        color   = LrColor("orange"),
-       tooltip = "Focus points may be displayed inaccurately because the photo has been transformed." ,
+       tooltip = "Transform or Upright adjustments may cause focus points and subject-detection frames to appear in the wrong positions." ,
        link    = "#focus-points-may-be-misaligned-due-to-transform-settings" },
 
-    {  message = "Subject detected, but focus not achieved",
+    {  message = "Subject detected, but no AF point recorded as in focus",
        color   = LrColor("orange"),
-       tooltip = "Metadata information about detected subjects is found and visualized." ,
+       tooltip = "Subject or face detection information is available and displayed, but no AF point was recorded as in focus." ,
        link    = "#subject-detected-but-focus-not-achieved" },
 
-    {  message = "Focus points selected, but focus not achieved",
+    {  message = "Focus points selected, but none recorded as in focus",
        color   = LrColor("orange"),
-       tooltip = "Metadata information about selected AF points is found and visualized." ,
+       tooltip = "Information about selected AF points is available and displayed, but no AF point was recorded as in focus." ,
        link    = "#focus-points-selected-but-focus-not-achieved" },
 
     {  message = "No focus points recorded",
        color   = LrColor("orange"),
-       tooltip = "Camera has not recorded information on points in focus or selected focus points." ,
+       tooltip = "The camera did not record information about selected AF points or AF points in focus." ,
        link    = "#no-focus-points-recorded" },
 
     {  message = "Focus point recorded in manual focus mode",
        color   = LrColor("orange"),
-       tooltip = "The photo was taken in manual focus mode and focus point information was recorded in the metadata. " ..
-                 "Attention: the displayed focus point may differ from the point in the image that is actually sharpest!",
+       tooltip = "A focus area was recorded in manual focus mode. It may have been selected for manual-focus assistance and may not correspond to the area that is actually in focus.",
        link    = "#focus-point-recorded-in-manual-focus-mode" },
 
     {  message = "Manual focus, no AF points recorded",
        color   = LrColor("orange"),
-       tooltip = "The photo was taken with manual focus (MF), there is no autofocus (AF) information in the metadata.",
+       tooltip = "The photo was taken in manual focus mode, and the metadata contains no autofocus information.",
        link    = "#manual-focus-no-af-points-recorded" },
 
     {  message = "Focus info missing from file",
-       tooltip = "The photo lacks the metadata needed to process and visualize focus information." ,
+       tooltip = "The photo lacks the camera-specific metadata needed to process and display focus information." ,
        color   = LrColor("red"),
        link    = "#focus-info-missing-from-file" },
 
     {  message = "Camera model not supported",
        color   = LrColor("red"),
-       tooltip = "The photo was taken by a camera that the plugin cannot handle." ,
+       tooltip = "Focus Points does not currently support this camera model." ,
        link    = "#camera-model-not-supported" },
 
     {  message = "Camera maker not supported",
        color   = LrColor("red"),
-       tooltip = "The photo was taken with a camera from a manufacturer that the plugin cannot handle.",
+       tooltip = "The camera manufacturer is recognized, but Focus Points does not support its autofocus metadata format.",
        link    = "#camera-maker-not-supported" },
 
     {  message = "No camera-specific metadata found",
        color   = LrColor("red"),
-       tooltip = "The photo lacks camera-specific metadata.",
+       tooltip = "The available metadata does not identify the camera make and model.",
        link    = "#no-camera-specific-metadata-found" },
 
     {  message = "Severe error encountered",
        color   = LrColor("red"),
-       tooltip = "Something unexpected happened. Check log file." ,
+       tooltip = "An unexpected error occurred while reading, processing, or displaying focus information. Check the log for details." ,
        link    = "#severe-error-encountered" },
 }
+
 
 -- Keywords for retrieving generic items from Lightroom-stored metadata
 local metaKeyFileName               = "fileName"

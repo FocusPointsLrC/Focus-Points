@@ -83,7 +83,7 @@ local function straightenImages()
         }
       else
         return f:static_text {
-          title = "Straightening completed, some images were skipped",
+          title = "Straightening completed, some photos were skipped",
           font = "<system/bold>",
           text_color = LrColor("blue")
         }

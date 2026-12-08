@@ -73,6 +73,7 @@ local metaKeyAfCZoneAreaSwitching        = "AF-C Zone Area Switching"
 
 -- Image and Shooting Information relevant tags
 local metaKeyCropMode                    = "Crop Mode"
+local metaKeyFilmMode                    = "Film Mode"
 local metaKeyDriveMode                   = "Drive Mode"
 local metaKeyDriveSpeed                  = "Drive Speed"
 local metaKeySequenceNumber              = "Sequence Number"
@@ -408,6 +409,7 @@ function FujifilmDelegates.getShootingInfo(_photo, props, metadata)
   local shootingInfo = f:column {
     fill = 1,
     spacing = 2,
+    addInfo("Film Mode"          , metaKeyFilmMode          , props, metadata),
     addInfo("Advanced Filter"    , metaKeyAdvancedFilter    , props, metadata),
     addInfo("Image Stabilization", metaKeyImageStabilization, props, metadata),
     addInfo("Drive Mode"         , metaKeyDriveMode         , props, metadata),

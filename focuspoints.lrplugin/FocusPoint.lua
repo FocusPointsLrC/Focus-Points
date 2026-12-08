@@ -228,6 +228,8 @@ local function showFocusPoint()
       if isUpdateAvailable then
         Log.logInfo("System", "Update to version " .. latestVersion .. " available")
       end
+
+      -- Windows display scaling level
       if WIN_ENV then
         Log.logInfo("System", "Display scaling level " ..
                 math.floor(100/FocusPointPrefs.getDisplayScaleFactor() + 0.5) .. "%")
@@ -500,6 +502,7 @@ local function showFocusPoint()
               closeDialog(view,"next")
             end
 
+            -- Rating a photo or assigning a color label to a photo
             -- Input of digits (unshifted/shifted top row keys) depends on intl keyboard layout!
             local digit, shifted = KeyboardLayout.mapTypedCharToDigit(char, prefs.keyboardLayout)
             Log.logDebug("FocusPoint",

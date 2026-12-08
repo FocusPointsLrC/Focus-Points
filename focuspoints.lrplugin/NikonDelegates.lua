@@ -33,15 +33,16 @@
 local NikonDelegates = {}
 
 -- Imported LR namespaces
-local LrView           = import  'LrView'
+local LrView               = import  'LrView'
 
 -- Required Lua definitions
-local DefaultDelegates = require 'DefaultDelegates'
-local ExifUtils        = require 'ExifUtils'
-local FocusInfo        = require 'FocusInfo'
-local Log              = require 'Log'
-local PointsUtils      = require 'PointsUtils'
-local Utils            = require 'Utils'
+local DefaultDelegates     = require 'DefaultDelegates'
+local DefaultPointRenderer = require 'DefaultPointRenderer'
+local ExifUtils            = require 'ExifUtils'
+local FocusInfo            = require 'FocusInfo'
+local Log                  = require 'Log'
+local PointsUtils          = require 'PointsUtils'
+local Utils                = require 'Utils'
 
 local supportedModels = {
     "d3", "d3s", "d3x", "d4", "d4s", "d5", "d5s", "d6", "df",
@@ -82,9 +83,11 @@ local metaKeyAfSPriority             = { "AF-S Priority Sel", "AF-S Priority Sel
 
 -- Image and Camera Settings relevant tags
 local metaKeyCropHiSpeed             = "Crop Hi Speed"
+local metaKeyImageSizeRAW            = "Image Size RAW"
 local metaKeyShootingMode            = "Shooting Mode"
 local metaKeyBurstShotNumber         = "Burst Shot Number"
 
+local imageScaleX, imageScaleY
 
 
 -- Forward references
@@ -99,12 +102,12 @@ getCropType, addFocusPointsToResult, normalizeFocusPointName
   Top level function. Check for presence of Contrast AF data first.
   If not found go back to EXIF and fetch PDAF data
 ------------------------------------------------------------------------------]]
-function NikonDelegates.getAfPoints(_photo, metadata)
+function NikonDelegates.getAfPoints(photo, metadata)
 
-  local result = getCAfPoints(metadata)
+  local result = getCAfPoints(photo, metadata)
   if not result then
      -- if CAF is not present, check PDAF information
-    result = getPDAfPoints(metadata)
+    result = getPDAfPoints(photo, metadata)
   end
   if not result then
     Log.logWarn("Nikon", "Did neither find information on CAF, nor on PDAF points")
@@ -113,14 +116,14 @@ function NikonDelegates.getAfPoints(_photo, metadata)
 end
 
 --[[----------------------------------------------------------------------------
-  private table getCAfPoints(table metadata)
+  private table getCAfPoints(table photo, table metadata)
 
   Retrieve the autofocus points used when the photo was captured using Contrast AF.
   - Main use case for mirrorless models (Z line)
   - when shot in liveview mode on DSLRs (D line)
   Returns points table
 ------------------------------------------------------------------------------]]
-function getCAfPoints(metadata)
+function getCAfPoints(photo, metadata)
 
   local afAreaXPosition = ExifUtils.findValue(metadata, metaKeyAfAreaXPosition)
   local afAreaYPosition = ExifUtils.findValue(metadata, metaKeyAfAreaYPosition)
@@ -161,14 +164,14 @@ function getCAfPoints(metadata)
 end
 
 --[[----------------------------------------------------------------------------
-  private table getPDAfPoints(table metadata)
+  private table getPDAfPoints(table photo, table metadata)
 
   Retrieve the autofocus points used when the photo was captured using Phase Detect AF.
   - Main use case for DSLRs (D line)
   - Occurs also for Mirrorless (Z line) but less frequently
   Returns points table
 ------------------------------------------------------------------------------]]
-function getPDAfPoints(metadata)
+function getPDAfPoints(photo, metadata)
 
   local function logKeyStatus(key, value)
     if value then
@@ -246,7 +249,8 @@ function getPDAfPoints(metadata)
 
   -- if PDAF points have been found, read the mapping file
   -- @! Outsource this piece of code to a separate function?
-  local fpSchema
+  local fpSchema, fullSizeDimens
+
   if focusPointsTable or primaryPoint then
     if (DefaultDelegates.cameraModel == "nikon d780") then
       -- special case: this camera uses two different PDAF coordinate systems, 51- and 81-point!
@@ -264,9 +268,11 @@ function getPDAfPoints(metadata)
       fpSchema = ""
     end
 
-    DefaultDelegates.focusPointsMap,
-    DefaultDelegates.focusPointDimen = PointsUtils.readIntoTable(DefaultDelegates.cameraMake,
-    DefaultDelegates.cameraModel .. fpSchema .. ".txt")
+    -- Read coordinates of focus points and dimensions of full size image
+    DefaultDelegates.focusPointsMap, DefaultDelegates.focusPointDimen, fullSizeDimens =
+      PointsUtils.readIntoTable(
+        DefaultDelegates.cameraMake,DefaultDelegates.cameraModel .. fpSchema .. ".txt")
+
     if not DefaultDelegates.focusPointsMap then
       Log.logError("Nikon", "No (or incorrect) AF point mapping file")
       FocusInfo.severeErrorEncountered = true
@@ -275,6 +281,16 @@ function getPDAfPoints(metadata)
   else
     -- can't find PDAF focus point information -> return
     return nil
+  end
+
+  -- Calculate scaling factors that are required in case the image is a RAW file with medium or small size
+  if #fullSizeDimens ~= 0 then
+    local imageWidth, imageHeight = DefaultPointRenderer.getNormalizedDimensions(photo, metadata)
+    imageScaleX = imageWidth  / fullSizeDimens[1]
+    imageScaleY = imageHeight / fullSizeDimens[2]
+  else
+    imageScaleX = 1
+    imageScaleY = 1
   end
 
   -- from the mapping file we know all the relevant focus points for this photo,
@@ -295,12 +311,25 @@ function getPDAfPoints(metadata)
     points = {}
   }
 
-  -- Add the primary focus point
+  --[[ NEW handling of PrimaryAFPoint in V3.6 and V4 PRE 6:
+       The primary point will not be marked as a special AF point anymore, as
+       - the symbol used (POINTTYPE_AF_FOCUS_BOX_DOT) has a different meaning for other makers
+       - there is no reasonable justification WHY it should be highlighted
+       - NX studio doesn't highlight "primary" and sometimes even doesn't display the PrimaryAFPoint.
+       Info by Warren Hatch:
+       "The PrimaryAFPoint tag is far less useful (than AFPointsInFocus and AFPointsUsed).
+        It is simply where the focus box was placed when autofocus was activated".
+       ---
+       The complicated logic to handle Nikon DSLR AF points is not changed to avoid regressions.
+       Instead, the PrimaryAFPoint is handled just like any other active AF Point.
+  --]]
   if primaryPoint then
     local pointType
-    if focusPointsTable and #focusPointsTable > 1 then
+    if focusPointsTable and #focusPointsTable >= 1 then
       -- multiple focus points, emphasize PrimaryAFPoint
-      pointType = DefaultDelegates.POINTTYPE_AF_FOCUS_BOX_DOT
+      -- pointType = DefaultDelegates.POINTTYPE_AF_FOCUS_BOX_DOT
+      -- NEW handling of PrimaryAFPoint: just like any other active AF Point
+      pointType = DefaultDelegates.POINTTYPE_AF_FOCUS_BOX
     else
       -- no other focus points, use the standard focus point shape
       pointType = DefaultDelegates.POINTTYPE_AF_FOCUS_BOX
@@ -470,10 +499,10 @@ function addFocusPointsToResult(result, focusPointType, focusPointTable)
 
         table.insert(result.points, {
           pointType = focusPointType,
-          x = x,
-          y = y,
-          width = w,
-          height = h
+          x      = x * imageScaleX,
+          y      = y * imageScaleY,
+          width  = w * imageScaleX,
+          height = h * imageScaleY,
         })
       end
     end
@@ -608,7 +637,8 @@ function NikonDelegates.getImageInfo(_photo, props, metadata)
   imageInfo = f:column {
     fill = 1,
     spacing = 2,
-    addInfo("Crop Mode", metaKeyCropHiSpeed, props, metadata),
+    addInfo("Image Size RAW", metaKeyImageSizeRAW, props, metadata),
+    addInfo("Crop Mode"     , metaKeyCropHiSpeed,  props, metadata),
   }
   return imageInfo
 end

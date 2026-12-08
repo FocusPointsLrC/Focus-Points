@@ -62,7 +62,7 @@ DefaultDelegates.pointTemplates = {
     minCornerDist = 10,
     angleStep = 5
   },
-  af_focus_box_dot = {
+  af_focus_box_dot = {  -- No longer used. Previously used for Nikon PrimaryAFPoint
     colorPreference = "focusBoxColor",
     center = { fileTemplate = "assets/imgs/center/%s/normal.png", anchorX = 23, anchorY = 23 },
     center_small = { fileTemplate = "assets/imgs/center/%s/small.png", anchorX = 23, anchorY = 23 },

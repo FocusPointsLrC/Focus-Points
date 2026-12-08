@@ -35,8 +35,18 @@ local Utf8      = require 'Utf8'
   !! Further layouts can be added to this table without the need to modify the code
      for the new layout to be recognized and handled !!
 --------------------------------------------------------------------------------------------------]]
+KeyboardLayout.notInitialized = "noinit"
 
 local KeyboardLayouts = {
+  -- Default: not initialized
+  {
+    id = KeyboardLayout.notInitialized,
+    label = "Not initialized",
+    locales = { "" },
+    unshifted = "",
+    shifted   = "",
+  },
+
   -- US English
   {
     id = "US",
@@ -230,7 +240,7 @@ function KeyboardLayout.mapTypedCharToDigit(char, layoutId)
   local errorInfo = "This is required for proper handling of shifted '0'-'9' keystrokes.\n\n" ..
                     "Go to Plug-in Manager > Plugin Settings > User Interface to set your keyboard layout!"
 
-  if not layoutId then
+  if not layoutId or layoutId == KeyboardLayout.notInitialized then
     -- user has not chosen keyboard layout yet in plugin settings
     LrDialogs.message(errorMsg, errorInfo)
     return nil, nil
