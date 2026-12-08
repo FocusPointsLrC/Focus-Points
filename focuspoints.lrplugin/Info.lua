@@ -22,6 +22,8 @@ return {
 	LrToolkitIdentifier = 'com.thewhizzbang.focuspoint',
 	LrPluginName = "Focus Point Viewer",
 
+  LrPluginInfoUrl = "https://focuspointslrc.github.io/Focus-Points/",
+
 	LrLibraryMenuItems = {
     {
       title = "Show Focus Point",
@@ -60,10 +62,10 @@ return {
 
   VERSION = {
       major      = 3,
-      minor      = 5,
+      minor      = 6,
       revision   = 0,
       build      = 1000,
-      display    = "3.5",
+      display    = "3.6",
       -- custom additions:
       channel    = "release",
       branch     = "master",

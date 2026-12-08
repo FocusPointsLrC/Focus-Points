@@ -4,6 +4,9 @@
 -- AF-System: 51 points
 -- Coordinates represent the CENTER of the AF point
 
+-- full size image dimensions
+fullSizeDimens = {6000, 4000}
+
 -- 1st column
 B1 = {930, 1655, 320, 265}
 C1 = {930, 2000, 320, 265}

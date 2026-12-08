@@ -400,6 +400,7 @@ local function showFocusPoint()
               closeDialog(view,"next")
             end
 
+            -- Rating a photo or assigning a color label to a photo
             -- Input of digits (unshifted/shifted top row keys) depends on intl keyboard layout!
             local digit, shifted = KeyboardLayout.mapTypedCharToDigit(char, prefs.keyboardLayout)
             Log.logDebug("FocusPoint",

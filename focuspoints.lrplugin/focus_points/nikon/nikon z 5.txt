@@ -4,6 +4,9 @@
 -- AF-System: 273 points
 -- Coordinates represent the CENTER of the AF point
 
+-- full size image dimensions
+fullSizeDimens = {6016, 4016}
+
 focusPointDimens = {528, 352}
 
 A1 = {880, 592}

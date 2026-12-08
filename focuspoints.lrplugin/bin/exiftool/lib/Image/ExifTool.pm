@@ -29,7 +29,7 @@ use vars qw($VERSION $RELEASE @ISA @EXPORT_OK %EXPORT_TAGS $AUTOLOAD @fileTypes
             %jpegMarker %specialTags %fileTypeLookup $testLen $exeDir
             %static_vars $advFmtSelf $configFile @configFiles $noConfig);
 
-$VERSION = '13.64';
+$VERSION = '13.66';
 $RELEASE = '';
 @ISA = qw(Exporter);
 %EXPORT_TAGS = (
@@ -1942,10 +1942,10 @@ my %systemTagsNotes = (
             this write-only tag is used to define the GPS track log data or track log
             file name.  Currently supported track log formats are GPX, NMEA RMC/GGA/GLL,
             KML, IGC, Garmin XML and TCX, Magellan PMGNTRK, Honeywell PTNTHPR, Winplus
-            Beacon text, Bramor gEO, Google Takeout JSON, and CSV log files.  May be set
-            to the special value of "DATETIMEONLY" (all caps) to set GPS date/time tags
-            if no input track points are available.  See L<geotag.html|../geotag.html>
-            for details
+            Beacon text, Bramor gEO, 70Mai text, Google Takeout JSON, and CSV log files.
+            May be set to the special value of "DATETIMEONLY" (all caps) to set GPS
+            date/time tags if no input track points are available.  See
+            L<geotag.html|../geotag.html> for details
         },
         DelCheck => q{
             require Image::ExifTool::Geotag;
@@ -5653,7 +5653,7 @@ sub Error($$;$)
 {
     my ($self, $str, $ignorable) = @_;
     if ($$self{DemoteErrors}) {
-        $self->Warn($str) and ++$$self{DemoteErrors};
+        $self->Warn("[error] $str") and ++$$self{DemoteErrors};
         return 1;
     } elsif ($ignorable) {
         $$self{OPTIONS}{IgnoreMinorErrors} and $self->Warn($str), return 0;
@@ -6285,8 +6285,8 @@ sub FormatSize($) { return $formatSize{$_[0]}; }
 #         3) number of values (or undef to use all data),
 #         4) valid data length relative to offset (or undef to use all data),
 #         5) optional pointer to returned rational
-# Returns: converted value, or undefined if data isn't there
-#          or list of values in list context
+# Returns: converted value, or undefined if data isn't there, or empty string
+#          if there were zero values, or list of values in list context
 sub ReadValue($$$;$$$)
 {
     my ($dataPt, $offset, $format, $count, $size, $ratPt) = @_;
@@ -7364,7 +7364,7 @@ sub ProcessJPEG($$;$)
             # read up to next marker (JPEG markers begin with 0xff)
             my $buff;
             unless ($raf->ReadLine($buff)) {
-                last Marker unless $optionalTagTable or $$dirInfo{XiaomiMess};
+                last Marker unless defined $marker and ($optionalTagTable or $$dirInfo{XiaomiMess});
                 $nextMarker = -1;
                 $success = 1;
                 last;
@@ -9336,7 +9336,7 @@ sub AddTagToTable($$;$$)
 # Inputs: 0) ExifTool object ref, 1) tag table reference, 2) tagID, 3) raw value,
 #         4-N) parameters hash: Index, DataPt, DataPos, Base, Start, Size, Parent,
 #              TagInfo, ProcessProc, RAF, Format, Count, MakeTagInfo
-# Returns: tag key or undef if tag not found
+# Returns: tag key or undef if tag not found or was processed as a SubDirectory
 # Notes: if value is not defined, it is extracted from DataPt using TagInfo
 #        Format and Count if provided
 # - set MakeTagInfo to 1 to add tag info for new tags with name made from tag ID,

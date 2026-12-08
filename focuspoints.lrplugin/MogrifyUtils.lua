@@ -26,11 +26,11 @@
 local MogrifyUtils = {}
 
 -- Imported LR namespaces
+local LrApplicationView = import 'LrApplicationView'
 local LrDate            = import 'LrDate'
 local LrDialogs         = import 'LrDialogs'
 local LrExportSession   = import 'LrExportSession'
 local LrFileUtils       = import 'LrFileUtils'
-local LrErrors          = import 'LrErrors'
 local LrPathUtils       = import 'LrPathUtils'
 local LrPrefs           = import 'LrPrefs'
 local LrTasks           = import 'LrTasks'
@@ -52,7 +52,7 @@ local tempFileName
 local resizeParams
 local previewReady
 
--- Map base colors for focus box to specific color tones to be used by Mogrify
+-- Map marker colors to specific tones used by Mogrify.
 local colorMap = {
   red     = "red",
   green   = "green1",
@@ -173,11 +173,16 @@ end
   to create one. Instead, an exported image using LrExportSession will be used. This takes slightly longer, but
   it delivers a reliable result.
 ------------------------------------------------------------------------------]]
-
 local function writeToDisk(photo, xSize, ySize)
-  return exportPreview(photo, xSize, ySize)
+  local prefs = LrPrefs.prefsForPlugin( nil )
+  if  prefs.displayMode == FocusPointPrefs.displayModeExport
+  or (prefs.secondScreenMode and prefs.displayMode == FocusPointPrefs.displayModePreview
+                            and LrApplicationView.getCurrentModuleName() == "develop") then
+    return exportPhoto(photo, xSize, ySize)
+  else
+    return exportPreview(photo, xSize, ySize)
+  end
 end
-
 
 function exportPreview(photo, xSize, ySize)
   -- Request a preview image from Lightroom and write it to a temporary file.
@@ -543,7 +548,7 @@ end
 
   Get color and strokewith from the icon name.
 ------------------------------------------------------------------------------]]
-local function mapIconToStrokewidthAndColor(name)
+local function mapIconToStrokewidthAndColor(name, colorPreference)
   -- strokewidth:
   local sw = 2
   if string.match(name, 'fat') == 'fat' then
@@ -552,7 +557,7 @@ local function mapIconToStrokewidthAndColor(name)
   -- color:
   -- if filename contains color placeholder, fill with user-defined color setting
   local prefs = LrPrefs.prefsForPlugin( nil )
-  local nameWithColor = string.format(name, prefs.focusBoxColor, "0")
+  local nameWithColor = string.format(name, colorPreference and prefs[colorPreference], "0")
   local color = string.match(nameWithColor, 'assets/imgs/corner/(%a+)/.*')
   if not color then
     color = string.match(nameWithColor, 'assets/imgs/center/(%a+)/.*')
@@ -578,7 +583,7 @@ local function buildDrawParams(focuspointsTable)
   if (focuspointsTable ~= nil) then
     for i, fpPoint in ipairs(focuspointsTable) do
       if fpPoint.template.center ~= nil then
-        sw, color = mapIconToStrokewidthAndColor(fpPoint.template.center.fileTemplate)
+        sw, color = mapIconToStrokewidthAndColor(fpPoint.template.center.fileTemplate, fpPoint.template.colorPreference)
         local x = math.floor(tonumber(fpPoint.points.center.x))
         local y = math.floor(tonumber(fpPoint.points.center.y))
         para = '-stroke ' .. color .. ' -fill ' .. color .. ' -draw \"circle ' ..x .. ',' .. y .. ' ' .. x+3 .. ',' .. y  .. '\" -fill none '
@@ -586,7 +591,7 @@ local function buildDrawParams(focuspointsTable)
         params = params .. para
       end
       if fpPoint.template.corner ~= nil then
-        sw, color = mapIconToStrokewidthAndColor(fpPoint.template.corner.fileTemplate)
+        sw, color = mapIconToStrokewidthAndColor(fpPoint.template.corner.fileTemplate, fpPoint.template.colorPreference)
         para = '-strokewidth ' .. sw .. ' -stroke ' .. color .. ' '
         local tlx = math.floor(tonumber(fpPoint.points.tl.x))
         local tly = math.floor(tonumber(fpPoint.points.tl.y))

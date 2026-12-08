@@ -35,6 +35,7 @@ local LrFileUtils     = import  'LrFileUtils'
 local LrHttp          = import  'LrHttp'
 local LrPrefs         = import  'LrPrefs'
 local LrShell         = import  'LrShell'
+local LrSystemInfo    = import  'LrSystemInfo'
 local LrTasks         = import  'LrTasks'
 local LrView          = import  'LrView'
 
@@ -45,6 +46,7 @@ local Log             = require 'Log'
 local Utils           = require 'Utils'
 
 -- Important plugin definitions and settings -----------------------------------
+local PLUGIN_WINDOW_DISPLAY_AUTO = 0
 local PLUGIN_WINDOW_SIZE_DEFAULT = 5
 
 local WINDOW_SIZES = {
@@ -60,6 +62,7 @@ local WINDOW_SIZES = {
     { scale = 0.85, name = "3XL"    },
     { scale = 0.90, name = "4XL"    },
 }
+
 FocusPointPrefs.pluginWindowSizeMin = 1
 FocusPointPrefs.pluginWindowSizeMax = #WINDOW_SIZES
 
@@ -83,6 +86,10 @@ FocusPointPrefs.displayModeExport  = 2
 FocusPointPrefs.displayModeDirect  = 3
 FocusPointPrefs.displayModeFallback= 4
 FocusPointPrefs.displayModeName    = {"Preview", "Export", "Direct", "Export (fallback)" }
+
+-- Second Screen sub-modes
+FocusPointPrefs.secondScreenBehaviorFollow      = "Follow"
+FocusPointPrefs.secondScreenBehaviorInteractive = "Interactive"
 
 -- Definitions to handle Update mechanism
 local previewBuildNumbers         = 8000 -- .. 8999 reserved range for preview build numbers
@@ -124,20 +131,28 @@ FocusPointPrefs.makerSections = {
 }
 
 -- URL definitions for clickForHelp
-local urlHelpOnScreenScaling        = FocusPointPrefs.urlUserManual  .. "#screen-scaling"
-local urlHelpOnStraightenControls   = FocusPointPrefs.urlUserManual  .. "#enable-controls-for-straightening"
-local urlHelpOnTaggingControls      = FocusPointPrefs.urlUserManual  .. "#enable-controls-for-tagging"
-local urlHelpOnKeyboardLayout       = FocusPointPrefs.urlUserManual  .. "#keyboard-layout"
-local urlHelpOnPerformanceControl   = FocusPointPrefs.urlUserManual  .. "#performance-control"
-local urlHelpOnPluginWindowSize     = FocusPointPrefs.urlUserManual  .. "#size-of-plugin-window"
-local urlHelpOnKeyboardInput        = FocusPointPrefs.urlUserManual  .. "#text-input-field-for-keyboard shortcuts"
-local urlHelpOnTruncateLongText     = FocusPointPrefs.urlUserManual  .. "#truncate-or-wrap-long-strings"
-local urlHelpOnViewingOptions       = FocusPointPrefs.urlUserManual  .. "#viewing-options"
-local urlHelpOnLoggingLevel         = FocusPointPrefs.urlUserManual  .. "#logging"
-local urlHelpOnStraighteningOptions = FocusPointPrefs.urlUserManual  .. "#straightening-options"
+local urlHelpOnDisplayScaleFactor   = FocusPointPrefs.urlUserManual .. "#help-display-scale-factor"
+local urlHelpOnWindowSizeReference  = FocusPointPrefs.urlUserManual .. "#help-window-size-reference"
+local urlHelpOnPluginWindowSize     = FocusPointPrefs.urlUserManual .. "#help-plugin-window-size"
+local urlHelpOnDisplayMode          = FocusPointPrefs.urlUserManual .. "#help-display-mode"
+local urlHelpOnPreviewImageSettings = FocusPointPrefs.urlUserManual .. "#help-preview-image-settings"
+local urlHelpOnSecondScreenMode     = FocusPointPrefs.urlUserManual .. "#252-second-screen"
+local urlHelpOnMarkerAppearance     = FocusPointPrefs.urlUserManual .. "#253-marker-appearance"
+local urlHelpOnKeyboardInput        = FocusPointPrefs.urlUserManual .. "#text-input-field-for-keyboard shortcuts"
+local urlHelpOnKeyboardLayout       = FocusPointPrefs.urlUserManual .. "#keyboard-layout"
+local urlHelpOnStraightenControls   = FocusPointPrefs.urlUserManual .. "#enable-controls-for-straightening"
+local urlHelpOnTaggingControls      = FocusPointPrefs.urlUserManual .. "#enable-controls-for-tagging"
+local urlHelpOnTruncateLongText     = FocusPointPrefs.urlUserManual .. "#truncate-or-wrap-long-strings"
+local urlHelpOnStraightening        = FocusPointPrefs.urlUserManual .. "#255-straightening"
+local urlHelpOnLogging              = FocusPointPrefs.urlUserManual .. "#256-logging"
+local urlHelpOnUpdates              = FocusPointPrefs.urlUserManual .. "#257-updates"
+
 FocusPointPrefs.urlKofi             = "https://ko-fi.com/focuspoints"
 
 -- Keyboard shortcut definitions
+FocusPointPrefs.kbdShortcutsDirectMode         = "dD"
+FocusPointPrefs.kbdShortcutsPreviewImage       = "vV"
+FocusPointPrefs.kbdShortcutsExportImage        = "eE"
 FocusPointPrefs.kbdShortcutsSizeDown           = "<"
 FocusPointPrefs.kbdShortcutsSizeUp             = ">"
 FocusPointPrefs.kbdShortcutsPrev               = "-"
@@ -175,15 +190,21 @@ function FocusPointPrefs.InitializePrefs(prefs)
   -- Set any undefined properties to their default values
   if not prefs.screenScaling                    then prefs.screenScaling              = 0 end
   if not prefs.pluginWindowSize                 then prefs.pluginWindowSize           = PLUGIN_WINDOW_SIZE_DEFAULT end
-
+  if not prefs.pluginWindowDisplay              then prefs.pluginWindowDisplay        = PLUGIN_WINDOW_DISPLAY_AUTO end
+  if     prefs.secondScreenMode          == nil then prefs.secondScreenMode           = true      end
+  if not prefs.secondScreenBehavior             then prefs.secondScreenBehavior       = FocusPointPrefs.secondScreenBehaviorInteractive end
+  if not prefs.photoViewAspectRatio             then prefs.photoViewAspectRatio       = 3/2       end
   if     prefs.truncateLongText          == nil then prefs.truncateLongText           = true      end
   if not prefs.truncateLimit                    then prefs.truncateLimit              = 32        end
   if     prefs.hideKofiControl           == nil then prefs.hideKofiControl            = false     end
   if not prefs.focusBoxSize                     then prefs.focusBoxSize               = FocusPointPrefs.focusBoxSize[FocusPointPrefs.initfocusBoxSize] end
   if not prefs.focusBoxColor                    then prefs.focusBoxColor              = "red"     end
+  if not prefs.selectedAfPointColor             then prefs.selectedAfPointColor       = "white"   end
+  if not prefs.inactiveAfPointColor             then prefs.inactiveAfPointColor       = "grey"    end
+  if not prefs.faceSubjectColor                 then prefs.faceSubjectColor           = "yellow"  end
   if     prefs.straightenControls        == nil then prefs.straightenControls         = true      end
   if     prefs.taggingControls           == nil then prefs.taggingControls            = true      end
-  if     prefs.keyboardLayout            == nil then prefs.keyboardLayout             = KeyboardLayout.autoDetectLayout end
+  if     prefs.keyboardLayout            == nil then prefs.keyboardLayout             = KeyboardLayout.notInitialized end
   if not prefs.loggingLevel                     then prefs.loggingLevel               = "AUTO"    end
   if     prefs.overwriteCropAngle        == nil then prefs.overwriteCropAngle         = false     end
   if     prefs.overwriteCropAngleWarning == nil then prefs.overwriteCropAngleWarning  = false     end
@@ -202,10 +223,26 @@ function FocusPointPrefs.InitializePrefs(prefs)
   if     prefs.previewShowProgress       == nil then prefs.previewShowProgress        = true      end
   if not prefs.previewProgressDelay             then prefs.previewProgressDelay       = 0.5       end
 
-  -- To avoid dirt effects from V4 display mode setting
-  if WIN_ENV then
-    prefs.displayMode = FocusPointPrefs.displayModePreview
-  else
+  -- Check if the most recently used display for the plugin is still valid
+  -- E.g. if a secondary display has been removed from the setup
+  local displays = LrSystemInfo.displayInfo()
+  if prefs.pluginWindowDisplay > #displays then
+    -- fall back to the default display
+    prefs.pluginWindowDisplay = PLUGIN_WINDOW_DISPLAY_AUTO
+  end
+
+  -- OS dependent initialization: displayMode
+  -- required for V3 and for V4 as long as not all modes can be supported on both WIN and MAC
+  if not prefs.displayMode or (Info.VERSION.major == 3) then
+    if WIN_ENV then
+      prefs.displayMode = FocusPointPrefs.displayModePreview
+    else
+      prefs.displayMode = FocusPointPrefs.displayModeDirect
+    end
+  end
+
+  -- Just to be safe - there's no choice for MAC until Mogrify support is implemented on macOS)
+  if not WIN_ENV then
     prefs.displayMode = FocusPointPrefs.displayModeDirect
   end
 
@@ -327,6 +364,28 @@ function FocusPointPrefs.downsizePluginWindow()
     (prefs.pluginWindowSize or 1) - 1,
     1
   )
+end
+
+function FocusPointPrefs.getPluginWindowDisplay(displayIndex)
+  local prefs = LrPrefs.prefsForPlugin( nil )
+  local displays = LrSystemInfo.displayInfo()
+
+  if not displayIndex then
+    return displays[1]
+  end
+
+  if prefs.secondScreenMode and displayIndex ~= PLUGIN_WINDOW_DISPLAY_AUTO then
+    return displays[displayIndex] or displays[1]
+  end
+
+  for _, display in ipairs(displays) do
+    if display.hasAppMain then
+      return display
+    end
+  end
+
+  -- Fallback
+  return displays[1]
 end
 
 --[[----------------------------------------------------------------------------
@@ -565,6 +624,43 @@ function FocusPointPrefs.getReleaseURL()
   end
 end
 
+local function getPluginWindowDisplayItems()
+  local prefs    = LrPrefs.prefsForPlugin( nil )
+  local displays = LrSystemInfo.displayInfo()
+  local items = {
+    {
+      title = "Automatic (Lightroom Display)",
+      value = PLUGIN_WINDOW_DISPLAY_AUTO,
+    },
+  }
+
+  for index, display in ipairs(displays) do
+    local title
+
+    if display.isMain then
+      title = string.format(
+        "Main Display (%d x %d)",
+        display.width,
+        display.height
+      )
+    else
+      title = string.format(
+        "Display %d (%d x %d)",
+        index,
+        display.width,
+        display.height
+      )
+    end
+
+    items[#items + 1] = {
+      title = title,
+      value = index,
+    }
+  end
+
+  return items
+end
+
 --[[----------------------------------------------------------------------------
   public table
   genSectionsForBottomOfDialog( table viewFactory, propertyTable )
@@ -619,11 +715,10 @@ function FocusPointPrefs.genSectionsForBottomOfDialog( f )
   -- Width of the drop-down lists in px, to make the naming aligned across rows
   local dropDownWidth = 6
 
-  local function sectionScreenScaling()
-    if not WIN_ENV then return nil end
-    return {
-      title = "Screen Scaling",
-      f:row {
+  local function sectionDisplay()
+    local function displayScaleFactor()
+      if not WIN_ENV then return LrView.kIgnoredView end
+      return f:row {
         bind_to_object = prefs,
         spacing = f:control_spacing(),
         f:popup_menu {
@@ -641,143 +736,13 @@ function FocusPointPrefs.genSectionsForBottomOfDialog( f )
           }
         },
         f:static_text {
-          title = 'Select "Auto" for same display scale factor as on Windows OS (Display Settings -> Scale)'
+          title = 'Display scale factor. Select Auto to use the operating system\'s display scale setting.'
         },
-        f:spacer { fill_horizontal = 1 },
-        clickForHelp( urlHelpOnScreenScaling ),
-      },
-    }
-  end
-  local function sectionUserInterface()
-    local function straightenControlsSetting()
-      if LR5 then return LrView.kIgnoredView end
+        clickForHelp( urlHelpOnDisplayScaleFactor ),
+      }
+    end
+    local function pluginWindowSize()
       return f:row {
-        bind_to_object = prefs,
-        spacing = f:control_spacing(),
-        f:popup_menu {
-          title = "straightenControls",
-          value = bind("straightenControls"),
-          width_in_chars = dropDownWidth,
-          items = {
-            { title = "On",  value = true  },
-            { title = "Off", value = false },
-          }
-        },
-        f:static_text {
-          title = "Enable controls to straighten a photo (mouse and keyboard)"
-        },
-        clickForHelp( urlHelpOnStraightenControls ),
-      }
-    end
-    local function taggingControlsSetting()
-      if LR5 then return LrView.kIgnoredView end
-      return f:row {
-        bind_to_object = prefs,
-        spacing = f:control_spacing(),
-        f:popup_menu {
-          title = "taggingControls",
-          value = bind("taggingControls"),
-          width_in_chars = dropDownWidth,
-          items = {
-            { title = "On",  value = true  },
-            { title = "Off", value = false },
-          }
-        },
-        f:static_text {
-          title = "Enable controls for flagging, rating and coloring a photo (mouse and keyboard)"
-        },
-        clickForHelp( urlHelpOnTaggingControls ),
-      }
-    end
-    local function keyboardLayoutSetting()
-      if LR5 then return LrView.kIgnoredView end
-      return f:row {
-        bind_to_object = prefs,
-        spacing = f:control_spacing(),
-        f:popup_menu {
-          title = "keyboardLayout",
-          value = bind("keyboardLayout"),
-          width_in_chars = dropDownWidth,
-          items = KeyboardLayout.buildDropdownItems(),
-        },
-        f:static_text {
-            title = "Keyboard layout. Required to process shortcuts 0..9 for rating and coloring"
-        },
-        clickForHelp( urlHelpOnKeyboardLayout ),
-      }
-    end
-    local function previewGenerationSettings()
-      if not WIN_ENV then return nil end
-      return f:column{
-        spacing = f:control_spacing(),
-        f:row {
-          bind_to_object = prefs,
-          spacing = f:control_spacing(),
-          f:popup_menu {
-            title = "previewFallback",
-            value = bind("previewFallback"),
-            width_in_chars = dropDownWidth,
-            items = {
-              { title = "On", value = true },
-              { title = "Off", value = false },
-            },
-          },
-          f:row {
-            spacing = 0,
-            f:static_text {
-              title = "Preview Image: Use Export Image if no preview becomes available within"
-            },
-            f:edit_field {
-              value = bind("previewTimeout"),
-              width_in_chars = 3,
-              min = 0,
-              max = 10,
-              alignment = "center",
-              precision = 1,
-            },
-            f:static_text {
-              title = "  seconds",
-            },
-          },
-          f:spacer { fill_horizontal = 1 },
-          clickForHelp( urlHelpOnPerformanceControl ),
-        },
-        f:row {
-          bind_to_object = prefs,
-          spacing = f:control_spacing(),
-          f:popup_menu {
-            title = "previewShowProgress",
-            value = bind("previewShowProgress"),
-            width_in_chars = dropDownWidth,
-            items = {
-              { title = "On", value = true },
-              { title = "Off", value = false },
-            },
-          },
-          f:row {
-            spacing = 0,
-            f:static_text {
-              title = "Preview Image: Show progress notification after"
-            },
-            f:edit_field {
-              value = bind("previewProgressDelay"),
-              width_in_chars = 3,
-              min = 0,
-              max = 10,
-              alignment = "center",
-              precision = 1,
-            },
-            f:static_text {
-              title = "  seconds",
-            },
-          },
-        },
-      }
-    end
-
-    return {
-      title = "User Interface",
-      f:row {
         bind_to_object = prefs,
         spacing = f:control_spacing(),
         f:popup_menu {
@@ -796,15 +761,313 @@ function FocusPointPrefs.genSectionsForBottomOfDialog( f )
           end)(),
         },
         f:static_text {
-            title = "Size of plugin window"
+            title = "Plugin window size"
         },
         clickForHelp( urlHelpOnPluginWindowSize ),
-      },
+      }
+    end
+    local function windowSizeReference()
+      return f:row {
+        bind_to_object = prefs,
+        spacing = f:control_spacing(),
+        f:popup_menu {
+          title = "pluginWindowDisplay",
+          value = bind("pluginWindowDisplay"),
+          width_in_chars = dropDownWidth,
+          items = getPluginWindowDisplayItems(),
+        },
+        f:static_text {
+          title = "Window size reference"
+        },
+        clickForHelp(urlHelpOnWindowSizeReference),
+        f:spacer { width = 8 },
+        f:row {
+          spacing = 0,
+          f:static_text {
+            title = "Plugin window size:"
+          },
+          f:slider {
+            value = bind("pluginWindowSize"),
+            min = 1,
+            max = #WINDOW_SIZES,
+            integral = true,
+          },
+          f:static_text {
+            width_in_chars = 6,
+            title = bind {
+              key = "pluginWindowSize",
+              transform = function(value, fromTable)
+                local size = WINDOW_SIZES[value]
+                return size and size.name or "?"
+              end,
+            },
+          },
+          clickForHelp(urlHelpOnPluginWindowSize),
+        },
+      }
+    end
+    local function displayModeSetting()
+      if not WIN_ENV then return LrView.kIgnoredView end
+      return f:row {
+        bind_to_object = prefs,
+        spacing = f:control_spacing(),
+        f:popup_menu {
+          title = "displayMode",
+          value = bind("displayMode"),
+          width_in_chars = dropDownWidth,
+          items = {
+            { title = "Preview Image (Fast)",    value = FocusPointPrefs.displayModePreview  },
+            { title = "Export Image (Reliable)", value = FocusPointPrefs.displayModeExport },
+            { title = "Direct View (Live)",      value = FocusPointPrefs.displayModeDirect    },
+          },
+        },
+        f:static_text {
+          title = "Display mode. Determines how the Photo View image is obtained and displayed.",
+        },
+        clickForHelp( urlHelpOnDisplayMode ),
+      }
+    end
+    local function previewGenerationSettings()
+      if not WIN_ENV then return LrView.kIgnoredView end
+      return f:column{
+        spacing = f:control_spacing(),
+        f:row {
+          bind_to_object = prefs,
+          spacing = f:control_spacing(),
+          f:popup_menu {
+            title = "previewFallback",
+            value = bind("previewFallback"),
+            width_in_chars = dropDownWidth,
+            items = {
+              { title = "On", value = true },
+              { title = "Off", value = false },
+            },
+          },
+          f:row {
+            spacing = 0,
+            f:static_text {
+              title = "Preview Image: Use Export Image if a preview is not available within"
+            },
+            f:edit_field {
+              value = bind("previewTimeout"),
+              width_in_chars = 3,
+              min = 0,
+              max = 10,
+              alignment = "center",
+              precision = 1,
+            },
+            f:static_text {
+              title = "  seconds",
+            },
+            clickForHelp( urlHelpOnPreviewImageSettings ),
+          },
+        },
+        f:row {
+          bind_to_object = prefs,
+          spacing = f:control_spacing(),
+          f:popup_menu {
+            title = "previewShowProgress",
+            value = bind("previewShowProgress"),
+            width_in_chars = dropDownWidth,
+            items = {
+              { title = "On", value = true },
+              { title = "Off", value = false },
+            },
+          },
+          f:row {
+            spacing = 0,
+            f:static_text {
+              title = "Preview Image: Show a progress notification after"
+            },
+            f:edit_field {
+              value = bind("previewProgressDelay"),
+              width_in_chars = 3,
+              min = 0,
+              max = 10,
+              alignment = "center",
+              precision = 1,
+            },
+            f:static_text {
+              title = "  seconds",
+            },
+            clickForHelp( urlHelpOnPreviewImageSettings ),
+          },
+        },
+      }
+    end
+    return {
+      title = "Display",
+      displayScaleFactor(),
+      pluginWindowSize(),
+--    windowSizeReference(),
+--    displayModeSetting(),
+      previewGenerationSettings(),
+    }
+  end
+  local function sectionSecondScreen()
+    return {
+      title = "Second Screen",
+      f:row {
+        bind_to_object = prefs,
+        spacing = f:control_spacing(),
 
+        f:popup_menu {
+          title = "secondScreenMode",
+          value = bind("secondScreenMode"),
+          width_in_chars = dropDownWidth,
+          items = {
+            { title = "On", value = true },
+            { title = "Off", value = false },
+          },
+        },
+        f:static_text {
+          title = "Second Screen mode"
+        },
+        f:row {
+          f:radio_button {
+            title = "Interactive",
+            value = bind("secondScreenBehavior"),
+            checked_value = "Interactive",
+            enabled = bind("secondScreenMode"),
+          },
+          f:spacer { width = 2 },
+          f:radio_button {
+            title = "Follow Lightroom",
+            value = bind("secondScreenBehavior"),
+            checked_value = "Follow",
+            enabled = bind("secondScreenMode"),
+          },
+        },
+        f:spacer { fill_horizontal = 1 },
+        clickForHelp(urlHelpOnSecondScreenMode),
+      },
       --------------------------------------------------------------------------
-      -- Keyboard input
+      -- Aspect ratio of photo view in second screen mode
       --------------------------------------------------------------------------
       f:row {
+        bind_to_object = prefs,
+        spacing = f:control_spacing(),
+
+        f:popup_menu {
+          title = "photoViewAspectRatio",
+          value = bind("photoViewAspectRatio"),
+          width_in_chars = dropDownWidth,
+          items = {
+            { title = "Auto", value = 0 },
+            { title = "1 x 1", value = 1.0 },
+            { title = "4 x 3", value = 1.3333 },
+            { title = "3 x 2", value = 1.5 },
+            { title = "16 x 9", value = 1.7778 },
+          },
+        },
+
+        f:row {
+          spacing = 0,
+          f:static_text {
+            title = "Aspect ratio for Photo View"
+          },
+        },
+      },
+    }
+  end
+  local function sectionMarkerAppearance()
+    return
+    {
+      title = "Marker Appearance",
+      f:row {
+        bind_to_object = prefs,
+        spacing = f:control_spacing(),
+        f:popup_menu {
+          title = "focusBoxSize",
+          value = bind("focusBoxSize"),
+          width_in_chars = dropDownWidth,
+          items = {
+            { title = "Small",  value = FocusPointPrefs.focusBoxSize[FocusPointPrefs.focusBoxSizeSmall]  },
+            { title = "Medium", value = FocusPointPrefs.focusBoxSize[FocusPointPrefs.focusBoxSizeMedium] },
+            { title = "Large",  value = FocusPointPrefs.focusBoxSize[FocusPointPrefs.focusBoxSizeLarge]  },
+          }
+        },
+        f:static_text {
+          title = "Size of active AF-point markers (focus-pixels)",
+        },
+        f:spacer{fill_horizontal = 1},
+        clickForHelp( urlHelpOnMarkerAppearance ),
+      },
+      f:row {
+        bind_to_object = prefs,
+        spacing = f:control_spacing(),
+        f:popup_menu {
+          title = "focusBoxColor",
+          value = bind("focusBoxColor"),
+          width_in_chars = dropDownWidth,
+          items = {
+            { title = "Red",   value = "red" },
+            { title = "Green", value = "green" },
+            { title = "Blue",  value = "blue" },
+          }
+        },
+        f:static_text {
+          title = "Appearance of active AF-point markers",
+        },
+      },
+      f:row {
+        bind_to_object = prefs,
+        spacing = f:control_spacing(),
+        f:popup_menu {
+          title = "selectedAfPointColor",
+          value = bind("selectedAfPointColor"),
+          width_in_chars = dropDownWidth,
+          items = {
+            { title = "White", value = "white" },
+            { title = "Black", value = "black" },
+            { title = "Blue",  value = "blue" },
+            { title = "Red",   value = "red" },
+          }
+        },
+        f:static_text {
+          title = "Appearance of user-selected AF-point markers",
+        },
+      },
+      f:row {
+        bind_to_object = prefs,
+        spacing = f:control_spacing(),
+        f:popup_menu {
+          title = "inactiveAfPointColor",
+          value = bind("inactiveAfPointColor"),
+          width_in_chars = dropDownWidth,
+          items = {
+            { title = "Gray",      value = "grey" },
+            { title = "White",     value = "white" },
+            { title = "Black",     value = "black" },
+            { title = "Invisible", value = "invisible" },
+          }
+        },
+        f:static_text {
+          title = "Appearance of inactive AF-point markers (DSLR)",
+        },
+      },
+      f:row {
+        bind_to_object = prefs,
+        spacing = f:control_spacing(),
+        f:popup_menu {
+          title = "faceSubjectColor",
+          value = bind("faceSubjectColor"),
+          width_in_chars = dropDownWidth,
+          items = {
+            { title = "Yellow", value = "yellow" },
+            { title = "Orange", value = "orange" },
+            { title = "Blue",   value = "blue" },
+          }
+        },
+        f:static_text {
+          title = "Appearance of face-detection and subject-detection markers",
+        },
+      },
+    }
+  end
+  local function sectionUserInterface()
+    local function sectionKeyboardInput()
+      return f:row {
         bind_to_object = prefs,
         spacing = f:control_spacing(),
         f:popup_menu {
@@ -818,14 +1081,70 @@ function FocusPointPrefs.genSectionsForBottomOfDialog( f )
           }
         },
         f:static_text {
-            title = "Appearance of text input field for keyboard shortcuts"
+            title = "Appearance of the text input field for keyboard shortcuts"
         },
         clickForHelp( urlHelpOnKeyboardInput ),
-      },
-      --------------------------------------------------------------------------
-      -- Truncate long text
-      --------------------------------------------------------------------------
-      f:row {
+      }
+    end
+    local function keyboardLayoutSetting()
+      if LR5 then return LrView.kIgnoredView end
+      return f:row {
+        bind_to_object = prefs,
+        spacing = f:control_spacing(),
+        f:popup_menu {
+          title = "keyboardLayout",
+          value = bind("keyboardLayout"),
+          width_in_chars = dropDownWidth,
+          items = KeyboardLayout.buildDropdownItems(),
+        },
+        f:static_text {
+            title = "Keyboard layout. Required for processing keyboard shortcuts 0–9 for rating and color labeling."
+        },
+        clickForHelp( urlHelpOnKeyboardLayout ),
+      }
+    end
+    local function taggingControlsSetting()
+      if LR5 then return LrView.kIgnoredView end
+      return f:row {
+        bind_to_object = prefs,
+        spacing = f:control_spacing(),
+        f:popup_menu {
+          title = "taggingControls",
+          value = bind("taggingControls"),
+          width_in_chars = dropDownWidth,
+          items = {
+            { title = "On",  value = true  },
+            { title = "Off", value = false },
+          }
+        },
+        f:static_text {
+          title = "Enable mouse and keyboard controls for flagging, rating, and applying color labels to photos"
+        },
+        clickForHelp( urlHelpOnTaggingControls ),
+      }
+    end
+    local function straightenControlsSetting()
+      if LR5 then return LrView.kIgnoredView end
+      return f:row {
+        bind_to_object = prefs,
+        spacing = f:control_spacing(),
+        f:popup_menu {
+          title = "straightenControls",
+          value = bind("straightenControls"),
+          width_in_chars = dropDownWidth,
+          items = {
+            { title = "On",  value = true  },
+            { title = "Off", value = false },
+          }
+        },
+        f:static_text {
+          title = "Enable mouse and keyboard controls for straightening photos"
+        },
+        clickForHelp( urlHelpOnStraightenControls ),
+      }
+    end
+    local function truncateLongText()
+      return f:row{
         bind_to_object = prefs,
         spacing = f:control_spacing(),
         f:popup_menu {
@@ -840,7 +1159,7 @@ function FocusPointPrefs.genSectionsForBottomOfDialog( f )
         f:row {
           spacing = 0,
           f:static_text {
-            title = "Truncate or wrap strings after"
+            title = "Truncate or wrap text after"
           },
           f:edit_field {
             value = bind("truncateLimit"),
@@ -857,17 +1176,40 @@ function FocusPointPrefs.genSectionsForBottomOfDialog( f )
         f:row {
           clickForHelp(urlHelpOnTruncateLongText),
         },
-      },
-      straightenControlsSetting(), -- empty for LR5
-      taggingControlsSetting(),    -- empty for LR5
+      }
+    end
+    return {
+      title = "User Interface",
+      sectionKeyboardInput(),
       keyboardLayoutSetting(),     -- empty for LR5
-      previewGenerationSettings(), -- empty for MAC
+      taggingControlsSetting(),    -- empty for LR5
+      straightenControlsSetting(), -- empty for LR5
+      truncateLongText(),
     }
   end
-  local function sectionViewingOptions()
+  local function sectionMarkerAppearance()
     return
     {
-      title = "Viewing Options",
+      title = "Marker Appearance",
+      f:row {
+        bind_to_object = prefs,
+        spacing = f:control_spacing(),
+        f:popup_menu {
+          title = "focusBoxSize",
+          value = bind("focusBoxSize"),
+          width_in_chars = dropDownWidth,
+          items = {
+            { title = "Small",  value = FocusPointPrefs.focusBoxSize[FocusPointPrefs.focusBoxSizeSmall]  },
+            { title = "Medium", value = FocusPointPrefs.focusBoxSize[FocusPointPrefs.focusBoxSizeMedium] },
+            { title = "Large",  value = FocusPointPrefs.focusBoxSize[FocusPointPrefs.focusBoxSizeLarge]  },
+          }
+        },
+        f:static_text {
+          title = "Size of active AF-point markers (focus-pixels)",
+        },
+        f:spacer{fill_horizontal = 1},
+        clickForHelp( urlHelpOnViewingOptions ),
+      },
       f:row {
         bind_to_object = prefs,
         spacing = f:control_spacing(),
@@ -882,25 +1224,204 @@ function FocusPointPrefs.genSectionsForBottomOfDialog( f )
           }
         },
         f:static_text {
-          title = "Color for in-focus points",
+          title = "Appearance of active AF-point markers",
         },
-        f:spacer{fill_horizontal = 1},
-        clickForHelp( urlHelpOnViewingOptions ),
       },
       f:row {
         bind_to_object = prefs,
+        spacing = f:control_spacing(),
         f:popup_menu {
-          title = "focusBoxSize",
-          value = bind("focusBoxSize"),
+          title = "selectedAfPointColor",
+          value = bind("selectedAfPointColor"),
           width_in_chars = dropDownWidth,
           items = {
-            { title = "Small",  value = FocusPointPrefs.focusBoxSize[FocusPointPrefs.focusBoxSizeSmall]  },
-            { title = "Medium", value = FocusPointPrefs.focusBoxSize[FocusPointPrefs.focusBoxSizeMedium] },
-            { title = "Large",  value = FocusPointPrefs.focusBoxSize[FocusPointPrefs.focusBoxSizeLarge]  },
+            { title = "White", value = "white" },
+            { title = "Black", value = "black" },
+            { title = "Blue",  value = "blue" },
+            { title = "Red",   value = "red" },
           }
         },
         f:static_text {
-          title = "  Size of focus box for 'focus pixel' points ",
+          title = "Appearance of user-selected AF-point markers",
+        },
+      },
+      f:row {
+        bind_to_object = prefs,
+        spacing = f:control_spacing(),
+        f:popup_menu {
+          title = "inactiveAfPointColor",
+          value = bind("inactiveAfPointColor"),
+          width_in_chars = dropDownWidth,
+          items = {
+            { title = "Gray",      value = "grey" },
+            { title = "White",     value = "white" },
+            { title = "Black",     value = "black" },
+            { title = "Invisible", value = "invisible" },
+          }
+        },
+        f:static_text {
+          title = "Appearance of inactive AF-point markers (DSLR)",
+        },
+      },
+      f:row {
+        bind_to_object = prefs,
+        spacing = f:control_spacing(),
+        f:popup_menu {
+          title = "faceSubjectColor",
+          value = bind("faceSubjectColor"),
+          width_in_chars = dropDownWidth,
+          items = {
+            { title = "Yellow", value = "yellow" },
+            { title = "Orange", value = "orange" },
+            { title = "Blue",   value = "blue" },
+          }
+        },
+        f:static_text {
+          title = "Appearance of face-detection and subject-detection markers",
+        },
+      },
+    }
+  end
+  local function sectionStraighteningOptions()
+    return
+    {
+      title = "Straightening",
+      bind_to_object = prefs,
+      spacing = f:control_spacing(),
+      f:row {
+        bind_to_object = prefs,
+        spacing = f:control_spacing(),
+        f:popup_menu {
+          title = "overwriteCropAngle",
+          value = bind("overwriteCropAngle"),
+          width_in_chars = dropDownWidth,
+          items = {
+            { title = "On", value = true },
+            { title = "Off", value = false },
+          }
+        },
+        f:static_text {
+          title = "Overwrite existing crop angle setting",
+        },
+        f:row {
+          f:checkbox {
+            title = "Warn before overwriting",
+            value = bind("overwriteCropAngleWarning"),
+          },
+        },
+        f:spacer{fill_horizontal = 1},
+        clickForHelp( urlHelpOnStraightening ),
+      },
+      f:row {
+        bind_to_object = prefs,
+        spacing = f:control_spacing(),
+        f:popup_menu {
+          title = "overwriteTransform",
+          value = bind("overwriteTransform"),
+          width_in_chars = dropDownWidth,
+          items = {
+            { title = "On", value = true },
+            { title = "Off", value = false },
+          }
+        },
+        f:static_text {
+          title = "Overwrite existing Transform settings",
+        },
+        f:row {
+          f:checkbox {
+            title = "Warn before overwriting",
+            value = bind("overwriteTransformWarning")
+          },
+        },
+      },
+      f:row {
+        bind_to_object = prefs,
+        spacing = f:control_spacing(),
+        f:popup_menu {
+          title = "straightenLimits",
+          value = bind("straightenLimits"),
+          width_in_chars = dropDownWidth,
+          items = {
+            { title = "On", value = true },
+            { title = "Off", value = false },
+          },
+        },
+        f:row {
+          spacing = 0,
+          f:static_text {
+            title = "Apply straightening only for roll angles between"
+          },
+          f:edit_field {
+            value = bind("straightenLimitLow"),
+            width_in_chars = 3,
+            min = 0,
+            max = 45,
+            alignment ="center",
+            precision = 1,
+          },
+          f:static_text {
+            title = "  and",
+          },
+          f:edit_field {
+            value = bind("straightenLimitHigh"),
+            width_in_chars = 3,
+            min = 0,
+            max = 45,
+            alignment ="center",
+            precision = 1,
+          },
+          f:static_text {
+            title = "  degrees (in either direction)",
+          },
+        },
+      },
+      f:row {
+        bind_to_object = prefs,
+        spacing = f:control_spacing(),
+        f:popup_menu {
+          title = "straightenApplyBias",
+          value = bind("straightenApplyBias"),
+          width_in_chars = dropDownWidth,
+          items = {
+            { title = "On", value = true },
+            { title = "Off", value = false },
+          },
+        },
+        f:row {
+          spacing = 0,
+          f:static_text {
+            title = "Apply a calibration offset of"
+          },
+          f:edit_field {
+            value = bind("straightenBias"),
+            width_in_chars = 4,
+            min = -5,
+            max = 5,
+            alignment ="center",
+            precision = 2,
+          },
+          f:static_text {
+            title = "  degrees to the roll angle",
+          },
+        },
+      },
+      f:row {
+        bind_to_object = prefs,
+        spacing = f:control_spacing(),
+        f:popup_menu {
+          title = "Straighten Summary Condition",
+          value = bind("straightenSummaryCondition"),
+          width_in_chars = dropDownWidth,
+          items = {
+            { title = "Always", value = "ALWAYS" },
+            { title = "Skipped Images", value = "SKIPPED" },
+            { title = "Warnings", value = "WARNINGS" },
+            { title = "Errors", value = "ERRORS" },
+            { title = "Never", value = "NEVER" },
+          }
+        },
+        f:static_text {
+          title = "When to open the summary dialog after straightening"
         },
       },
     }
@@ -927,7 +1448,7 @@ function FocusPointPrefs.genSectionsForBottomOfDialog( f )
           }
         },
         f:static_text {
-          title = 'Level of information to be logged (Recommended: "Auto")'
+          title = 'Logging level (recommended: Auto)'
         },
         f:spacer{fill_horizontal = 1},
         f:static_text {
@@ -936,7 +1457,7 @@ function FocusPointPrefs.genSectionsForBottomOfDialog( f )
           fill_horizontal = 1,
         },
         f:push_button {
-          title = "Show file",
+          title = "Show log file",
           action = function()
             local logFileName = Log.getLogFileName()
             if LrFileUtils.exists(logFileName)then
@@ -947,151 +1468,7 @@ function FocusPointPrefs.genSectionsForBottomOfDialog( f )
           end,
         },
         f:spacer{fill_horizontal = 1},
-        clickForHelp( urlHelpOnLoggingLevel ),
-      },
-    }
-  end
-  local function sectionStraighteningOptions()
-    return
-    {
-      title = "Straightening Options",
-      bind_to_object = prefs,
-      spacing = f:control_spacing(),
-      f:row {
-        bind_to_object = prefs,
-        spacing = f:control_spacing(),
-        f:popup_menu {
-          title = "overwriteCropAngle",
-          value = bind("overwriteCropAngle"),
-          width_in_chars = dropDownWidth,
-          items = {
-            { title = "On", value = true },
-            { title = "Off", value = false },
-          }
-        },
-        f:static_text {
-          title = "Overwrite existing crop angle setting ",
-        },
-        f:row {
-          f:checkbox {
-            title = "Display warning",
-            value = bind("overwriteCropAngleWarning"),
-          },
-        },
-        f:spacer{fill_horizontal = 1},
-        clickForHelp( urlHelpOnStraighteningOptions ),
-      },
-      f:row {
-        bind_to_object = prefs,
-        spacing = f:control_spacing(),
-        f:popup_menu {
-          title = "overwriteTransform",
-          value = bind("overwriteTransform"),
-          width_in_chars = dropDownWidth,
-          items = {
-            { title = "On", value = true },
-            { title = "Off", value = false },
-          }
-        },
-        f:static_text {
-          title = "Overwrite existing Transform settings",
-        },
-        f:row {
-          f:checkbox {
-            title = "Display warning",
-            value = bind("overwriteTransformWarning")
-          },
-        },
-      },
-      f:row {
-        bind_to_object = prefs,
-        spacing = f:control_spacing(),
-        f:popup_menu {
-          title = "straightenLimits",
-          value = bind("straightenLimits"),
-          width_in_chars = dropDownWidth,
-          items = {
-            { title = "On", value = true },
-            { title = "Off", value = false },
-          },
-        },
-        f:row {
-          spacing = 0,
-          f:static_text {
-            title = "Apply straightening only for angles between"
-          },
-          f:edit_field {
-            value = bind("straightenLimitLow"),
-            width_in_chars = 3,
-            min = 0,
-            max = 45,
-            alignment ="center",
-            precision = 1,
-          },
-          f:static_text {
-            title = "  and",
-          },
-          f:edit_field {
-            value = bind("straightenLimitHigh"),
-            width_in_chars = 3,
-            min = 0,
-            max = 45,
-            alignment ="center",
-            precision = 1,
-          },
-          f:static_text {
-            title = "  degrees (in any direction)",
-          },
-        },
-      },
-      f:row {
-        bind_to_object = prefs,
-        spacing = f:control_spacing(),
-        f:popup_menu {
-          title = "straightenApplyBias",
-          value = bind("straightenApplyBias"),
-          width_in_chars = dropDownWidth,
-          items = {
-            { title = "On", value = true },
-            { title = "Off", value = false },
-          },
-        },
-        f:row {
-          spacing = 0,
-          f:static_text {
-            title = "Apply calibration offset of"
-          },
-          f:edit_field {
-            value = bind("straightenBias"),
-            width_in_chars = 4,
-            min = -5,
-            max = 5,
-            alignment ="center",
-            precision = 2,
-          },
-          f:static_text {
-            title = "  degrees to roll angle",
-          },
-        },
-      },
-      f:row {
-        bind_to_object = prefs,
-        spacing = f:control_spacing(),
-        f:popup_menu {
-          title = "Straighten Summary Condition",
-          value = bind("straightenSummaryCondition"),
-          width_in_chars = dropDownWidth,
-          items = {
-            { title = "Always", value = "ALWAYS" },
-            { title = "Skipped Images", value = "SKIPPED" },
-            { title = "Warnings", value = "WARNINGS" },
-            { title = "Errors", value = "ERRORS" },
-            { title = "Never", value = "NEVER" },
-          }
-        },
-        f:static_text {
-          title = "Condition to open the summary dialog when straightening is complete"
-        },
+        clickForHelp( urlHelpOnLogging ),
       },
     }
   end
@@ -1108,6 +1485,7 @@ function FocusPointPrefs.genSectionsForBottomOfDialog( f )
         },
         f:spacer{fill_horizontal = 1},
         updateMessage,
+        clickForHelp( urlHelpOnUpdates ),
       },
     }
   end
@@ -1234,11 +1612,12 @@ function FocusPointPrefs.genSectionsForBottomOfDialog( f )
     end
   end
 
-  add(sectionScreenScaling())
+  add(sectionDisplay())
+--add(sectionSecondScreen())
+  add(sectionMarkerAppearance())
   add(sectionUserInterface())
-  add(sectionViewingOptions())
-  add(sectionLogging())
   add(sectionStraighteningOptions())
+  add(sectionLogging())
   add(sectionUpdates())
   add(sectionSupport())
   add(sectionAcknowledgements())

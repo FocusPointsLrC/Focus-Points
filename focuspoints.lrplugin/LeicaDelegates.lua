@@ -55,7 +55,7 @@ local LeicaDelegates = {}
 -- List of supported models
 local modelsWithLeicaMetadata = {
   "cl",
-  "q", "q2", "q3", "q3 43",
+  "q", "q2", "q3", "q3 mono", "q3 43", "q3 43 mono",
   "sl", "sl2", "sl2-s", "sl3", "sl3-s", "sl3-p",
   "t", "tl", "tl2",
 }
