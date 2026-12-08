@@ -1,2 +1,2 @@
-﻿v4.0.0.9050
-https://github.com/FocusPointsLrC/Focus-Points/releases/tag/v4_pre5
+﻿v4.0.0.9060
+https://github.com/FocusPointsLrC/Focus-Points/releases/tag/v4_pre6
