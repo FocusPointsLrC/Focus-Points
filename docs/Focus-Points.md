@@ -2488,3 +2488,8 @@ An AF point or area selected by the photographer before or during shooting. Some
 # 6. Video Tutorial
 
 Watch [Olivier Rocq's](https://www.olivier-rocq.com/) complete walkthrough of Focus Points, covering installation, configuration, and everyday use. Original video in French. Select your preferred language and audio track in YouTube's video settings.
+
+<a href="https://www.youtube.com/watch?v=1MucW5MCdnI" target="_blank">
+  <img src="images/Video Tutorial.jpg" alt="Watch video on YouTube">
+</a>
+
