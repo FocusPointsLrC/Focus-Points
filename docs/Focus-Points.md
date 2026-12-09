@@ -14,6 +14,7 @@
    - [Operation](#operation), [Customization](#customization), [Keyboard Shortcut](#keyboard-shortcut), [General Remarks](#general-remarks) 
 *  [Configuration and Settings](#25-configuration-and-settings)
    - [Display](#251-display), [Second Screen](#252-second-screen), [Marker Appearance](#253-marker-appearance), [User Interface](#254-user-interface), [Straightening](#255-straightening), [Logging](#256-logging), [Updates](#257-updates)
+*  [**V4 - What's New?**](V4-New-Features.md) 
 
 ### [Display of Focus Points](#3-display-of-focus-points)
 
@@ -33,7 +34,12 @@
 * [How to reduce long wait times when opening the plugin window on Windows](#how-to-reduce-long-wait-times-when-opening-the-plugin-window-on-windows)
 * [How to create a debug log file](#how-to-create-a-debug-log-file)
 
+### [Frequently Asked Questions - FAQ](V4-FAQ.md)
+
 ### [Glossary](#5-glossary)
+
+### [Video Tutorial](#6-video-tutorial)
+
 
 <br>
 
@@ -2476,3 +2482,9 @@ A camera function that identifies subjects or specific parts of subjects, such a
 ### User-selected AF point
 
 An AF point or area selected by the photographer before or during shooting. Some cameras record this selection separately from the AF point reported as having achieved focus. Focus Points can display both when the required metadata is available.
+
+<br>
+
+# 6. Video Tutorial
+
+Watch [Olivier Rocq's](https://www.olivier-rocq.com/) complete walkthrough of Focus Points, covering installation, configuration, and everyday use. Original video in French. Select your preferred language and audio track in YouTube's video settings.
