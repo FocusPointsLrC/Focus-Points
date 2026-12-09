@@ -1,2 +1,2 @@
-﻿v3.5.0.1000
-https://github.com/FocusPointsLrC/Focus-Points/releases/tag/v3.5
+﻿v3.6.0.1000
+https://github.com/FocusPointsLrC/Focus-Points/releases/tag/v3.6
