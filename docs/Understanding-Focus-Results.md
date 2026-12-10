@@ -111,6 +111,8 @@ Another typical reason is that the photo was taken using **Back-Button Focus**. 
 <a href="images/Messages 5.jpg" target="_blank">
   <img src="images/Messages 5.jpg" alt="Messages 5" style="width: 1000px;"/>
 </a>
+
+**Tip:** The default color of user-selected AF-point markers for Canon and OM System cameras is white. This may make them difficult to see in some images, particularly on macOS, where the markers are displayed as corner icons rather than solid rectangles. You can customize the [marker appearance](Focus-Points.md#253-marker-appearance) in the plugin settings to improve visibility.
 <br><br>
 
 ### "No focus points recorded"
