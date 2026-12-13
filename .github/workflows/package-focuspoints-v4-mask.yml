@@ -1,0 +1,448 @@
+name: Package Focus-Points V4 Mask
+run-name: Package V4 Mask PRE 1
+
+on:
+  workflow_dispatch:
+    inputs:
+      windows_run_id:
+        description: Successful Windows x86-64 processor build run ID
+        required: true
+        type: string
+      macos_run_id:
+        description: Successful macOS ARM64 processor build run ID
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  package:
+    name: Assemble and validate combined plugin package
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - name: Validate source workflow runs and artifacts
+        id: source
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+          WORKFLOW_REF: ${{ github.ref_name }}
+          WINDOWS_RUN_ID: ${{ inputs.windows_run_id }}
+          MACOS_RUN_ID: ${{ inputs.macos_run_id }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import sys
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+
+          repository = os.environ["REPOSITORY"]
+          if os.environ["WORKFLOW_REF"] != "v4_mask":
+              raise SystemExit("Run this packaging workflow from branch v4_mask.")
+
+          token = os.environ["GH_TOKEN"]
+          api_root = "https://api.github.com/repos/" + repository
+
+          def api_get(path):
+              request = urllib.request.Request(
+                  api_root + path,
+                  headers={
+                      "Accept": "application/vnd.github+json",
+                      "Authorization": "Bearer " + token,
+                      "X-GitHub-Api-Version": "2022-11-28",
+                  },
+              )
+              try:
+                  with urllib.request.urlopen(request, timeout=30) as response:
+                      return json.load(response)
+              except urllib.error.HTTPError as error:
+                  raise SystemExit(
+                      "GitHub API request failed (HTTP {}): {}".format(
+                          error.code, path
+                      )
+                  )
+              except Exception as error:
+                  raise SystemExit(
+                      "Unable to read GitHub workflow metadata for {}: {}".format(
+                          path, error
+                      )
+                  )
+
+          sources = (
+              ("WINDOWS_RUN_ID", "FocusMaskProcessor-windows-x86_64-windows2022"),
+              ("MACOS_RUN_ID", "FocusMaskProcessor-macos-arm64-macos15"),
+          )
+          checked_runs = []
+          for variable, artifact_name in sources:
+              run_id = os.environ[variable].strip()
+              if not run_id.isdigit() or int(run_id) <= 0:
+                  raise SystemExit("{} must be a positive numeric run ID.".format(variable))
+
+              run = api_get("/actions/runs/" + run_id)
+              run_repository = (run.get("repository") or {}).get("full_name", "")
+              head_repository = (run.get("head_repository") or {}).get("full_name", "")
+              if run_repository.casefold() != repository.casefold():
+                  raise SystemExit(
+                      "Run {} belongs to {}, not {}.".format(
+                          run_id, run_repository or "an unknown repository", repository
+                      )
+                  )
+              if head_repository.casefold() != repository.casefold():
+                  raise SystemExit(
+                      "Run {} was not built from this repository's branch; head repository is '{}'.".format(
+                          run_id, head_repository or "unknown"
+                      )
+                  )
+              if run.get("head_branch") != "v4_mask":
+                  raise SystemExit(
+                      "Run {} targets branch '{}', not v4_mask.".format(
+                          run_id, run.get("head_branch") or "unknown"
+                      )
+                  )
+              if run.get("status") != "completed" or run.get("conclusion") != "success":
+                  raise SystemExit(
+                      "Run {} must have completed successfully (status={}, conclusion={}).".format(
+                          run_id, run.get("status"), run.get("conclusion")
+                      )
+                  )
+
+              artifact_query = urllib.parse.urlencode({"name": artifact_name, "per_page": 100})
+              artifact_response = api_get(
+                  "/actions/runs/{}/artifacts?{}".format(run_id, artifact_query)
+              )
+              artifacts = [
+                  item for item in artifact_response.get("artifacts", [])
+                  if item.get("name") == artifact_name
+              ]
+              if not artifacts:
+                  raise SystemExit(
+                      "Run {} does not contain the required artifact '{}'.".format(
+                          run_id, artifact_name
+                      )
+                  )
+              if any(item.get("expired") for item in artifacts):
+                  raise SystemExit(
+                      "The required artifact '{}' from run {} has expired.".format(
+                          artifact_name, run_id
+                      )
+                  )
+
+              checked_runs.append((run_id, run.get("head_sha", ""), artifact_name))
+
+          windows, macos = checked_runs
+          if not windows[1] or windows[1] != macos[1]:
+              raise SystemExit(
+                  "Windows and macOS processor runs use different commit SHAs: {} vs {}.".format(
+                      windows[1] or "missing", macos[1] or "missing"
+                  )
+              )
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("source_sha={}\n".format(windows[1]))
+          print("Validated both successful v4_mask runs at commit {}.".format(windows[1]))
+          PY
+
+      - name: Check out the matching source commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ steps.source.outputs.source_sha }}
+
+      - name: Download Windows processor artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: FocusMaskProcessor-windows-x86_64-windows2022
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: ${{ inputs.windows_run_id }}
+          path: ${{ runner.temp }}/processor-artifacts/windows
+
+      - name: Download macOS processor artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: FocusMaskProcessor-macos-arm64-macos15
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: ${{ inputs.macos_run_id }}
+          path: ${{ runner.temp }}/processor-artifacts/macos
+
+      - name: Assemble, validate, and archive the plugin
+        shell: bash
+        env:
+          WINDOWS_ARTIFACT_DIR: ${{ runner.temp }}/processor-artifacts/windows
+          MACOS_ARTIFACT_DIR: ${{ runner.temp }}/processor-artifacts/macos
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import os
+          import shutil
+          import stat
+          import subprocess
+          import tarfile
+          from pathlib import Path, PurePosixPath
+
+          workspace = Path(os.environ["GITHUB_WORKSPACE"])
+          source_plugin = workspace / "focuspoints.lrplugin"
+          windows_artifact = Path(os.environ["WINDOWS_ARTIFACT_DIR"])
+          macos_artifact = Path(os.environ["MACOS_ARTIFACT_DIR"])
+          package_work = Path(os.environ["RUNNER_TEMP"]) / "focuspoints-v4-mask-package"
+          stage_parent = package_work / "stage"
+          staged_plugin = stage_parent / "focuspoints.lrplugin"
+          archive = Path(os.environ["RUNNER_TEMP"]) / "Focus-Points-V4-Mask-PRE1.zip"
+          archive_extract = package_work / "zip-validation"
+
+          if package_work.exists():
+              shutil.rmtree(package_work)
+          if archive.exists():
+              archive.unlink()
+          staged_plugin.mkdir(parents=True)
+
+          def require(condition, message):
+              if not condition:
+                  raise SystemExit("Package validation failed: " + message)
+
+          def ditto(source, destination):
+              source = Path(source)
+              destination = Path(destination)
+              require(source.exists(), "required source is missing: {}".format(source))
+              subprocess.run(["/usr/bin/ditto", str(source), str(destination)], check=True)
+
+          def inventory(root):
+              root = Path(root)
+              require(root.is_dir(), "expected directory is missing: {}".format(root))
+              result = {}
+              pending = [root]
+              while pending:
+                  current = pending.pop()
+                  with os.scandir(current) as entries:
+                      children = sorted(entries, key=lambda entry: entry.name)
+                  for child in children:
+                      path = Path(child.path)
+                      relative = path.relative_to(root).as_posix()
+                      metadata = path.lstat()
+                      mode = stat.S_IMODE(metadata.st_mode)
+                      if stat.S_ISLNK(metadata.st_mode):
+                          result[relative] = ("symlink", os.readlink(path), mode)
+                      elif stat.S_ISDIR(metadata.st_mode):
+                          result[relative] = ("directory", "", mode)
+                          pending.append(path)
+                      elif stat.S_ISREG(metadata.st_mode):
+                          digest = hashlib.sha256()
+                          with path.open("rb") as source:
+                              for block in iter(lambda: source.read(1024 * 1024), b""):
+                                  digest.update(block)
+                          result[relative] = ("file", digest.hexdigest(), mode)
+                      else:
+                          result[relative] = ("other", "", mode)
+              return result
+
+          def compare_trees(left, right, check_execute_bits=False):
+              first = inventory(left)
+              second = inventory(right)
+              require(first.keys() == second.keys(),
+                      "file inventories differ: {} vs {}".format(left, right))
+              for relative in first:
+                  a = first[relative]
+                  b = second[relative]
+                  require(a[0] == b[0], "entry type differs at {}".format(relative))
+                  if a[0] in ("file", "symlink"):
+                      require(a[1] == b[1], "file content or link target differs at {}".format(relative))
+                  if check_execute_bits and a[0] == "file":
+                      require((a[2] & 0o111) == (b[2] & 0o111),
+                              "executable mode differs at {}".format(relative))
+              return first
+
+          def check_symlinks(root):
+              root = Path(root).resolve()
+              entries = inventory(root)
+              links = [name for name, item in entries.items() if item[0] == "symlink"]
+              require(links, "macOS processor contains no symbolic links")
+              for relative in links:
+                  link = root / relative
+                  try:
+                      resolved = link.resolve(strict=True)
+                  except (OSError, RuntimeError) as error:
+                      raise SystemExit("Broken or cyclic macOS symlink {}: {}".format(link, error))
+                  require(resolved == root or root in resolved.parents,
+                          "macOS symlink resolves outside its onedir directory: {}".format(link))
+              return len(links)
+
+          # Ensure the Windows artifact is the distribution root uploaded by its build workflow.
+          windows_executable_source = windows_artifact / "FocusMaskProcessor.exe"
+          windows_internal_source = windows_artifact / "_internal"
+          require(windows_executable_source.is_file(),
+                  "Windows artifact is missing FocusMaskProcessor.exe")
+          require(windows_internal_source.is_dir() and any(windows_internal_source.iterdir()),
+                  "Windows artifact is missing a populated _internal directory")
+          require({path.name for path in windows_artifact.iterdir()} ==
+                  {"FocusMaskProcessor.exe", "_internal"},
+                  "Windows artifact has an unexpected or incomplete onedir layout")
+
+          processor_root = staged_plugin / "bin" / "FocusMaskProcessor"
+          processor_root.mkdir(parents=True)
+          windows_target = processor_root / "windows-x86_64"
+          ditto(windows_artifact, windows_target)
+
+          # The macOS artifact transports the original tarball; extract it on macOS.
+          tarballs = list(macos_artifact.glob("FocusMaskProcessor-macos-arm64.tar.gz"))
+          require(len(tarballs) == 1,
+                  "macOS artifact must contain exactly one FocusMaskProcessor-macos-arm64.tar.gz")
+          mac_tarball = tarballs[0]
+          require({path.name for path in macos_artifact.iterdir()} ==
+                  {"FocusMaskProcessor-macos-arm64.tar.gz"},
+                  "macOS artifact contains unexpected files")
+          with tarfile.open(mac_tarball, "r:gz") as tar:
+              members = tar.getmembers()
+              require(members, "macOS processor tar archive is empty")
+              for member in members:
+                  name = PurePosixPath(member.name)
+                  require(not name.is_absolute() and ".." not in name.parts,
+                          "unsafe path in macOS processor archive: {}".format(member.name))
+                  require(name.parts and name.parts[0] == "macos-arm64",
+                          "unexpected top-level path in macOS processor archive: {}".format(member.name))
+                  if member.issym():
+                      target = PurePosixPath(member.linkname)
+                      require(not target.is_absolute(),
+                              "absolute link target in macOS processor archive: {}".format(member.name))
+                      resolved_parts = list(name.parent.parts)
+                      for part in target.parts:
+                          if part in ("", "."):
+                              continue
+                          if part == "..":
+                              require(len(resolved_parts) > 1,
+                                      "link escapes macOS processor archive root: {}".format(member.name))
+                              resolved_parts.pop()
+                          else:
+                              resolved_parts.append(part)
+                      require(resolved_parts and resolved_parts[0] == "macos-arm64",
+                              "link escapes macOS processor distribution: {}".format(member.name))
+                  elif member.islnk():
+                      target = PurePosixPath(member.linkname)
+                      require(not target.is_absolute() and ".." not in target.parts and
+                              target.parts and target.parts[0] == "macos-arm64",
+                              "unsafe hard-link target in macOS processor archive: {}".format(member.name))
+          subprocess.run(["/usr/bin/tar", "-xzf", str(mac_tarball), "-C", str(processor_root)], check=True)
+          mac_target = processor_root / "macos-arm64"
+
+          # Copy only the plugin's production files and required runtime resources.
+          lua_sources = sorted(source_plugin.glob("*.lua"))
+          require(lua_sources and (source_plugin / "Info.lua").is_file(),
+                  "production top-level Lua files or Info.lua are missing")
+          for lua_file in lua_sources:
+              ditto(lua_file, staged_plugin / lua_file.name)
+          for filename in ("FocusMaskResize.py", "ExifTool.config"):
+              ditto(source_plugin / filename, staged_plugin / filename)
+          for dirname in ("assets", "focus_points"):
+              ditto(source_plugin / dirname, staged_plugin / dirname)
+
+          staged_bin = staged_plugin / "bin"
+          staged_bin.mkdir()
+          for filename in ("exiftool.exe",):
+              ditto(source_plugin / "bin" / filename, staged_bin / filename)
+          for dirname in ("exiftool_files", "exiftool", "ImageMagick"):
+              ditto(source_plugin / "bin" / dirname, staged_bin / dirname)
+
+          def compare_source_resource(relative):
+              compare_trees(source_plugin / relative, staged_plugin / relative)
+
+          # Confirm every source tree was copied completely.
+          for relative in (
+              "assets", "focus_points", "bin/exiftool_files", "bin/exiftool",
+              "bin/ImageMagick", "bin/FocusMaskProcessor/windows-x86_64",
+          ):
+              if relative == "bin/FocusMaskProcessor/windows-x86_64":
+                  compare_trees(windows_artifact, staged_plugin / relative)
+              else:
+                  compare_source_resource(relative)
+          mac_info = compare_trees(mac_target, staged_plugin / "bin/FocusMaskProcessor/macos-arm64",
+                                   check_execute_bits=True)
+
+          # Enforce the package's exact top-level selection and required layouts.
+          expected_root_files = {path.name for path in lua_sources}
+          expected_root_files.update(("FocusMaskResize.py", "ExifTool.config"))
+          actual_root_files = {path.name for path in staged_plugin.iterdir() if path.is_file()}
+          actual_root_dirs = {path.name for path in staged_plugin.iterdir() if path.is_dir()}
+          require(actual_root_files == expected_root_files,
+                  "unexpected or missing top-level files: {}".format(
+                      sorted(actual_root_files.symmetric_difference(expected_root_files))))
+          require(actual_root_dirs == {"assets", "focus_points", "bin"},
+                  "unexpected or missing top-level directories: {}".format(
+                      sorted(actual_root_dirs.symmetric_difference({"assets", "focus_points", "bin"}))))
+          expected_bin = {"exiftool.exe", "exiftool_files", "exiftool", "ImageMagick", "FocusMaskProcessor"}
+          actual_bin = {path.name for path in staged_bin.iterdir()}
+          require(actual_bin == expected_bin, "unexpected or missing bin resources")
+          require({path.name for path in processor_root.iterdir()} == {"windows-x86_64", "macos-arm64"},
+                  "unexpected or missing processor architecture directories")
+
+          forbidden = (
+              "docs", ".idea", ".editorconfig", ".emmyrc.json", "build", ".gitignore",
+              "_debug.txt", "ahk", ".git", "__pycache__",
+          )
+          for name in forbidden:
+              require(not (staged_plugin / name).exists(),
+                      "excluded development content was included: {}".format(name))
+          require((staged_plugin / "Info.lua").is_file(), "Info.lua is missing")
+          require((windows_target / "FocusMaskProcessor.exe").is_file(),
+                  "Windows executable is missing from its expected path")
+          require((windows_target / "_internal").is_dir() and any((windows_target / "_internal").iterdir()),
+                  "Windows _internal directory is missing or empty")
+          require((mac_target / "FocusMaskProcessor").is_file(),
+                  "macOS executable is missing from its expected path")
+          require(os.access(mac_target / "FocusMaskProcessor", os.X_OK),
+                  "macOS processor executable permission is missing")
+          require((mac_target / "_internal").is_dir() and any((mac_target / "_internal").iterdir()),
+                  "macOS _internal directory is missing or empty")
+          require((staged_bin / "exiftool.exe").is_file(), "Windows ExifTool executable is missing")
+          require((staged_bin / "exiftool_files").is_dir() and any((staged_bin / "exiftool_files").iterdir()),
+                  "Windows ExifTool resources are missing")
+          require((staged_bin / "exiftool/exiftool").is_file(), "macOS ExifTool launcher is missing")
+          require((staged_bin / "exiftool/exiftool").stat().st_mode & 0o111,
+                  "macOS ExifTool launcher is not executable")
+          require((staged_bin / "exiftool/lib").is_dir() and any((staged_bin / "exiftool/lib").iterdir()),
+                  "macOS ExifTool lib directory is missing or empty")
+          require((staged_bin / "ImageMagick/magick.exe").is_file(),
+                  "Windows ImageMagick executable is missing")
+          require((staged_plugin / "assets").is_dir() and any((staged_plugin / "assets").iterdir()),
+                  "assets directory is missing or empty")
+          require((staged_plugin / "focus_points").is_dir() and any((staged_plugin / "focus_points").iterdir()),
+                  "focus_points directory is missing or empty")
+
+          symlink_count = check_symlinks(mac_target)
+          print("Staged {} top-level Lua files; verified {} macOS processor symlinks.".format(
+              len(lua_sources), symlink_count))
+
+          # Create the ZIP with its plugin root directory, then re-extract and recheck it.
+          subprocess.run(["/usr/bin/ditto", "-c", "-k", "--keepParent",
+                          str(staged_plugin), str(archive)], check=True)
+          require(archive.is_file() and archive.stat().st_size > 0, "final ZIP was not created")
+          archive_extract.mkdir(parents=True)
+          subprocess.run(["/usr/bin/ditto", "-x", "-k", str(archive),
+                          str(archive_extract)], check=True)
+          extracted_plugin = archive_extract / "focuspoints.lrplugin"
+          require(extracted_plugin.is_dir(),
+                  "ZIP does not contain the required top-level focuspoints.lrplugin directory")
+          compare_trees(staged_plugin, extracted_plugin, check_execute_bits=True)
+          extracted_symlinks = check_symlinks(extracted_plugin / "bin/FocusMaskProcessor/macos-arm64")
+          require(extracted_symlinks == symlink_count,
+                  "macOS symlink count changed after ZIP extraction")
+          require(os.access(extracted_plugin / "bin/FocusMaskProcessor/macos-arm64/FocusMaskProcessor", os.X_OK),
+                  "macOS executable permission was lost in the ZIP")
+          require(os.access(extracted_plugin / "bin/exiftool/exiftool", os.X_OK),
+                  "macOS ExifTool launcher permission was lost in the ZIP")
+          print("ZIP extraction validation passed; preserved {} macOS symlinks and executable modes.".format(
+              extracted_symlinks))
+          print("Package created: {} ({} bytes)".format(archive, archive.stat().st_size))
+          PY
+
+      - name: Upload combined V4 Mask package
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Focus-Points-V4-Mask-PRE1
+          path: ${{ runner.temp }}/Focus-Points-V4-Mask-PRE1.zip
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
