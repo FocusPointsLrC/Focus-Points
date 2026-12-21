@@ -211,7 +211,7 @@ To vote, sign in to the Adobe Community using your Adobe credentials and click t
 
 ---
 
-### <sup>3)</sup> Keyboard shortcuts do not work immediately after opening Focus Point Viewer in Interactive mode on Windows
+### <sup>3)</sup> Resolved: Keyboard shortcuts do not work immediately after opening Focus Point Viewer in Interactive mode on Windows
 
 **Effect:** In Second Screen mode with Interactive behavior, Focus Point Viewer is the active window, but keyboard input is not received until you press Tab, Right Arrow, or Down Arrow, or click a UI control.
 
