@@ -268,9 +268,11 @@ To vote, sign in to the Adobe Community using your Adobe credentials and click t
 
 --- 
 
-### <sup>6)</sup> Preview Image and Export Image are not yet available on macOS
+### <sup>6)</sup> Resolved in PRE M1: Preview Image and Export Image were not available on macOS
 
-**Effect:** macOS users are currently limited to Direct View. While this display mode has many advantages, its corner markers can make it harder to distinguish focus points, face-detection markers, and subject-detection markers, particularly when a photo contains multiple marked areas. Preview Image and Export Image use full rectangle overlays, which can make these markers easier to interpret.
+**Effect:** macOS users were previously limited to Direct View. While this display mode has many advantages, its corner markers can make it harder to distinguish focus points, face-detection markers, and subject-detection markers, particularly when a photo contains multiple marked areas.
+
+**Resolution:** Starting with PRE M1, all three display modes are available on both Windows and macOS. Preview Image and Export Image use full rectangle overlays, which can make these markers easier to interpret.
 
 <br>
 

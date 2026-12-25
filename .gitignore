@@ -1,0 +1,6 @@
+
+/.idea
+*.bat
+*.bak
+docqa.*
+Release Notes.md

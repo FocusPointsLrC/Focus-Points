@@ -745,20 +745,20 @@ In the Metadata Viewer, this setting determines the height of the dialog. Its wi
 <br><br>
 
 <span id="help-display-mode"></span>
-**_Display mode_**. V4 only, Windows only. Default setting: `Preview Image`
 
-This setting determines how the photo displayed in Focus Point Viewer is obtained and rendered.
+***Display mode***. V4 only. Default setting: `Preview Image` on Windows, `Direct View` on macOS.
 
-V4 supports three display modes:
+This setting determines how the photo and its markers are displayed in Focus Point Viewer.
 
-- `Preview Image (Fast)`: Retrieves a preview from Lightroom's preview cache and adds the marker overlays. This mode is usually **fast** when a suitable Lightroom preview is available.
-- `Export Image (Reliable)`: Uses Lightroom's Export functionality to create a JPEG image. This mode provides **reliable** results, regardless of preview availability, but may take longer.
-- `Direct View (Live)`: Displays the photo directly through Lightroom's internal Develop rendering engine. It provides the **fastest** startup and reflects **live** updates as you make adjustments to the photo in Lightroom. Focus point and detection markers are displayed using corner markers.
-Each mode has different advantages and limitations regarding performance, image quality and marker appearance.
+V4 supports three display modes on both Windows and macOS:
 
-On macOS, `Direct View` is currently the only available display mode. `Preview Image` and `Export Image` are not yet supported.
+- `Preview Image (Fast)`: Uses full rectangle overlays for improved marker visibility, making it easier to distinguish and interpret focus points, face-detection markers, and subject-detection markers. This mode retrieves a preview from Lightroom's preview cache and is usually **fast** when a suitable preview is available. If no suitable preview can be obtained, the plugin automatically falls back to `Export Image`.
+- `Export Image (Reliable)`: Provides the same visual benefits as `Preview Image` and additionally applies **output sharpening for improved detail visibility**. This mode uses Lightroom's Export functionality to create a JPEG image and requires more processing time.
+- `Direct View (Live)`: Displays the photo directly through Lightroom's internal Develop rendering engine. It provides the **fastest** startup and reflects **live** updates as you make adjustments to the photo in Lightroom. Focus point and detection markers are displayed using corner markers instead of full rectangles.
 
-For a detailed comparison, including the platform-specific limitations and recommendations, see [Display Modes](V4-New-Features.md#2-display-modes) in *What's New*.
+The choice of display mode depends on your preferences for marker visibility, photographic detail visibility, performance, and live updates.
+
+**Tip**: For a detailed comparison, including platform-specific limitations and recommendations, see [Display Modes](V4-New-Features.md#2-display-modes) in *What's New*.
 <br><br>
 
 <span id="performance-control"></span>
@@ -805,13 +805,15 @@ When Second Screen mode is enabled, you can choose between two behaviors:
 - `Follow Lightroom`: Focus Point Viewer follows the photo selected in Lightroom. This is particularly useful in a multi-screen setup, where you can work in Lightroom on one screen while viewing the corresponding photo in Focus Point Viewer on another.
 - `Interactive`: Focus Point Viewer is the primary window for interaction. Keyboard shortcuts operate on the displayed photo, while Lightroom remains accessible for tasks such as selecting photos or changing plugin settings.
 
-**_Aspect ratio for Photo View_**. Default setting: `3 x 2`
-
-This setting determines the fixed aspect ratio reserved for displaying photos in Second Screen mode.
-
-The window maintains a consistent layout when switching between landscape and portrait photos. Images are centered within the reserved display area, while the information panel remains aligned on the right.
-
 For a more detailed explanation of the two behaviors, their practical applications and known limitations, see [Second Screen Mode](V4-New-Features.md#1-second-screen-mode) in *What's New*.
+
+**_Aspect ratio for Photo View_**. Default setting: `Auto`
+
+This setting determines the aspect ratio of the photo display area in Second Screen mode.
+
+For `Interactive` operation, the `Auto` setting provides the same adaptive window layout as the traditional modal dialog in V3. The window layout automatically adjusts to the aspect ratio of the displayed photo.
+
+When using `Follow Lightroom`, it may be preferable to select a fixed aspect ratio so that the window maintains a consistent layout when switching between landscape and portrait photos. Images are centered within the reserved display area, while the information panel remains aligned on the right.
 <br><br>
 
 ### 2.5.3 Marker Appearance
