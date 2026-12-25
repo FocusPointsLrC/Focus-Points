@@ -6,7 +6,7 @@ This FAQ answers common questions about Focus Point Viewer, explains certain beh
 
 ### Documentation
 
-● [User Manual](Focus-Points.md) ● [Focus Mask Guide (Preview)](Focus-Mask-Guide.md) ● [V4 – What’s New?](V4-New-Features.md)
+• [User Manual](Focus-Points.md) • [Focus Mask Guide (Preview)](Focus-Mask-Guide.md) • [V4 – What’s New?](V4-New-Features.md)
 
 ## Browse by category
 
