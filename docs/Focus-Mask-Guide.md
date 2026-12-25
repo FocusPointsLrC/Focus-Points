@@ -7,16 +7,20 @@ Focus Mask adds a colored overlay to show where the photo has strong local detai
 ## Try it on a photo
 
 1. Select a photo in Lightroom Classic and choose **File → Plug-in Extras → Show Focus Point**.
-2. Click **Focus Mask** in the viewer. You can also press **M** when the viewer has keyboard focus.
+2. Click **Focus Mask** in the viewer. You can also press **M** when the viewer has keyboard focus.<br><br>
+   <a href="images/Focus Mask 1.jpg" target="_blank">
+    <img src="images/Focus Mask 1.jpg" alt="Focus Point Viewer with the Focus Mask button visible" style="width: 1000px;"/>
+  </a>
 3. Wait for the overlay to appear. Start with **Standard** quality and **Sensitivity** set to **5**. Toggle **Show Mask** to compare the overlay with the underlying photo.
 
-<!-- Screenshot 1: Focus Point Viewer showing where to find the Focus Mask button.
-Suggested alt text: Focus Point Viewer with the Focus Mask button visible. -->
+   <a href="images/Focus Mask 2.jpg" target="_blank">
+     <img src="images/Focus Mask 2.jpg" alt="Focus Mask window showing the colored overlay and its controls" style="width: 1000px;"/>
+   </a>
 
-When you open Focus Mask, Lightroom prepares a temporary JPEG with the photo's current edits. The plugin analyzes that image without modifying your photo or its Lightroom settings. To inspect another photo or see later edits, close and reopen Focus Mask. You can use Focus Mask with Second Screen switched off.
+When you open Focus Mask, Lightroom prepares a temporary JPEG with the photo's current edits. The plugin analyzes that image without modifying your photo or its Lightroom settings.
 
-<!-- Screenshot 2: Full M2 Focus Mask window with the overlay visible at Standard quality and sensitivity 5.
-Suggested alt text: Focus Mask window showing the colored overlay and its controls. -->
+The Focus Masks opens in an independent window, so you can return to the Focus Point Viewer, choose another photo and open another Focus Mask window to compare the sharpness of two photos sidy by side.
+
 
 ## Read the overlay
 
@@ -24,8 +28,9 @@ The mask responds to edges and texture in the rendered photo. A sharply focused 
 
 Turn on **Show Focus Points** to add the AF markers from Focus Point Viewer. You can display the markers and the mask independently. The markers depend on camera metadata and your marker settings. If no usable markers are available for the photo, **Show Focus Points** is unavailable and the mask can still be used. Lightroom's **Upright** and perspective adjustments can affect marker alignment.
 
-<!-- Screenshot 3: The same image with Show Mask and Show Focus Points both on.
-Suggested alt text: Focus Mask overlay and a camera AF marker shown together on the same photo. -->
+   <a href="images/Focus Mask 3.jpg" target="_blank">
+     <img src="images/Focus Mask 3.jpg" alt="Focus Mask overlay and a camera AF marker shown together on the same photo" style="width: 1000px;"/>
+   </a>
 
 ## Adjust the view
 
